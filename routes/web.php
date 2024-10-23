@@ -1,0 +1,35 @@
+<?php
+
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\AboutController;
+use App\Http\Controllers\BlogController;
+use App\Http\Controllers\EventController;
+use App\Http\Controllers\GalleryFotoController;
+use App\Http\Controllers\VideoGalleryController;
+use App\Http\Controllers\SosialMediaController;
+use Illuminate\Support\Facades\Route;
+// Frontend Routes
+Route::get('/', function () {
+    return view('frontend.home');
+})->name('home');
+
+Route::get('/about', [AboutController::class, 'index'])->name('about');
+Route::get('/blog', [BlogController::class, 'index'])->name('blog');
+Route::get('/event', [EventController::class, 'index'])->name('event');
+Route::get('/gallery-foto', [GalleryFotoController::class, 'index'])->name('galleryfoto');
+Route::get('/video-gallery', [VideoGalleryController::class, 'index'])->name('videogallery');
+Route::get('/sosmed',[SosialMediaController::class,'index'])->name('sosmed');
+
+// Admin Routes
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('/dashboard', function () {
+        return view('dashboard');
+    })->name('dashboard');
+
+    //profil
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+require __DIR__.'/auth.php';

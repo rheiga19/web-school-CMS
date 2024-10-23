@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+.about-section {
+    font-family: 'Poppins', sans-serif;
+}
+
+.navbar {
+    position: relative; /* atau absolute */
+    z-index: 1000; /* Pastikan lebih tinggi dari slider */
+}
+
+.dropdown-menu {
+    position: absolute; /* Pastikan dropdown muncul di atas elemen lainnya */
+    z-index: 1000; /* Lebih tinggi dari elemen lain */
+}
+
+/* Jika menggunakan Tailwind CSS, Anda bisa menggunakan utility classes */
+
