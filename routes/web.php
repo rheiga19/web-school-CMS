@@ -1,5 +1,4 @@
 <?php
-
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\BlogController;
@@ -9,10 +8,13 @@ use App\Http\Controllers\VideoGalleryController;
 use App\Http\Controllers\SosialMediaController;
 use Illuminate\Support\Facades\Route;
 // Frontend Routes
+
+
 Route::get('/', function () {
     return view('frontend.home');
 })->name('home');
 
+//frontend routes
 Route::get('/about', [AboutController::class, 'index'])->name('about');
 Route::get('/blog', [BlogController::class, 'index'])->name('blog');
 Route::get('/event', [EventController::class, 'index'])->name('event');
@@ -20,7 +22,10 @@ Route::get('/gallery-foto', [GalleryFotoController::class, 'index'])->name('gall
 Route::get('/video-gallery', [VideoGalleryController::class, 'index'])->name('videogallery');
 Route::get('/sosmed',[SosialMediaController::class,'index'])->name('sosmed');
 
-// Admin Routes
+//single view routes
+Route::get('/single-event',[EventController::class,'single'])->name('singleevent');
+
+// Backend Routes
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', function () {
         return view('dashboard');
