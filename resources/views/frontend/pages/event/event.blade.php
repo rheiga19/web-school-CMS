@@ -141,9 +141,9 @@
 
                     <p class="text-slate-600 text-sm mb-6">Experience an engaging session focused on academic excellence and student development.</p>
 
-                    <button class="w-full px-6 py-2.5 bg-red-600 text-white rounded-xl hover:bg-red-700 transition duration-300 font-medium">
+                    <a href="{{route('singleevent')}}" class="w-full px-6 py-2.5 bg-red-600 text-white rounded-xl hover:bg-red-700 transition duration-300 font-medium">
                         View Details
-                    </button>
+                    </a>
                 </div>
             </div>
             @endfor
