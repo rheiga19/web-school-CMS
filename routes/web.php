@@ -35,6 +35,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    
+    //dashboard
+    Route::get('/dashboard/home', [HomeController::class, 'index'])->name('dashboard.home');
+    Route::get('/dashboard/blog', [BlogController::class, 'index'])->name('dashboard.blog');
+    Route::get('/dashboard/event', [EventController::class, 'index'])->name('dashboard.event');
+    Route::get('/dashboard/gallery-foto', [GalleryFotoController::class, 'index'])->name('dashboard.galleryfoto');
 });
 
 require __DIR__.'/auth.php';
