@@ -8,7 +8,8 @@
   <!-- General CSS Files -->
   <link rel="stylesheet" href="{{ asset('assets/modules/bootstrap/css/bootstrap.min.css') }}">
   <link rel="stylesheet" href="{{ asset('assets/modules/fontawesome/css/all.min.css') }}">
-
+  <!-- Logo Yayasan Lembaga Guna Cipta -->
+  <link rel="icon" href="{{ asset('asset/img/logo.png') }}" type="image/x-icon">
   <!-- CSS Libraries -->
   <link rel="stylesheet" href="{{ asset('assets/modules/bootstrap-social/bootstrap-social.css') }}">
 
@@ -64,7 +65,7 @@
                   </div>
 
                   <div class="form-group">
-                    <button type="submit" class="btn btn-primary btn-lg btn-block" tabindex="4">
+                    <button type="submit" class="btn btn-danger btn-lg btn-block" tabindex="4">
                       Login
                     </button>
                   </div>
@@ -76,7 +77,7 @@
               Don't have an account? <a href="{{ route('register') }}">Create One</a>
             </div>
             <div class="simple-footer">
-              Copyright &copy; {{ config('app.name') }} {{ date('Y') }}
+              Copyright &copy; Yayasan Lembaga Guna Cipta
             </div>
           </div>
         </div>

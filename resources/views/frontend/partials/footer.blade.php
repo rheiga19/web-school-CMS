@@ -51,7 +51,7 @@
       </div>
       <hr class="my-6 border-gray-100 sm:mx-auto dark:border-gray-100 lg:my-8" />
       <div class="sm:flex sm:items-center sm:justify-between">
-          <span class="text-sm text-gray-100 sm:text-center dark:text-gray-100">© 2024 <a href="https://flowbite.com/" class="hover:underline">Team Palugada™</a>. All Rights Reserved.
+          <span class="text-sm text-gray-100 sm:text-center dark:text-gray-100">© 2024 <a href="https://flowbite.com/" class="hover:underline">Yayasan Lembaga Guna Cipta</a>. All Rights Reserved.
           </span>
           <div class="flex mt-4 sm:justify-center sm:mt-0">
               <a href="#" class="text-gray-100 hover:text-gray-100 dark:hover:text-white">
