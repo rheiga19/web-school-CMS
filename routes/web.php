@@ -6,7 +6,10 @@ use App\Http\Controllers\EventController;
 use App\Http\Controllers\GalleryFotoController;
 use App\Http\Controllers\VideoGalleryController;
 use App\Http\Controllers\SosialMediaController;
+use App\Http\Controllers\Auth\DashboardController;
+use App\Http\Controllers\Auth\Controller;
 use Illuminate\Support\Facades\Route;
+
 // Frontend Routes
 
 
@@ -35,12 +38,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    //blog
+    Route::get('/dashboard/blog', [DashboardController::class, 'blog'])->name('dashboard.blog');
+    Route::get('/dashboard/event', [DashboardController::class, 'event'])->name('dashboard.event');
+    Route::get('/dashboard/galleryfoto', [DashboardController::class, 'galleryfoto'])->name('dashboard.galleryfoto'); 
     
-    //dashboard
-    Route::get('/dashboard/home', [HomeController::class, 'index'])->name('dashboard.home');
-    Route::get('/dashboard/blog', [BlogController::class, 'index'])->name('dashboard.blog');
-    Route::get('/dashboard/event', [EventController::class, 'index'])->name('dashboard.event');
-    Route::get('/dashboard/gallery-foto', [GalleryFotoController::class, 'index'])->name('dashboard.galleryfoto');
+
+
 });
 
 require __DIR__.'/auth.php';
