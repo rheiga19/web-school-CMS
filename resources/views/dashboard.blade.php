@@ -1,74 +1,76 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no" name="viewport">
-  <title>Yayasan Lembaga Guna Cipta</title>
-  <link rel="icon" href="{{ asset('asset/img/logo.png') }}" type="image/x-icon">
-  <!-- General CSS Files -->
-  <link rel="stylesheet" href="assets/modules/bootstrap/css/bootstrap.min.css">
-  <link rel="stylesheet" href="assets/modules/fontawesome/css/all.min.css">
+@extends('backend.layouts.app')
 
-  <!-- CSS Libraries -->
+@section('title', 'Dashboard')
 
-  <!-- Template CSS -->
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/components.css">
-<!-- Start GA -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-94034622-3"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+@section('content')
+<div class="section-header">
+    <h1>Dashboard</h1>
+</div>
 
-  gtag('config', 'UA-94034622-3');
-</script>
-<!-- /END GA --></head>
+<div class="section-body">
+    <!-- Widget Statistics -->
+    @include('backend.partials.widget')
 
-<body>
-  <div id="app">
-    <div class="main-wrapper main-wrapper-1">
-      <div class="navbar-bg"></div>
-      @include('backend.layouts.navbar')
-
-      @include('backend.layouts.sidebar')
-      <!-- Main Content -->
-      <div class="main-content">
-        <section class="section">
-          <div class="section-header">
-            <h1>Dashboard Admin YLP</h1>
-          </div>
-          @include('backend.layouts.home')
-          <div class="section-body">
-          </div>
-        </section>
-      </div>
-      <footer class="main-footer">
-        <div class="footer-left">
-          Copyright &copy; 2024 <div class="bullet"></div> Design By <a href="#">Yayasan Lembaga Guna Cipta</a>
+    <!-- Recent Activities Table -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4>Aktivitas Terbaru</h4>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Aktivitas</th>
+                                    <th>Pengguna</th>
+                                    <th>Tanggal</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>Menambahkan Blog Baru</td>
+                                    <td>Admin</td>
+                                    <td>2024-01-20</td>
+                                    <td><span class="badge badge-success">Selesai</span></td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>Update Event</td>
+                                    <td>Editor</td>
+                                    <td>2024-01-19</td>
+                                    <td><span class="badge badge-info">Diproses</span></td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>Upload Gallery Foto</td>
+                                    <td>Admin</td>
+                                    <td>2024-01-18</td>
+                                    <td><span class="badge badge-success">Selesai</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="footer-right">
-          
-        </div>
-      </footer>
     </div>
-  </div>
+</div>
+@endsection
 
-  <!-- General JS Scripts -->
-  <script src="assets/modules/jquery.min.js"></script>
-  <script src="assets/modules/popper.js"></script>
-  <script src="assets/modules/tooltip.js"></script>
-  <script src="assets/modules/bootstrap/js/bootstrap.min.js"></script>
-  <script src="assets/modules/nicescroll/jquery.nicescroll.min.js"></script>
-  <script src="assets/modules/moment.min.js"></script>
-  <script src="assets/js/stisla.js"></script>
-  
-  <!-- JS Libraies -->
+@push('styles')
+<link rel="stylesheet" href="{{ asset('assets/modules/datatables/datatables.min.css') }}">
+@endpush
 
-  <!-- Page Specific JS File -->
-  
-  <!-- Template JS File -->
-  <script src="assets/js/scripts.js"></script>
-  <script src="assets/js/custom.js"></script>
-</body>
-</html>
+@push('scripts')
+<script src="{{ asset('assets/modules/datatables/datatables.min.js') }}"></script>
+<script>
+    $(document).ready(function() {
+        $('.table').DataTable();
+    });
+</script>
+@endpush
