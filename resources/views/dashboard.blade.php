@@ -11,47 +11,47 @@
     <!-- Widget Statistics -->
     @include('backend.partials.widget')
 
-    <!-- Recent Activities Table -->
+    <!-- Tabel Log Aktivitas -->
     <div class="row mt-4">
         <div class="col-12">
             <div class="card">
                 <div class="card-header">
-                    <h4>Aktivitas Terbaru</h4>
+                    <h4>Log Aktivitas Sistem</h4>
                 </div>
                 <div class="card-body">
                     <div class="table-responsive">
-                        <table class="table table-striped">
+                        <table class="table table-striped" id="logTable">
                             <thead>
                                 <tr>
                                     <th>No</th>
+                                    <th>Waktu</th>
+                                    <th>User</th>
                                     <th>Aktivitas</th>
-                                    <th>Pengguna</th>
-                                    <th>Tanggal</th>
+                                    <th>IP Address</th>
                                     <th>Status</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td>1</td>
-                                    <td>Menambahkan Blog Baru</td>
-                                    <td>Admin</td>
-                                    <td>2024-01-20</td>
-                                    <td><span class="badge badge-success">Selesai</span></td>
-                                </tr>
-                                <tr>
-                                    <td>2</td>
-                                    <td>Update Event</td>
-                                    <td>Editor</td>
-                                    <td>2024-01-19</td>
-                                    <td><span class="badge badge-info">Diproses</span></td>
-                                </tr>
-                                <tr>
-                                    <td>3</td>
-                                    <td>Upload Gallery Foto</td>
-                                    <td>Admin</td>
-                                    <td>2024-01-18</td>
-                                    <td><span class="badge badge-success">Selesai</span></td>
-                                </tr>
+                                @if($logs->isEmpty())
+                                    <tr>
+                                        <td colspan="6" class="text-center">Belum ada aktivitas</td>
+                                    </tr>
+                                @else
+                                    @foreach($logs as $index => $log)
+                                    <tr>
+                                        <td>{{ $index + 1 }}</td>
+                                        <td>{{ $log->created_at->format('d M Y H:i') }}</td>
+                                        <td>{{ $log->user->name }}</td>
+                                        <td>{{ $log->description }}</td>
+                                        <td>{{ $log->ip_address }}</td>
+                                        <td>
+                                            <span class="badge badge-{{ $log->status_color }}">
+                                                {{ $log->activity_type }}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    @endforeach
+                                @endif
                             </tbody>
                         </table>
                     </div>
@@ -64,13 +64,25 @@
 
 @push('styles')
 <link rel="stylesheet" href="{{ asset('assets/modules/datatables/datatables.min.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/modules/datatables/DataTables-1.10.16/css/dataTables.bootstrap4.min.css') }}">
 @endpush
 
 @push('scripts')
 <script src="{{ asset('assets/modules/datatables/datatables.min.js') }}"></script>
 <script>
     $(document).ready(function() {
-        $('.table').DataTable();
+        $('#logTable').DataTable({
+            order: [[1, 'desc']],
+            pageLength: 10,
+            language: {
+                search: "Pencarian:",
+                lengthMenu: "Tampilkan _MENU_ data per halaman",
+                zeroRecords: "Data tidak ditemukan",
+                info: "Menampilkan halaman _PAGE_ dari _PAGES_",
+                infoEmpty: "Tidak ada data yang tersedia",
+                infoFiltered: "(difilter dari _MAX_ total data)"
+            }
+        });
     });
 </script>
 @endpush

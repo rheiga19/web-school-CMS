@@ -61,7 +61,7 @@
                     <h4>Gallery</h4>
                 </div>
                 <div class="card-body">
-                    {{ $totalStats ?? '-' }}
+                    {{ $totalGallery ?? '-' }}
                 </div>
             </div>
         </div>
