@@ -11,6 +11,9 @@
         <a href="{{route('dashboard')}}" class="btn btn-danger btn-lg btn-block btn-icon-split">
           <i class="fas fa-rocket"></i> Dashboard
         </a>
+        <a href="{{route('dashboard.admin')}}" class="btn btn-danger btn-lg btn-block btn-icon-split">
+          <i class="far fa-user"></i>Admin
+        </a>
         <a href="{{route('dashboard.blog')}}" class="btn btn-danger btn-lg btn-block btn-icon-split">
           <i class="far fa-newspaper"></i>Blog
         </a>
@@ -19,6 +22,12 @@
         </a>
         <a href="{{route('dashboard.galleryfoto')}}" class="btn btn-danger btn-lg btn-block btn-icon-split">
           <i class="far fa-images"></i>Gallery Foto
+        </a>
+        <a href="{{route('dashboard.video')}}" class="btn btn-danger btn-lg btn-block btn-icon-split">
+          <i class="far fa-images"></i>Video Gallery
+        </a>
+        <a href="{{route('dashboard.linkterkait')}}" class="btn btn-danger btn-lg btn-block btn-icon-split">
+          <i class="fas fa-link"></i>Link Terkait
         </a>
       </div> 
     </ul>

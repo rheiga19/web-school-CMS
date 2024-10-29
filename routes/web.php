@@ -9,6 +9,15 @@ use App\Http\Controllers\SosialMediaController;
 use App\Http\Controllers\Auth\DashboardController;
 use Illuminate\Support\Facades\Route;
 
+// route API Sosmed
+use App\Http\Controllers\FacebookController;
+use App\Http\Controllers\YoutubeController;
+use App\Http\Controllers\InstagramController;
+
+Route::get('/facebook-posts', [FacebookController::class, 'getPosts'])->name('facebook.posts');
+Route::get('/youtube-posts', [YoutubeController::class, 'getPosts'])->name('youtube.posts');
+Route::get('/instagram-posts', [InstagramController::class, 'getPosts'])->name('instagram.posts');
+
 // Frontend Routes
 Route::get('/', function () {
     return view('frontend.home');
@@ -32,10 +41,35 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // Dashboard routes
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    Route::get('/dashboard/admin', [DashboardController::class, 'admin'])->name('dashboard.admin');
+
     Route::get('/dashboard/blog', [DashboardController::class, 'blog'])->name('dashboard.blog');
     Route::get('/dashboard/blog/add', [DashboardController::class, 'addBlog'])->name('dashboard.blog.add');
+
     Route::get('/dashboard/event', [DashboardController::class, 'event'])->name('dashboard.event');
-    Route::get('/dashboard/galleryfoto', [DashboardController::class, 'galleryfoto'])->name('dashboard.galleryfoto');
+    Route::get('/dashboard/event/add', [DashboardController::class, 'addEvent'])->name('dashboard.event.add');
+    
+    Route::post('/dashboard/galleryfoto/store', [DashboardController::class, 'storeGallery'])->name('dashboard.galleryfoto.store');
+    Route::get('/dashboard/galleryfoto/{gallery}/edit', [DashboardController::class, 'editGallery'])->name('dashboard.galleryfoto.edit');
+    Route::put('/dashboard/galleryfoto/{gallery}', [DashboardController::class, 'updateGallery'])->name('dashboard.galleryfoto.update');
+    Route::delete('/dashboard/galleryfoto/{gallery}', [DashboardController::class, 'deleteGallery'])->name('dashboard.galleryfoto.delete');
+
+    
+    Route::get('/dashboard/video', [DashboardController::class, 'video'])->name('dashboard.video');
+    Route::get('/dashboard/video/add', [DashboardController::class, 'addVideo'])->name('dashboard.video.add');
+    Route::post('/dashboard/video/store', [DashboardController::class, 'storeVideo'])->name('dashboard.video.store');
+    Route::get('/dashboard/video/{video}/edit', [DashboardController::class, 'editVideo'])->name('dashboard.video.edit');
+    Route::put('/dashboard/video/{video}', [DashboardController::class, 'updateVideo'])->name('dashboard.video.update');
+    Route::delete('/dashboard/video/{video}', [DashboardController::class, 'deleteVideo'])->name('dashboard.video.delete');
+
+
+    
+    //link terkait web
+    Route::get('/linkterkait', [DashboardController::class, 'linkterkait'])->name('dashboard.linkterkait');
+    Route::post('/linkterkait/store', [DashboardController::class, 'storeLinkTerkait'])->name('dashboard.linkterkait.store');
+    Route::put('/linkterkait/{link}', [DashboardController::class, 'updateLinkTerkait'])->name('dashboard.linkterkait.update');
+    Route::delete('/linkterkait/{link}', [DashboardController::class, 'deleteLinkTerkait'])->name('dashboard.linkterkait.delete');
 
     //add
 });
