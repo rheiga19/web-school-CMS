@@ -13,7 +13,7 @@
         <div class="card-header">
             <h4>Daftar Gallery Foto</h4>
             <div class="card-header-action">
-                <a href="#" class="btn btn-primary">Tambah Foto Baru</a>
+                <a href="{{route('dashboard.galleryfoto.add')}}" class="btn btn-primary">Tambah Foto Baru</a>
             </div>
         </div>
         <div class="card-body">
