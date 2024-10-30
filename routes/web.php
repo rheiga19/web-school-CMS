@@ -33,29 +33,38 @@ Route::get('/single-event',[EventController::class,'single'])->name('singleevent
 
 // Backend Routes
 Route::middleware(['auth', 'verified'])->group(function () {
+    
+    // Dashboard routes
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // Profile routes
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-    // Dashboard routes
-    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
+    // Admin Routes
     Route::get('/dashboard/admin', [DashboardController::class, 'admin'])->name('dashboard.admin');
 
+    // Blog Routes
     Route::get('/dashboard/blog', [DashboardController::class, 'blog'])->name('dashboard.blog');
     Route::get('/dashboard/blog/add', [DashboardController::class, 'addBlog'])->name('dashboard.blog.add');
 
+    //event Routes
     Route::get('/dashboard/event', [DashboardController::class, 'event'])->name('dashboard.event');
     Route::get('/dashboard/event/add', [DashboardController::class, 'addEvent'])->name('dashboard.event.add');
     
+    //gallery foto Routes
+    Route::get('/dashboard/galleryfoto', [DashboardController::class, 'galleryfoto'])->name('dashboard.galleryfoto');
+    Route::get('/dashboard/galleryfoto/add', [DashboardController::class, 'addgalleryfoto'])->name('dashboard.galleryfoto.add');
     Route::post('/dashboard/galleryfoto/store', [DashboardController::class, 'storeGallery'])->name('dashboard.galleryfoto.store');
     Route::get('/dashboard/galleryfoto/{gallery}/edit', [DashboardController::class, 'editGallery'])->name('dashboard.galleryfoto.edit');
     Route::put('/dashboard/galleryfoto/{gallery}', [DashboardController::class, 'updateGallery'])->name('dashboard.galleryfoto.update');
     Route::delete('/dashboard/galleryfoto/{gallery}', [DashboardController::class, 'deleteGallery'])->name('dashboard.galleryfoto.delete');
 
-    
+
+
+    //video galery Routes
     Route::get('/dashboard/video', [DashboardController::class, 'video'])->name('dashboard.video');
     Route::get('/dashboard/video/add', [DashboardController::class, 'addVideo'])->name('dashboard.video.add');
     Route::post('/dashboard/video/store', [DashboardController::class, 'storeVideo'])->name('dashboard.video.store');
@@ -63,9 +72,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::put('/dashboard/video/{video}', [DashboardController::class, 'updateVideo'])->name('dashboard.video.update');
     Route::delete('/dashboard/video/{video}', [DashboardController::class, 'deleteVideo'])->name('dashboard.video.delete');
 
-
     
-    //link terkait web
+    //link terkait Routes
     Route::get('/linkterkait', [DashboardController::class, 'linkterkait'])->name('dashboard.linkterkait');
     Route::post('/linkterkait/store', [DashboardController::class, 'storeLinkTerkait'])->name('dashboard.linkterkait.store');
     Route::put('/linkterkait/{link}', [DashboardController::class, 'updateLinkTerkait'])->name('dashboard.linkterkait.update');

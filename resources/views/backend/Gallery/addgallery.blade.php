@@ -20,43 +20,58 @@
                     <h4>Form Tambah Foto</h4>
                 </div>
                 <div class="card-body">
-                    <form action="#" method="POST" enctype="multipart/form-data">
+                    <form action="{{ route('dashboard.galleryfoto.store') }}" method="POST" enctype="multipart/form-data">
                         @csrf
                         <div class="form-group">
                             <label>Judul Foto</label>
-                            <input type="text" name="title" class="form-control" required>
+                            <input type="text" name="title" class="form-control @error('title') is-invalid @enderror" value="{{ old('title') }}" required>
+                            @error('title')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
                         </div>
 
                         <div class="form-group">
                             <label>Upload Foto</label>
                             <div class="custom-file">
-                                <input type="file" name="image" class="custom-file-input" id="customFile" accept="image/*" required>
+                                <input type="file" name="image" class="custom-file-input @error('image') is-invalid @enderror" id="customFile" accept="image/*" required>
                                 <label class="custom-file-label" for="customFile">Pilih file</label>
+                                @error('image')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
                             </div>
                             <small class="form-text text-muted">Format: JPG, PNG, JPEG. Max: 2MB</small>
                         </div>
 
                         <div class="form-group">
                             <label>Kategori</label>
-                            <select name="category" class="form-control" required>
+                            <select name="category" class="form-control @error('category') is-invalid @enderror" required>
                                 <option value="">Pilih Kategori</option>
-                                <option value="kegiatan">Kegiatan</option>
-                                <option value="dokumentasi">Dokumentasi</option>
-                                <option value="event">Event</option>
+                                <option value="kegiatan" {{ old('category') == 'kegiatan' ? 'selected' : '' }}>Kegiatan</option>
+                                <option value="dokumentasi" {{ old('category') == 'dokumentasi' ? 'selected' : '' }}>Dokumentasi</option>
+                                <option value="event" {{ old('category') == 'event' ? 'selected' : '' }}>Event</option>
                             </select>
+                            @error('category')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
                         </div>
 
                         <div class="form-group">
                             <label>Deskripsi</label>
-                            <textarea name="description" class="form-control" rows="4"></textarea>
+                            <textarea name="description" class="form-control @error('description') is-invalid @enderror" rows="4">{{ old('description') }}</textarea>
+                            @error('description')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
                         </div>
 
                         <div class="form-group">
                             <label>Status</label>
-                            <select name="status" class="form-control" required>
-                                <option value="publish">Publish</option>
-                                <option value="private">Private</option>
+                            <select name="is_active" class="form-control @error('is_active') is-invalid @enderror" required>
+                                <option value="1" {{ old('is_active') == '1' ? 'selected' : '' }}>Aktif</option>
+                                <option value="0" {{ old('is_active') == '0' ? 'selected' : '' }}>Nonaktif</option>
                             </select>
+                            @error('is_active')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
                         </div>
 
                         <div class="form-group">
