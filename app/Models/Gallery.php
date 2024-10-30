@@ -18,23 +18,7 @@ class Gallery extends Model
     ];
 
     protected $casts = [
-        'is_active' => 'boolean'
+        'is_active' => 'boolean',
+        'order' => 'integer'
     ];
-
-    protected $dates = ['created_at', 'updated_at'];
-
-    public function user()
-    {
-        return $this->belongsTo(User::class);
-    }
-
-    public function getStatusAttribute()
-    {
-        return $this->is_active ? 'Aktif' : 'Nonaktif';
-    }
-
-    public function getStatusColorAttribute()
-    {
-        return $this->is_active ? 'success' : 'danger';
-    }
 }

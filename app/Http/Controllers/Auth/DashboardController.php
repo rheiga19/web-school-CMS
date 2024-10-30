@@ -6,8 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\ActivityLog;
 use App\Models\User;
 use App\Models\Blog;
-use App\Models\Gallery;
 use App\Models\Event;
+use App\Models\Gallery;
 use App\Models\VideoGallery;
 use Illuminate\Http\Request;
 use App\Models\LinkTerkait;
@@ -23,10 +23,9 @@ class DashboardController extends Controller
         $totalAdmin = User::count();
         $totalNews = Blog::count(); 
         $totalEvents = Event::count();
-        $totalGallery = Gallery::count();
         $totalStats = ActivityLog::count();
         
-        return view('dashboard', compact('logs', 'totalAdmin', 'totalNews', 'totalEvents', 'totalGallery'));
+        return view('dashboard', compact('logs', 'totalAdmin', 'totalNews', 'totalEvents'));
     }
     //Controller Admin
     public function admin()
@@ -56,14 +55,76 @@ class DashboardController extends Controller
     }
 
     //Controller Gallery Foto`
-    public function galleryfoto()
+        public function galleryfoto()
     {
-        return view('backend.GalleryFoto.galleryfoto'); 
+        $galleries = Gallery::latest()->get();
+        return view('backend.Gallery.galleryfoto', compact('galleries'));
     }
 
     public function addgalleryfoto()
     {
-        return view('backend.GalleryFoto.addgallery');
+        return view('backend.Gallery.addgallery');
+    }
+
+    public function storeGallery(Request $request)
+    {
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'image' => 'required|image|mimes:jpeg,png,jpg|max:2048',
+            'category' => 'required',
+            'description' => 'nullable',
+            'is_active' => 'boolean|nullable'
+        ]);
+
+        if ($request->hasFile('image')) {
+            $image = $request->file('image');
+            $imageName = time() . '.' . $image->getClientOriginalExtension();
+            $image->move(public_path('images/gallery'), $imageName);
+            $validated['image'] = 'images/gallery/' . $imageName;
+        }
+
+        Gallery::create($validated);
+        return redirect()->route('dashboard.galleryfoto')->with('success', 'Foto berhasil ditambahkan');
+    }
+
+    public function editGallery(Gallery $gallery)
+    {
+        return response()->json($gallery);
+    }
+
+    public function updateGallery(Request $request, Gallery $gallery)
+    {
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
+            'category' => 'required',
+            'description' => 'nullable',
+            'is_active' => 'boolean|nullable'
+        ]);
+
+        if ($request->hasFile('image')) {
+            if ($gallery->image && file_exists(public_path($gallery->image))) {
+                unlink(public_path($gallery->image));
+            }
+            
+            $image = $request->file('image');
+            $imageName = time() . '.' . $image->getClientOriginalExtension();
+            $image->move(public_path('images/gallery'), $imageName);
+            $validated['image'] = 'images/gallery/' . $imageName;
+        }
+
+        $gallery->update($validated);
+        return redirect()->route('dashboard.galleryfoto')->with('success', 'Foto berhasil diperbarui');
+    }
+
+    public function deleteGallery(Gallery $gallery)
+    {
+        if ($gallery->image && file_exists(public_path($gallery->image))) {
+            unlink(public_path($gallery->image));
+        }
+        
+        $gallery->delete();
+        return redirect()->route('dashboard.galleryfoto')->with('success', 'Foto berhasil dihapus');
     }
 
     //Controller Video Gallery
