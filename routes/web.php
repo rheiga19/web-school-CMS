@@ -52,7 +52,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     //event Routes
     Route::get('/dashboard/event', [DashboardController::class, 'event'])->name('dashboard.event');
-    Route::get('/dashboard/event/add', [DashboardController::class, 'addEvent'])->name('dashboard.event.add');
+    Route::get('/dashboard/event/add', [DashboardController::class, 'addevent'])->name('dashboard.event.add');
+    Route::post('/dashboard/event/store', [DashboardController::class, 'storeEvent'])->name('dashboard.event.store');
+    Route::get('/dashboard/event/{event}/edit', [DashboardController::class, 'editEvent'])->name('dashboard.event.edit');
+    Route::put('/dashboard/event/{event}', [DashboardController::class, 'updateEvent'])->name('dashboard.event.update');
+    Route::delete('/dashboard/event/{event}', [DashboardController::class, 'deleteEvent'])->name('dashboard.event.delete');
+
     
     //gallery foto Routes
     Route::get('/dashboard/galleryfoto', [DashboardController::class, 'galleryfoto'])->name('dashboard.galleryfoto');

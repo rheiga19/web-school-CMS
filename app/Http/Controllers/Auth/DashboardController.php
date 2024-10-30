@@ -23,9 +23,10 @@ class DashboardController extends Controller
         $totalAdmin = User::count();
         $totalNews = Blog::count(); 
         $totalEvents = Event::count();
+        $totalGallery = Gallery::count();
         $totalStats = ActivityLog::count();
         
-        return view('dashboard', compact('logs', 'totalAdmin', 'totalNews', 'totalEvents'));
+        return view('dashboard', compact('logs', 'totalAdmin', 'totalNews', 'totalEvents','totalGallery'));
     }
     //Controller Admin
     public function admin()
@@ -47,12 +48,78 @@ class DashboardController extends Controller
     //Controller Event
     public function event()
     {
-        return view('backend.Event.event');
+        $events = Event::latest()->get();
+        return view('backend.Event.event', compact('events'));
     }
+
     public function addevent()
     {
         return view('backend.Event.addevent');
     }
+
+    public function storeEvent(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'description' => 'required',
+            'event_date' => 'required|date',
+            'location' => 'required|string',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
+            'status' => 'required|in:upcoming,ongoing,completed'
+        ]);
+
+        if ($request->hasFile('image')) {
+            $image = $request->file('image');
+            $imageName = time() . '.' . $image->getClientOriginalExtension();
+            $image->move(public_path('images/events'), $imageName);
+            $validated['image'] = 'images/events/' . $imageName;
+        }
+
+        Event::create($validated);
+        return redirect()->route('dashboard.event')->with('success', 'Event berhasil ditambahkan');
+    }
+
+    public function editEvent(Event $event)
+    {
+        return response()->json($event);
+    }
+
+    public function updateEvent(Request $request, Event $event)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'description' => 'required',
+            'event_date' => 'required|date',
+            'location' => 'required|string',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
+            'status' => 'required|in:upcoming,ongoing,completed'
+        ]);
+
+        if ($request->hasFile('image')) {
+            if ($event->image && file_exists(public_path($event->image))) {
+                unlink(public_path($event->image));
+            }
+            
+            $image = $request->file('image');
+            $imageName = time() . '.' . $image->getClientOriginalExtension();
+            $image->move(public_path('images/events'), $imageName);
+            $validated['image'] = 'images/events/' . $imageName;
+        }
+
+        $event->update($validated);
+        return redirect()->route('dashboard.event')->with('success', 'Event berhasil diperbarui');
+    }
+
+    public function deleteEvent(Event $event)
+    {
+        if ($event->image && file_exists(public_path($event->image))) {
+            unlink(public_path($event->image));
+        }
+        
+        $event->delete();
+        return redirect()->route('dashboard.event')->with('success', 'Event berhasil dihapus');
+    }
+
 
     //Controller Gallery Foto`
         public function galleryfoto()
