@@ -13,9 +13,9 @@
                 <div class="max-w-3xl">
                     <h1 class="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight">Yayasan Lembaga Guna Cipta</h1>
                     <p class="text-xl text-gray-200 mb-8">Membangun Masa Depan Melalui Pendidikan Berkualitas</p>
-                    <button class="bg-red-600 text-white px-8 py-3 rounded-full font-medium hover:bg-red-700 transition duration-300 transform hover:scale-105">
+                    <!-- <button class="bg-red-600 text-white px-8 py-3 rounded-full font-medium hover:bg-red-700 transition duration-300 transform hover:scale-105">
                         Pelajari Lebih Lanjut
-                    </button>
+                    </button> -->
                 </div>
             </div>
         </div>

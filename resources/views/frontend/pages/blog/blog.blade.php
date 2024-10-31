@@ -19,12 +19,11 @@
                 <!-- Kepala Sekolah Card -->
                 <div class="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300">
                     <div class="p-6">
-                        <h2 class="text-xl font-bold mb-4 text-slate-800">Kepala Sekolah</h2>
                         <div class="text-center">
                             <img src="https://fakeimg.pl/600x400?text=image" alt="Kepala Sekolah" class="w-40 h-40 rounded-full mx-auto mb-4 object-cover">
-                            <h3 class="font-bold text-lg text-slate-800">Nama Kepala Sekolah</h3>
-                            <p class="text-slate-600 text-sm mt-2">Periode: 2020 - Sekarang</p>
-                            <p class="text-slate-600 mt-4">Short bio or quote from the principal goes here.</p>
+                            <h3 class="font-bold text-lg text-slate-800">H. Sony Setiadi S.T. S.E</h3>
+                            <p class="text-slate-600 text-sm mt-2">Ketua Yayasan Lembaga Guna Cipta</p>
+                            <p class="text-slate-600 mt-4">Guna-kan Kesempatan Guna-Kan Kesuksesan.</p>
                         </div>
                     </div>
                 </div>

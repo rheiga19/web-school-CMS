@@ -1,74 +1,88 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no" name="viewport">
-  <title>Yayasan Lembaga Guna Cipta</title>
-  <link rel="icon" href="{{ asset('asset/img/logo.png') }}" type="image/x-icon">
-  <!-- General CSS Files -->
-  <link rel="stylesheet" href="assets/modules/bootstrap/css/bootstrap.min.css">
-  <link rel="stylesheet" href="assets/modules/fontawesome/css/all.min.css">
+@extends('backend.layouts.app')
 
-  <!-- CSS Libraries -->
+@section('title', 'Dashboard')
 
-  <!-- Template CSS -->
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/components.css">
-<!-- Start GA -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-94034622-3"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+@section('content')
+<div class="section-header">
+    <h1>Dashboard</h1>
+</div>
 
-  gtag('config', 'UA-94034622-3');
-</script>
-<!-- /END GA --></head>
+<div class="section-body">
+    <!-- Widget Statistics -->
+    @include('backend.partials.widget')
 
-<body>
-  <div id="app">
-    <div class="main-wrapper main-wrapper-1">
-      <div class="navbar-bg"></div>
-      @include('backend.layouts.navbar')
-
-      @include('backend.layouts.sidebar')
-      <!-- Main Content -->
-      <div class="main-content">
-        <section class="section">
-          <div class="section-header">
-            <h1>Dashboard Admin YLP</h1>
-          </div>
-          @include('backend.layouts.home')
-          <div class="section-body">
-          </div>
-        </section>
-      </div>
-      <footer class="main-footer">
-        <div class="footer-left">
-          Copyright &copy; 2024 <div class="bullet"></div> Design By <a href="#">Yayasan Lembaga Guna Cipta</a>
+    <!-- Tabel Log Aktivitas -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4>Log Aktivitas Sistem</h4>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped" id="logTable">
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Waktu</th>
+                                    <th>User</th>
+                                    <th>Aktivitas</th>
+                                    <th>IP Address</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if($logs->isEmpty())
+                                    <tr>
+                                        <td colspan="6" class="text-center">Belum ada aktivitas</td>
+                                    </tr>
+                                @else
+                                    @foreach($logs as $index => $log)
+                                    <tr>
+                                        <td>{{ $index + 1 }}</td>
+                                        <td>{{ $log->created_at->format('d M Y H:i') }}</td>
+                                        <td>{{ $log->user->name }}</td>
+                                        <td>{{ $log->description }}</td>
+                                        <td>{{ $log->ip_address }}</td>
+                                        <td>
+                                            <span class="badge badge-{{ $log->status_color }}">
+                                                {{ $log->activity_type }}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    @endforeach
+                                @endif
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="footer-right">
-          
-        </div>
-      </footer>
     </div>
-  </div>
+</div>
+@endsection
 
-  <!-- General JS Scripts -->
-  <script src="assets/modules/jquery.min.js"></script>
-  <script src="assets/modules/popper.js"></script>
-  <script src="assets/modules/tooltip.js"></script>
-  <script src="assets/modules/bootstrap/js/bootstrap.min.js"></script>
-  <script src="assets/modules/nicescroll/jquery.nicescroll.min.js"></script>
-  <script src="assets/modules/moment.min.js"></script>
-  <script src="assets/js/stisla.js"></script>
-  
-  <!-- JS Libraies -->
+@push('styles')
+<link rel="stylesheet" href="{{ asset('assets/modules/datatables/datatables.min.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/modules/datatables/DataTables-1.10.16/css/dataTables.bootstrap4.min.css') }}">
+@endpush
 
-  <!-- Page Specific JS File -->
-  
-  <!-- Template JS File -->
-  <script src="assets/js/scripts.js"></script>
-  <script src="assets/js/custom.js"></script>
-</body>
-</html>
+@push('scripts')
+<script src="{{ asset('assets/modules/datatables/datatables.min.js') }}"></script>
+<script>
+    $(document).ready(function() {
+        $('#logTable').DataTable({
+            order: [[1, 'desc']],
+            pageLength: 10,
+            language: {
+                search: "Pencarian:",
+                lengthMenu: "Tampilkan _MENU_ data per halaman",
+                zeroRecords: "Data tidak ditemukan",
+                info: "Menampilkan halaman _PAGE_ dari _PAGES_",
+                infoEmpty: "Tidak ada data yang tersedia",
+                infoFiltered: "(difilter dari _MAX_ total data)"
+            }
+        });
+    });
+</script>
+@endpush
