@@ -47,6 +47,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Blog Routes
     Route::get('/dashboard/blog', [DashboardController::class, 'blog'])->name('dashboard.blog');
     Route::get('/dashboard/blog/add', [DashboardController::class, 'addBlog'])->name('dashboard.blog.add');
+    Route::post('/dashboard/blog/store', [DashboardController::class, 'storeBlog'])->name('dashboard.blog.store');
+    Route::get('/dashboard/blog/{blog}/edit', [DashboardController::class, 'editBlog'])->name('dashboard.blog.edit');
+    Route::put('/dashboard/blog/{blog}', [DashboardController::class, 'updateBlog'])->name('dashboard.blog.update');
+    Route::delete('/dashboard/blog/{blog}', [DashboardController::class, 'deleteBlog'])->name('dashboard.blog.delete');
+
 
     //event Routes
     Route::get('/dashboard/event', [DashboardController::class, 'event'])->name('dashboard.event');

@@ -8,12 +8,13 @@
 </div>
 
 <div class="section-body">
-    <!-- Tabel Blog -->
     <div class="card">
         <div class="card-header">
             <h4>Daftar Blog</h4>
             <div class="card-header-action">
-                <a href="{{ route('dashboard.blog.add') }}" class="btn btn-primary">Tambah Blog Baru</a>
+                <a href="{{ route('dashboard.blog.add') }}" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Tambah Blog
+                </a>
             </div>
         </div>
         <div class="card-body">
@@ -25,92 +26,86 @@
                             <th>Judul</th>
                             <th>Kategori</th>
                             <th>Status</th>
+                            <th>Gambar</th>
                             <th>Tanggal</th>
                             <th>Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
+                        @foreach($blogs as $blog)
                         <tr>
-                            <td>1</td>
-                            <td>Blog Pertama</td>
-                            <td>Berita</td>
-                            <td><span class="badge badge-success">Published</span></td>
-                            <td>20 Jan 2024</td>
+                            <td>{{ $loop->iteration }}</td>
+                            <td>{{ $blog->title }}</td>
+                            <td>{{ $blog->category }}</td>
                             <td>
-                                <a href="#" class="btn btn-warning btn-sm"><i class="fas fa-edit"></i></a>
-                                <a href="#" class="btn btn-danger btn-sm"><i class="fas fa-trash"></i></a>
+                                <span class="badge badge-{{ $blog->status === 'published' ? 'success' : 'warning' }}">
+                                    {{ $blog->status }}
+                                </span>
+                            </td>
+                            <td>
+                                @if($blog->image)
+                                    <img src="{{ asset($blog->image) }}" alt="Blog Image" width="50">
+                                @else
+                                    <span class="text-muted">No image</span>
+                                @endif
+                            </td>
+                            <td>{{ $blog->created_at->format('d M Y') }}</td>
+                            <td>
+                                <a href="#" class="btn btn-info btn-sm" data-toggle="modal" data-target="#viewModal{{ $blog->id }}">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                <a href="#" class="btn btn-warning btn-sm" data-toggle="modal" data-target="#editModal{{ $blog->id }}">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <form action="{{ route('dashboard.blog.delete', $blog->id) }}" method="POST" class="d-inline">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Apakah anda yakin ingin menghapus blog ini?')">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </form>
                             </td>
                         </tr>
+                        @endforeach
                     </tbody>
                 </table>
             </div>
         </div>
     </div>
+</div>
 
-    <!-- Kategori Section -->
-    <div class="row">
-        <!-- Form Tambah Kategori -->
-        <div class="col-md-4">
-            <div class="card">
-                <div class="card-header">
-                    <h4>Tambah Kategori</h4>
-                </div>
-                <div class="card-body">
-                    <form action="#" method="POST">
-                        @csrf
-                        <div class="form-group">
-                            <label>Nama Kategori</label>
-                            <input type="text" name="name" class="form-control" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label>Deskripsi</label>
-                            <textarea name="description" class="form-control" rows="3"></textarea>
-                        </div>
-
-                        <div class="form-group">
-                            <button type="submit" class="btn btn-primary">Simpan Kategori</button>
-                        </div>
-                    </form>
-                </div>
+@foreach($blogs as $blog)
+<!-- View Modal -->
+<div class="modal fade" id="viewModal{{ $blog->id }}" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Detail Blog</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
             </div>
-        </div>
-
-        <!-- Tabel Kategori -->
-        <div class="col-md-8">
-            <div class="card">
-                <div class="card-header">
-                    <h4>Daftar Kategori</h4>
-                </div>
-                <div class="card-body">
-                    <div class="table-responsive">
-                        <table class="table table-striped" id="categoryTable">
-                            <thead>
-                                <tr>
-                                    <th>No</th>
-                                    <th>Nama Kategori</th>
-                                    <th>Deskripsi</th>
-                                    <th>Aksi</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>1</td>
-                                    <td>Berita</td>
-                                    <td>Kategori untuk berita</td>
-                                    <td>
-                                        <a href="#" class="btn btn-warning btn-sm"><i class="fas fa-edit"></i></a>
-                                        <a href="#" class="btn btn-danger btn-sm"><i class="fas fa-trash"></i></a>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <img src="{{ asset($blog->image) }}" alt="Blog Image" class="img-fluid mb-3">
+                        <h3>{{ $blog->title }}</h3>
+                        <p class="text-muted">
+                            Kategori: {{ $blog->category }} | 
+                            Status: {{ $blog->status }} | 
+                            Tanggal: {{ $blog->created_at->format('d M Y') }}
+                        </p>
+                        <div class="content">
+                            {!! $blog->content !!}
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
+@endforeach
+
 @endsection
 
 @push('styles')
@@ -122,7 +117,6 @@
 <script>
     $(document).ready(function() {
         $('#blogTable').DataTable();
-        $('#categoryTable').DataTable();
     });
 </script>
 @endpush
