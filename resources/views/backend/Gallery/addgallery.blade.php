@@ -49,6 +49,8 @@
                                 <option value="kegiatan" {{ old('category') == 'kegiatan' ? 'selected' : '' }}>Kegiatan</option>
                                 <option value="dokumentasi" {{ old('category') == 'dokumentasi' ? 'selected' : '' }}>Dokumentasi</option>
                                 <option value="event" {{ old('category') == 'event' ? 'selected' : '' }}>Event</option>
+                                <option value="prestasi" {{ old('category') == 'prestasi' ? 'selected' : '' }}>Prestasi</option>
+                                <option value="ekstrakulikuler" {{ old('category') == 'ekstrakulikuler' ? 'selected' : '' }}>Ekstrakulikuler</option>
                             </select>
                             @error('category')
                             <div class="invalid-feedback">{{ $message }}</div>

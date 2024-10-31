@@ -6,17 +6,10 @@ use App\Http\Controllers\EventController;
 use App\Http\Controllers\GalleryFotoController;
 use App\Http\Controllers\VideoGalleryController;
 use App\Http\Controllers\SosialMediaController;
+
+
 use App\Http\Controllers\Auth\DashboardController;
 use Illuminate\Support\Facades\Route;
-
-// route API Sosmed
-use App\Http\Controllers\FacebookController;
-use App\Http\Controllers\YoutubeController;
-use App\Http\Controllers\InstagramController;
-
-Route::get('/facebook-posts', [FacebookController::class, 'getPosts'])->name('facebook.posts');
-Route::get('/youtube-posts', [YoutubeController::class, 'getPosts'])->name('youtube.posts');
-Route::get('/instagram-posts', [InstagramController::class, 'getPosts'])->name('instagram.posts');
 
 // Frontend Routes
 Route::get('/', function () {
@@ -30,6 +23,11 @@ Route::get('/gallery-foto', [GalleryFotoController::class, 'index'])->name('gall
 Route::get('/video-gallery', [VideoGalleryController::class, 'index'])->name('videogallery');
 Route::get('/sosmed',[SosialMediaController::class,'index'])->name('sosmed');
 Route::get('/single-event',[EventController::class,'single'])->name('singleevent');
+
+// Link Terkait Routes
+Route::get('/link-terkait', [LinkTerkaitController::class, 'index'])->name('link-terkait.index');
+
+
 
 // Backend Routes
 Route::middleware(['auth', 'verified'])->group(function () {
@@ -66,7 +64,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard/galleryfoto/{gallery}/edit', [DashboardController::class, 'editGallery'])->name('dashboard.galleryfoto.edit');
     Route::put('/dashboard/galleryfoto/{gallery}', [DashboardController::class, 'updateGallery'])->name('dashboard.galleryfoto.update');
     Route::delete('/dashboard/galleryfoto/{gallery}', [DashboardController::class, 'deleteGallery'])->name('dashboard.galleryfoto.delete');
-
 
 
     //video galery Routes
