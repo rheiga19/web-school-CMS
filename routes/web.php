@@ -18,6 +18,7 @@ Route::get('/', function () {
 
 Route::get('/about', [AboutController::class, 'index'])->name('about');
 Route::get('/blog', [BlogController::class, 'index'])->name('blog');
+Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 Route::get('/event', [EventController::class, 'index'])->name('event');
 Route::get('/gallery-foto', [GalleryFotoController::class, 'index'])->name('galleryfoto');
 Route::get('/video-gallery', [VideoGalleryController::class, 'index'])->name('videogallery');
@@ -26,7 +27,6 @@ Route::get('/single-event',[EventController::class,'single'])->name('singleevent
 
 // Link Terkait Routes
 Route::get('/link-terkait', [LinkTerkaitController::class, 'index'])->name('link-terkait.index');
-
 
 
 // Backend Routes

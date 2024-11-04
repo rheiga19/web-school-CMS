@@ -8,13 +8,12 @@
 </div>
 
 <div class="section-body">
+    <!-- Tabel Blog -->
     <div class="card">
         <div class="card-header">
             <h4>Daftar Blog</h4>
             <div class="card-header-action">
-                <a href="{{ route('dashboard.blog.add') }}" class="btn btn-primary">
-                    <i class="fas fa-plus"></i> Tambah Blog
-                </a>
+                <a href="{{ route('dashboard.blog.add') }}" class="btn btn-primary">Tambah Blog Baru</a>
             </div>
         </div>
         <div class="card-body">
@@ -37,23 +36,16 @@
                             <td>{{ $loop->iteration }}</td>
                             <td>{{ $blog->title }}</td>
                             <td>{{ $blog->category }}</td>
-                            <td>
-                                <span class="badge badge-{{ $blog->status === 'published' ? 'success' : 'warning' }}">
-                                    {{ $blog->status }}
-                                </span>
-                            </td>
+                            <td><span class="badge badge-{{ $blog->status == 'published' ? 'success' : 'warning' }}">{{ $blog->status }}</span></td>
                             <td>
                                 @if($blog->image)
-                                    <img src="{{ asset($blog->image) }}" alt="Blog Image" width="50">
+                                    <img src="{{ asset($blog->image) }}" alt="Blog Image" width="50" height="50" style="object-fit: cover; border-radius: 5px;">
                                 @else
                                     <span class="text-muted">No image</span>
                                 @endif
                             </td>
                             <td>{{ $blog->created_at->format('d M Y') }}</td>
                             <td>
-                                <a href="#" class="btn btn-info btn-sm" data-toggle="modal" data-target="#viewModal{{ $blog->id }}">
-                                    <i class="fas fa-eye"></i>
-                                </a>
                                 <a href="#" class="btn btn-warning btn-sm" data-toggle="modal" data-target="#editModal{{ $blog->id }}">
                                     <i class="fas fa-edit"></i>
                                 </a>
@@ -66,6 +58,70 @@
                                 </form>
                             </td>
                         </tr>
+                        <!-- Edit Modal -->
+                        <div class="modal fade" id="editModal{{ $blog->id }}" tabindex="-1" role="dialog">
+                            <div class="modal-dialog modal-lg" role="document">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title">Edit Blog</h5>
+                                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                            <span aria-hidden="true">&times;</span>
+                                        </button>
+                                    </div>
+                                    <form action="{{ route('dashboard.blog.update', $blog->id) }}" method="POST" enctype="multipart/form-data">
+                                        @csrf
+                                        @method('PUT')
+                                        <div class="modal-body">
+                                            <div class="form-group">
+                                                <label>Judul</label>
+                                                <input type="text" name="title" class="form-control" value="{{ $blog->title }}" required>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label>Slug</label>
+                                                <input type="text" name="slug" class="form-control" value="{{ $blog->slug }}" required>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label>Konten</label>
+                                                <textarea name="content" class="summernote">{{ $blog->content }}</textarea>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label>Kategori</label>
+                                                <select name="category" class="form-control" required>
+                                                    <option value="berita" {{ $blog->category == 'berita' ? 'selected' : '' }}>Berita</option>
+                                                    <option value="artikel" {{ $blog->category == 'artikel' ? 'selected' : '' }}>Artikel</option>
+                                                    <option value="pengumuman" {{ $blog->category == 'pengumuman' ? 'selected' : '' }}>Pengumuman</option>
+                                                </select>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label>Status</label>
+                                                <select name="status" class="form-control" required>
+                                                    <option value="draft" {{ $blog->status == 'draft' ? 'selected' : '' }}>Draft</option>
+                                                    <option value="published" {{ $blog->status == 'published' ? 'selected' : '' }}>Published</option>
+                                                </select>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label>Gambar</label>
+                                                <input type="file" name="image" class="form-control" accept="image/*">
+                                                @if($blog->image)
+                                                    <div class="mt-2">
+                                                        <img src="{{ asset($blog->image) }}" alt="Current Image" style="max-height: 100px">
+                                                    </div>
+                                                @endif
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button>
+                                            <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
                         @endforeach
                     </tbody>
                 </table>
@@ -73,50 +129,44 @@
         </div>
     </div>
 </div>
-
-@foreach($blogs as $blog)
-<!-- View Modal -->
-<div class="modal fade" id="viewModal{{ $blog->id }}" tabindex="-1" role="dialog">
-    <div class="modal-dialog modal-lg" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Detail Blog</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-md-12">
-                        <img src="{{ asset($blog->image) }}" alt="Blog Image" class="img-fluid mb-3">
-                        <h3>{{ $blog->title }}</h3>
-                        <p class="text-muted">
-                            Kategori: {{ $blog->category }} | 
-                            Status: {{ $blog->status }} | 
-                            Tanggal: {{ $blog->created_at->format('d M Y') }}
-                        </p>
-                        <div class="content">
-                            {!! $blog->content !!}
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-@endforeach
-
 @endsection
 
 @push('styles')
 <link rel="stylesheet" href="{{ asset('assets/modules/datatables/datatables.min.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/modules/summernote/summernote-bs4.css') }}">
 @endpush
 
 @push('scripts')
 <script src="{{ asset('assets/modules/datatables/datatables.min.js') }}"></script>
+<script src="{{ asset('assets/modules/summernote/summernote-bs4.js') }}"></script>
 <script>
-    $(document).ready(function() {
-        $('#blogTable').DataTable();
+$(document).ready(function() {
+    $('#blogTable').DataTable();
+    
+    // Initialize Summernote for edit modal
+    $('.modal').on('shown.bs.modal', function() {
+        $(this).find('.summernote').summernote({
+            height: 300,
+            toolbar: [
+                ['style', ['style']],
+                ['font', ['bold', 'underline', 'clear']],
+                ['color', ['color']],
+                ['para', ['ul', 'ol', 'paragraph']],
+                ['table', ['table']],
+                ['insert', ['link', 'picture']],
+                ['view', ['fullscreen', 'help']]
+            ]
+        });
     });
+
+    // Auto generate slug from title in edit modal
+    $('input[name="title"]').on('keyup', function() {
+        let title = $(this).val();
+        let slug = title.toLowerCase()
+                       .replace(/[^\w ]+/g, '')
+                       .replace(/ +/g, '-');
+        $(this).closest('form').find('input[name="slug"]').val(slug);
+    });
+});
 </script>
 @endpush

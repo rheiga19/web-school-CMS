@@ -1,58 +1,67 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="bg-slate-50">
-    <div class="container mx-auto px-4 py-12">
-        <div class="flex flex-col lg:flex-row gap-8">
-            <!-- Left Column - Coming Soon -->
-            <div class="lg:w-2/3">
-                <div class="h-full flex items-center justify-center">
-                    <div class="text-center">
-                        <h1 class="text-6xl font-bold text-slate-800 mb-4">Coming Soon</h1>
-                        <p class="text-xl text-slate-600">Our blog content will be available shortly.</p>
-                    </div>
-                </div>
-            </div>
+<div class="bg-gradient-to-b from-slate-50 to-white min-h-screen">
+    <!-- Hero Section -->
+    <div class="container mx-auto px-4 py-16">
+        <div class="text-center mb-16">
+            <h1 class="text-5xl font-bold text-slate-800 mb-4">Latest Updates & News</h1>
+            <p class="text-xl text-slate-600 max-w-2xl mx-auto">Stay informed with our latest news, events, and educational insights.</p>
+        </div>
 
-            <!-- Right Column - Sidebar -->
-            <div class="lg:w-1/3 space-y-8 mb-12">
-                <!-- Kepala Sekolah Card -->
-                <div class="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300">
-                    <div class="p-6">
-                        <div class="text-center">
-                            <img src="https://fakeimg.pl/600x400?text=image" alt="Kepala Sekolah" class="w-40 h-40 rounded-full mx-auto mb-4 object-cover">
-                            <h3 class="font-bold text-lg text-slate-800">H. Sony Setiadi S.T. S.E</h3>
-                            <p class="text-slate-600 text-sm mt-2">Ketua Yayasan Lembaga Guna Cipta</p>
-                            <p class="text-slate-600 mt-4">Guna-kan Kesempatan Guna-Kan Kesuksesan.</p>
+        <!-- Blog Posts Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            @if($blogs->count() > 0)
+                @foreach($blogs as $blog)
+                    <article class="bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden group">
+                        <div class="relative">
+                            @if($blog->image)
+                                <div class="aspect-w-16 aspect-h-9 overflow-hidden">
+                                    <img src="{{ asset($blog->image) }}" 
+                                         alt="{{ $blog->title }}" 
+                                         class="w-full h-[250px] object-cover group-hover:scale-105 transition-transform duration-500">
+                                </div>
+                            @endif
+                            <div class="absolute top-4 right-4">
+                                <span class="bg-red-600 text-white text-sm font-medium px-4 py-2 rounded-full">
+                                    {{ $blog->category }}
+                                </span>
+                            </div>
                         </div>
-                    </div>
-                </div>
-
-                <!-- Categories Card -->
-                <div class="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300">
-                    <div class="p-6">
-                        <h2 class="text-xl font-bold mb-4 text-slate-800">Categories</h2>
-                        <div class="space-y-3">
-                            <a href="#" class="flex items-center justify-between p-3 rounded-lg hover:bg-slate-50 transition">
-                                <span class="text-slate-700">News</span>
-                                <span class="bg-blue-50 text-blue-700 text-xs font-medium px-2.5 py-0.5 rounded">24</span>
-                            </a>
-                            <a href="#" class="flex items-center justify-between p-3 rounded-lg hover:bg-slate-50 transition">
-                                <span class="text-slate-700">Education</span>
-                                <span class="bg-blue-50 text-blue-700 text-xs font-medium px-2.5 py-0.5 rounded">15</span>
-                            </a>
-                            <a href="#" class="flex items-center justify-between p-3 rounded-lg hover:bg-slate-50 transition">
-                                <span class="text-slate-700">Events</span>
-                                <span class="bg-blue-50 text-blue-700 text-xs font-medium px-2.5 py-0.5 rounded">8</span>
-                            </a>
-                            <a href="#" class="flex items-center justify-between p-3 rounded-lg hover:bg-slate-50 transition">
-                                <span class="text-slate-700">Community</span>
-                                <span class="bg-blue-50 text-blue-700 text-xs font-medium px-2.5 py-0.5 rounded">12</span>
+                        <div class="p-6">
+                            <div class="flex items-center gap-4 mb-4 text-sm text-slate-600">
+                                <span class="flex items-center gap-2">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                    </svg>
+                                    {{ $blog->created_at->format('M d, Y') }}
+                                </span>
+                            </div>
+                            <h2 class="text-xl font-bold text-slate-800 mb-4 group-hover:text-red-600 transition-colors">
+                                {{ $blog->title }}
+                            </h2>
+                            <p class="text-slate-600 leading-relaxed mb-6 line-clamp-3">
+                                {{ Str::limit(strip_tags($blog->content), 150) }}
+                            </p>
+                            <a href="{{ route('blog.show', $blog->slug) }}" 
+                               class="inline-flex items-center gap-2 text-white bg-red-600 hover:bg-red-700 px-6 py-3 rounded-full font-semibold transition-colors">
+                                Read More 
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                                </svg>
                             </a>
                         </div>
-                    </div>
+                    </article>
+                @endforeach
+            @else
+                <div class="col-span-full text-center py-20 bg-white rounded-2xl shadow-sm">
+                    <svg class="w-20 h-20 text-slate-300 mx-auto mb-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
+                    </svg>
+                    <h2 class="text-4xl font-bold text-slate-800 mb-4">Coming Soon</h2>
+                    <p class="text-xl text-slate-600">Our blog content will be available shortly.</p>
                 </div>
-            </div>
+            @endif
         </div>
     </div>
 </div>
