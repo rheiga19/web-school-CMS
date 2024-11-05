@@ -6,17 +6,11 @@ use App\Http\Controllers\EventController;
 use App\Http\Controllers\GalleryFotoController;
 use App\Http\Controllers\VideoGalleryController;
 use App\Http\Controllers\SosialMediaController;
+use App\Http\Controllers\LinkTerkaitController;
+
+
 use App\Http\Controllers\Auth\DashboardController;
 use Illuminate\Support\Facades\Route;
-
-// route API Sosmed
-use App\Http\Controllers\FacebookController;
-use App\Http\Controllers\YoutubeController;
-use App\Http\Controllers\InstagramController;
-
-Route::get('/facebook-posts', [FacebookController::class, 'getPosts'])->name('facebook.posts');
-Route::get('/youtube-posts', [YoutubeController::class, 'getPosts'])->name('youtube.posts');
-Route::get('/instagram-posts', [InstagramController::class, 'getPosts'])->name('instagram.posts');
 
 // Frontend Routes
 Route::get('/', function () {
@@ -25,11 +19,21 @@ Route::get('/', function () {
 
 Route::get('/about', [AboutController::class, 'index'])->name('about');
 Route::get('/blog', [BlogController::class, 'index'])->name('blog');
+Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
+
 Route::get('/event', [EventController::class, 'index'])->name('event');
+Route::get('/event/{id}', [EventController::class, 'single'])->name('singleevent');
+
 Route::get('/gallery-foto', [GalleryFotoController::class, 'index'])->name('galleryfoto');
 Route::get('/video-gallery', [VideoGalleryController::class, 'index'])->name('videogallery');
 Route::get('/sosmed',[SosialMediaController::class,'index'])->name('sosmed');
-Route::get('/single-event',[EventController::class,'single'])->name('singleevent');
+
+Route::get('/link-terkait', [LinkTerkaitController::class, 'show'])->name('linkterkait.show');
+Route::get('/link-terkait', [LinkTerkaitController::class, 'index'])->name('link-terkait.index');
+
+
+Route::get('/prestasi', [GalleryFotoController::class, 'prestasi'])->name('prestasi');
+
 
 // Backend Routes
 Route::middleware(['auth', 'verified'])->group(function () {
@@ -49,6 +53,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Blog Routes
     Route::get('/dashboard/blog', [DashboardController::class, 'blog'])->name('dashboard.blog');
     Route::get('/dashboard/blog/add', [DashboardController::class, 'addBlog'])->name('dashboard.blog.add');
+    Route::post('/dashboard/blog/store', [DashboardController::class, 'storeBlog'])->name('dashboard.blog.store');
+    Route::get('/dashboard/blog/{blog}/edit', [DashboardController::class, 'editBlog'])->name('dashboard.blog.edit');
+    Route::put('/dashboard/blog/{blog}', [DashboardController::class, 'updateBlog'])->name('dashboard.blog.update');
+    Route::delete('/dashboard/blog/{blog}', [DashboardController::class, 'deleteBlog'])->name('dashboard.blog.delete');
+
 
     //event Routes
     Route::get('/dashboard/event', [DashboardController::class, 'event'])->name('dashboard.event');
@@ -66,7 +75,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard/galleryfoto/{gallery}/edit', [DashboardController::class, 'editGallery'])->name('dashboard.galleryfoto.edit');
     Route::put('/dashboard/galleryfoto/{gallery}', [DashboardController::class, 'updateGallery'])->name('dashboard.galleryfoto.update');
     Route::delete('/dashboard/galleryfoto/{gallery}', [DashboardController::class, 'deleteGallery'])->name('dashboard.galleryfoto.delete');
-
 
 
     //video galery Routes
