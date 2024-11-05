@@ -45,9 +45,9 @@
                     </button>
                     <div class="absolute left-0 mt-2 w-48 rounded-lg shadow-lg bg-white ring-1 ring-black ring-opacity-5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition duration-200">
                         <div class="py-1">
-                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-red-50">SMP GUNA CIPTA</a>
-                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-red-50">SMA GUNA CIPTA</a>
-                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-red-50">SMK GUNA CIPTA</a>
+                            <a href="https://ppdbsmp.gunacipta.sch.id/" class="block px-4 py-2 text-sm text-gray-700 hover:bg-red-50">SMP GUNA CIPTA</a>
+                            <a href="https://ppdbsma.gunacipta.sch.id/" class="block px-4 py-2 text-sm text-gray-700 hover:bg-red-50">SMA GUNA CIPTA</a>
+                            <a href="https://ppdbsmk.gunacipta.sch.id/" class="block px-4 py-2 text-sm text-gray-700 hover:bg-red-50">SMK GUNA CIPTA</a>
                         </div>
                     </div>
                 </li>
