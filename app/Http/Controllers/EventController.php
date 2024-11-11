@@ -6,10 +6,13 @@ use App\Models\Event;
 
 class EventController extends Controller{
     public function index(){
-        return view('frontend.pages.event.event');
+        $event = Event::orderBy('event_date','asc')->get();
+        return view('frontend.pages.event.event', compact('event'));
     }
 
-    public function single(){
-        return view('frontend.pages.event.singleevent');
-    }
+    public function single($id){
+    $item = Event::findOrFail($id);
+    return view('frontend.pages.event.singleevent', compact('item'));
+}
+
 }

@@ -18,6 +18,10 @@ class Event extends Model
         'status'
     ];
 
+    protected $casts =[
+        'event_date' => 'datetime'
+    ];
+
     protected $dates = ['event_date', 'created_at', 'updated_at'];
 
     public function user()

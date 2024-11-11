@@ -6,6 +6,7 @@ use App\Http\Controllers\EventController;
 use App\Http\Controllers\GalleryFotoController;
 use App\Http\Controllers\VideoGalleryController;
 use App\Http\Controllers\SosialMediaController;
+use App\Http\Controllers\LinkTerkaitController;
 
 
 use App\Http\Controllers\Auth\DashboardController;
@@ -19,14 +20,22 @@ Route::get('/', function () {
 Route::get('/about', [AboutController::class, 'index'])->name('about');
 Route::get('/blog', [BlogController::class, 'index'])->name('blog');
 Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
+
 Route::get('/event', [EventController::class, 'index'])->name('event');
+Route::get('/event/{id}', [EventController::class, 'single'])->name('singleevent');
+
 Route::get('/gallery-foto', [GalleryFotoController::class, 'index'])->name('galleryfoto');
 Route::get('/video-gallery', [VideoGalleryController::class, 'index'])->name('videogallery');
 Route::get('/sosmed',[SosialMediaController::class,'index'])->name('sosmed');
-Route::get('/single-event',[EventController::class,'single'])->name('singleevent');
 
-// Link Terkait Routes
+Route::get('/link-terkait', [LinkTerkaitController::class, 'show'])->name('linkterkait.show');
 Route::get('/link-terkait', [LinkTerkaitController::class, 'index'])->name('link-terkait.index');
+
+//tes Api get Facebook
+Route::get('/facebook-json', [BlogController::class, 'facebook']);
+
+
+Route::get('/prestasi', [GalleryFotoController::class, 'prestasi'])->name('prestasi');
 
 
 // Backend Routes

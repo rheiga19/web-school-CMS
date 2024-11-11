@@ -1,84 +1,23 @@
-<div class="container mx-auto px-4 py-8">
-    <h2 class="text-3xl font-bold text-center mb-8">Link Terkait</h2>
-    <div class="swiper-container md:hidden">
-        <div class="swiper-wrapper">
-            <div class="swiper-slide">
-                <a href="#" class="block w-full">
-                    <img src="{{ asset('asset/img/smpgunacipta.png') }}" alt="Link 1" class="w-full h-20 object-contain rounded-lg">
-                </a>
-            </div>
-            <div class="swiper-slide">
-                <a href="#" class="block w-full">
-                    <img src="{{ asset('asset/img/smagunacipta.png') }}" alt="Link 2" class="w-full h-20 object-contain rounded-lg">
-                </a>
-            </div>
-            <div class="swiper-slide">
-                <a href="#" class="block w-full">
-                    <img src="{{ asset('asset/img/smkgunacipta.png') }}" alt="Link 3" class="w-full h-20 object-contain rounded-lg">
-                </a>
-            </div>
-            <div class="swiper-slide">
-                <a href="#" class="block w-full">
-                    <img src="{{ asset('asset/img/logo.png') }}" alt="Link 4" class="w-full h-20 object-contain rounded-lg">
-                </a>
-            </div>
-            <div class="swiper-slide">
-                <a href="#" class="block w-full">
-                    <img src="{{ asset('asset/img/logo.png') }}" alt="Link 4" class="w-full h-20 object-contain rounded-lg">
-                </a>
-            </div>
-            <div class="swiper-slide">
-                <a href="#" class="block w-full">
-                    <img src="{{ asset('asset/img/logo.png') }}" alt="Link 4" class="w-full h-20 object-contain rounded-lg">
-                </a>
-            </div>
+<div class="container mx-auto px-4 py-12">
+    <h2 class="text-2xl md:text-3xl font-bold text-center mb-10 text-gray-800">Link Terkait</h2>
+    
+    <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-6">
+        @foreach($linkTerkaits as $link)
+        <div class="transform transition-all duration-300 hover:scale-105">
+            <a href="{{ $link->url }}" 
+               class="group block w-full bg-white p-4 rounded-xl shadow-sm hover:shadow-lg transition-all duration-300" 
+               
+               target="_blank"
+               rel="noopener noreferrer">
+                <img src="{{ $link->image }}" 
+                     alt="{{ $link->nama }}" 
+                     class="w-full h-24 object-contain rounded-lg"
+                     loading="lazy">
+                <p class="mt-2 text-sm text-center text-gray-600">
+                    {{ Str::limit($link->nama, 30) }}
+                </p>
+            </a>
         </div>
-    </div>
-    <div class="hidden md:grid grid-cols-3 lg:grid-cols-6 gap-4">
-        <!-- Desktop version (same as before) -->
-         <div class="swiper-slide">
-                <a href="#" class="block w-full">
-                    <img src="{{ asset('asset/img/smpgunacipta.png') }}" alt="Link 1" class="w-full h-20 object-contain rounded-lg">
-                </a>
-            </div>
-            <div class="swiper-slide">
-                <a href="#" class="block w-full">
-                    <img src="{{ asset('asset/img/smagunacipta.png') }}" alt="Link 2" class="w-full h-20 object-contain rounded-lg">
-                </a>
-            </div>
-            <div class="swiper-slide">
-                <a href="#" class="block w-full">
-                    <img src="{{ asset('asset/img/smkgunacipta.png') }}" alt="Link 3" class="w-full h-20 object-contain rounded-lg">
-                </a>
-            </div>
-            <div class="swiper-slide">
-                <a href="#" class="block w-full">
-                    <img src="{{ asset('asset/img/logo.png') }}" alt="Link 4" class="w-full h-20 object-contain rounded-lg">
-                </a>
-            </div>
-            <div class="swiper-slide">
-                <a href="#" class="block w-full">
-                    <img src="{{ asset('asset/img/logo.png') }}" alt="Link 4" class="w-full h-20 object-contain rounded-lg">
-                </a>
-            </div>
-            <div class="swiper-slide">
-                <a href="#" class="block w-full">
-                    <img src="{{ asset('asset/img/logo.png') }}" alt="Link 4" class="w-full h-20 object-contain rounded-lg">
-                </a>
-            </div>
+        @endforeach
     </div>
 </div>
-
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        new Swiper('.swiper-container', {
-            slidesPerView: 1,
-            spaceBetween: 10,
-            autoplay: {
-                delay: 3000,
-                disableOnInteraction: false,
-            },
-            loop: true,
-        });
-    });
-</script>

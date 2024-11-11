@@ -18,5 +18,9 @@
     z-index: 1000; /* Lebih tinggi dari elemen lain */
 }
 
-/* Jika menggunakan Tailwind CSS, Anda bisa menggunakan utility classes */
+.html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
 
+/* Jika menggunakan Tailwind CSS, Anda bisa menggunakan utility classes */
