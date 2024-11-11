@@ -42,9 +42,8 @@ return [
     ],
 
     'facebook' => [
-        'client_id' => env('FACEBOOK_CLIENT_ID'),
-        'client_secret' => env('FACEBOOK_CLIENT_SECRET'),
-        'redirect' => env('FACEBOOK_REDIRECT_URI'),
+        'channel_id' => env('FACEBOOK_CHANNEL_ID'),
+        'api_key' => env('FACEBOOK_API_KEY'),
     ],
 
     'instagram' => [

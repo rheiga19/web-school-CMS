@@ -4,9 +4,11 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             @forelse($blogs as $blog)
                 <div class="bg-white rounded-lg shadow-md overflow-hidden">
-                    <img src="{{ $blog->image }}" 
-                         alt="{{ $blog->title }}" 
-                         class="w-full h-48 object-cover">
+                    <div class="aspect-w-16 aspect-h-9">
+                        <img src="{{ $blog->image }}" 
+                             alt="{{ $blog->title }}" 
+                             class="w-full h-full object-contain">
+                    </div>
                     <div class="p-6">
                         <div class="flex items-center mb-2">
                             <span class="text-sm text-gray-500">
@@ -21,7 +23,7 @@
                         <div class="text-gray-600 mb-4 line-clamp-3">
                             {!! strip_tags($blog->description) !!}
                         </div>
-                        <div class="flex justify-between items-center">
+                        <div class="flex justify-end">
                             <a href="{{ route('blog.show', $blog->slug) }}" 
                                class="text-white bg-gradient-to-r from-red-400 via-red-500 to-red-600 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 shadow-lg shadow-red-500/50 dark:shadow-lg dark:shadow-red-800/80 font-medium rounded-lg text-sm px-5 py-2.5 text-center">
                                 Baca Selengkapnya

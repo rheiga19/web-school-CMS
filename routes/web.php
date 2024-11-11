@@ -31,6 +31,9 @@ Route::get('/sosmed',[SosialMediaController::class,'index'])->name('sosmed');
 Route::get('/link-terkait', [LinkTerkaitController::class, 'show'])->name('linkterkait.show');
 Route::get('/link-terkait', [LinkTerkaitController::class, 'index'])->name('link-terkait.index');
 
+//tes Api get Facebook
+Route::get('/facebook-json', [BlogController::class, 'facebook']);
+
 
 Route::get('/prestasi', [GalleryFotoController::class, 'prestasi'])->name('prestasi');
 

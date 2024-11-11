@@ -144,7 +144,42 @@ $(document).ready(function() {
     $('#blogTable').DataTable();
     
     // Initialize Summernote for edit modal
+    $('.summernote').summernote({
+        height: 300,
+        toolbar: [
+            ['style', ['style']],
+            ['font', ['bold', 'underline', 'clear']],
+            ['color', ['color']],
+            ['para', ['ul', 'ol', 'paragraph']],
+            ['table', ['table']],
+            ['insert', ['link', 'picture']],
+            ['view', ['fullscreen', 'help']]
+        ]
+    });
+
+    // Fix modal backdrop issue
+    $(document).ready(function(){
+        $('.modal-backdrop').remove();
+
+        $('.modal').on('hide.bs.modal', function () {
+            $('.modal-backdrop').remove();
+            $('body').removeClass('modal-open');
+        });
+    });
+    });
+
+    // Auto generate slug from title
+    $('input[name="title"]').on('keyup', function() {
+        let title = $(this).val();
+        let slug = title.toLowerCase()
+                       .replace(/[^\w ]+/g, '')
+                       .replace(/ +/g, '-');
+        $(this).closest('form').find('input[name="slug"]').val(slug);
+    });
+
+    // Reinitialize Summernote when modal opens
     $('.modal').on('shown.bs.modal', function() {
+        $(this).find('.summernote').summernote('destroy');
         $(this).find('.summernote').summernote({
             height: 300,
             toolbar: [
@@ -158,15 +193,7 @@ $(document).ready(function() {
             ]
         });
     });
-
-    // Auto generate slug from title in edit modal
-    $('input[name="title"]').on('keyup', function() {
-        let title = $(this).val();
-        let slug = title.toLowerCase()
-                       .replace(/[^\w ]+/g, '')
-                       .replace(/ +/g, '-');
-        $(this).closest('form').find('input[name="slug"]').val(slug);
-    });
 });
 </script>
 @endpush
+
