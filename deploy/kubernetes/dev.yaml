@@ -168,17 +168,15 @@ spec:
         app.kubernetes.io/name: gunacipta-dev
     spec:
       affinity:
-        podAntiAffinity:
-          preferredDuringSchedulingIgnoredDuringExecution:
-            - weight: 100
-              podAffinityTerm:
-                labelSelector:
-                  matchLabels:
-                    app.kubernetes.io/instance: gunacipta-dev
-                    app.kubernetes.io/name: gunacipta-dev
-                topologyKey: "kubernetes.io/hostname"
-      imagePullSecrets: 
-        - name: winter-registry
+          podAntiAffinity:
+            preferredDuringSchedulingIgnoredDuringExecution:
+              - weight: 100
+                podAffinityTerm:
+                  labelSelector:
+                    matchLabels:
+                      app.kubernetes.io/instance: gunacipta-dev
+                      app.kubernetes.io/name: gunacipta-dev
+                  topologyKey: "kubernetes.io/hostname"
       containers:
         - name: web
           image: git.winteraccess.id/winter-access/gunacipta-web:dev
@@ -199,6 +197,12 @@ spec:
                 secretKeyRef:
                   name: gunacipta-dev-secret
                   key: YOUTUBE_API_KEY
+            # - name: SENTRY_LARAVEL_DSN
+            #   value: "https://427a7d389d1d46f481eb7e90226ad0eb@error-tracking.cifo.co.id/1"
+            # - name: SENTRY_TRACES_SAMPLE_RATE
+            #   value: "1.0"
+            # - name: VITE_SENTRY_DSN_PUBLIC
+            #   value: "https://427a7d389d1d46f481eb7e90226ad0eb@error-tracking.cifo.co.id/1"
           resources:
             limits:
               cpu: "500m"
@@ -207,7 +211,7 @@ spec:
               cpu: "100m"
               memory: 512M
           ports:
-            - containerPort: 3002
+            - containerPort: 80
               name: http
               protocol: TCP
           securityContext:
@@ -219,14 +223,20 @@ spec:
           terminationMessagePath: /dev/termination-log
           terminationMessagePolicy: File
           volumeMounts:
-            - mountPath: /logs
+            - mountPath: /app/logs
               name: logs
+            - mountPath: /run/apache2
+              name: run
             - mountPath: /tmp
               name: tmp
-            - mountPath: /app/.env
+            - mountPath: /app/htdocs/.env
               subPath: '.env'
               name: config
-            - mountPath: /public
+            - mountPath: /app/htdocs/bootstrap/cache
+              name: cache
+            - mountPath: /app/htdocs/storage
+              name: storage
+            - mountPath: /app/htdocs/public
               name: public
       initContainers:
         - name: init
@@ -249,6 +259,12 @@ spec:
                 secretKeyRef:
                   name: gunacipta-dev-secret
                   key: YOUTUBE_API_KEY
+            # - name: SENTRY_LARAVEL_DSN
+            #   value: "https://427a7d389d1d46f481eb7e90226ad0eb@error-tracking.cifo.co.id/1"
+            # - name: SENTRY_TRACES_SAMPLE_RATE
+            #   value: "1.0"
+            # - name: VITE_SENTRY_DSN_PUBLIC
+            #   value: "https://427a7d389d1d46f481eb7e90226ad0eb@error-tracking.cifo.co.id/1"
           resources:
             limits:
               cpu: "500m"
@@ -256,10 +272,6 @@ spec:
             requests:
               cpu: "100m"
               memory: 512M
-          ports:
-            - containerPort: 80
-              name: http
-              protocol: TCP
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
@@ -269,15 +281,23 @@ spec:
           terminationMessagePath: /dev/termination-log
           terminationMessagePolicy: File
           volumeMounts:
-            - mountPath: /logs
+            - mountPath: /app/logs
               name: logs
+            - mountPath: /run/apache2
+              name: run
             - mountPath: /tmp
               name: tmp
-            - mountPath: /app/.env
+            - mountPath: /app/htdocs/.env
               subPath: '.env'
               name: config
-            - mountPath: /public
+            - mountPath: /app/htdocs/bootstrap/cache
+              name: cache
+            - mountPath: /app/htdocs/storage
+              name: storage
+            - mountPath: /app/htdocs/public
               name: public
+      imagePullSecrets:
+        - name: winter-registry
       dnsPolicy: ClusterFirst
       restartPolicy: Always
       schedulerName: default-scheduler
@@ -309,7 +329,7 @@ metadata:
   namespace: website-dev
   annotations:
     traefik.ingress.kubernetes.io/service.sticky.cookie: "true"
-    traefik.ingress.kubernetes.io/service.sticky.cookie.name: "gunacipta-dev"
+    traefik.ingress.kubernetes.io/service.sticky.cookie.name: "gunaccipta-dev"
     traefik.ingress.kubernetes.io/service.sticky.cookie.secure: "true"
     traefik.ingress.kubernetes.io/service.sticky.cookie.samesite: "none"
   labels:
@@ -350,7 +370,7 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-  - host: dev.school.gunacipta.sch.id
+  - host: school.gunacipta.sch.id
     http:
       paths:
       - backend:
@@ -378,7 +398,7 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-  - host: dev.school.gunacipta.sch.id
+  - host: school.gunacipta.sch.id
     http:
       paths:
       - backend:
@@ -390,5 +410,5 @@ spec:
         pathType: Prefix
   tls:
   - hosts:
-    - dev.school.gunacipta.sch.id
+    - school.gunacipta.sch.id
     secretName: gunacipta-dev-tls
