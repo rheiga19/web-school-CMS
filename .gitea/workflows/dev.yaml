@@ -1,15 +1,14 @@
 name: Deploy dev environment to kubernetes cluster
-on:
+'on':
   push:
     branches:
     - dev
-
 jobs:
   build:
     name: Build and push image
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/catthehacker/ubuntu:act-latest
+      image: 'ghcr.io/catthehacker/ubuntu:act-latest'
     steps:
     - name: Check out repository code
       uses: actions/checkout@v3
@@ -17,7 +16,7 @@ jobs:
       id: get-version
       uses: ActionsTools/read-json-action@main
       with:
-        file_path: "composer.json"
+        file_path: composer.json
     - name: Get short SHA
       id: get-short-sha
       run: |
@@ -27,8 +26,8 @@ jobs:
       uses: docker/login-action@v3
       with:
         registry: git.winteraccess.id
-        username: ${{ vars.REGISTRY_USER }}
-        password: ${{ secrets.REGISTRY_TOKEN }}
+        username: '${{ vars.REGISTRY_USER }}'
+        password: '${{ secrets.REGISTRY_TOKEN }}'
     - name: Build and push to registry
       uses: docker/build-push-action@v5
       with:
@@ -43,7 +42,7 @@ jobs:
     needs:
     - build
     container:
-      image: ghcr.io/catthehacker/ubuntu:act-latest
+      image: 'ghcr.io/catthehacker/ubuntu:act-latest'
     steps:
     - name: Check out repository code
       uses: actions/checkout@v3
@@ -53,8 +52,8 @@ jobs:
       uses: azure/k8s-set-context@v2
       with:
         method: service-account
-        k8s-url: ${{ vars.KUBE_URL }}
-        k8s-secret: ${{ secrets.KUBE_SECRET }}
+        k8s-url: '${{ vars.KUBE_URL }}'
+        k8s-secret: '${{ secrets.KUBE_SECRET }}'
     - name: Deploy to the Kubernetes cluster
       uses: azure/k8s-deploy@v5
       with:
@@ -62,7 +61,7 @@ jobs:
         namespace: website-dev
         manifests: |
           deploy/kubernetes/dev.yaml
-        images: |
+        images: >
           git.winteraccess.id/${{ gitea.repository }}:${{ needs.versioning.outputs.next-version }}
   set-next-version:
     name: Commit back to repo with new version
@@ -71,15 +70,15 @@ jobs:
     - build
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/catthehacker/ubuntu:act-latest
+      image: 'ghcr.io/catthehacker/ubuntu:act-latest'
     steps:
     - name: Check out repository code
       uses: actions/checkout@v4
     - name: Replace version in package.json
       uses: richardrigutins/replace-in-files@v2
       with:
-        files: 'package.json'
-        search-text: ${{ needs.versioning.outputs.current-version }}
-        replacement-text: ${{ needs.versioning.outputs.next-version }}
+        files: package.json
+        search-text: '${{ needs.versioning.outputs.current-version }}'
+        replacement-text: '${{ needs.versioning.outputs.next-version }}'
     - name: Commit back to repo
       uses: stefanzweifel/git-auto-commit-action@v5
