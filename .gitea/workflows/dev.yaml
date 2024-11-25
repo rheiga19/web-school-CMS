@@ -36,7 +36,8 @@ jobs:
           file: deploy/docker/Dockerfile
           push: true
           tags: |
-            git.winteraccess.id/winter-access/gunacipta-web:dev                        
+            git.winteraccess.id/${{ gitea.repository }}:${{ needs.versioning.outputs.next-version }}
+            git.winteraccess.id/${{ gitea.repository }}:dev                           
   deploy:
     name: Deploy to kubernetes cluster
     runs-on: ubuntu-latest
@@ -77,4 +78,23 @@ jobs:
           manifests: |
             deploy/kubernetes/dev.yaml                                                            
           images: |
-            git.winteraccess.id/winter-access/gunacipta-web:${{ steps.get-version.outputs.version }}-dev-${{ steps.get-short-sha.outputs.id }}                        
+            git.winteraccess.id/${{ gitea.repository }}:${{ needs.versioning.outputs.next-version }}
+  set-next-version: 
+    name: Commit back to repo with new version
+    needs:
+      - versioning
+      - build
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/catthehacker/ubuntu:act-latest
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@v4
+      - name: Replace version in package.json
+        uses: richardrigutins/replace-in-files@v2
+        with:
+          files: 'package.json'
+          search-text: ${{ needs.versioning.outputs.current-version }}
+          replacement-text: ${{ needs.versioning.outputs.next-version }}
+      - name: Commit back to repo
+        uses: stefanzweifel/git-auto-commit-action@v5
