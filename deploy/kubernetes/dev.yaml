@@ -17,7 +17,7 @@ data:
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: gunacipta-dev-secret
+  name: gunacipta-dev-config
   namespace: website-dev
   labels:
     app.kubernetes.io/instance: gunacipta-dev
@@ -155,7 +155,7 @@ spec:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: gunacipta-dev-secret
+  name: gunacipta-dev
   namespace: website-dev
   labels:
     app.kubernetes.io/instance: gunacipta-dev
