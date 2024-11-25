@@ -182,15 +182,15 @@ spec:
         app.kubernetes.io/name: gunacipta-dev
     spec:
       affinity:
-          podAntiAffinity:
-            preferredDuringSchedulingIgnoredDuringExecution:
-              - weight: 100
-                podAffinityTerm:
-                  labelSelector:
-                    matchLabels:
-                      app.kubernetes.io/instance: gunacipta-dev
-                      app.kubernetes.io/name: gunacipta-dev
-                  topologyKey: "kubernetes.io/hostname"
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                labelSelector:
+                  matchLabels:
+                    app.kubernetes.io/instance: gunacipta-dev
+                    app.kubernetes.io/name: gunacipta-dev
+                topologyKey: "kubernetes.io/hostname"
       imagePullSecrets: 
         - name: winter-registry
       containers:
@@ -200,19 +200,19 @@ spec:
           env:
             - name: DB_PASSWORD
               valueFrom:
-              secretKeyRef:
-                name: gunacipta-dev-secret
-                key: DB_PASSWORD
+                secretKeyRef:
+                  name: gunacipta-dev-secret
+                  key: DB_PASSWORD
             - name: FACEBOOK_API_KEY
               valueFrom:
-              secretKeyRef:
-                name: gunacipta-dev-secret
-                key: FACEBOOK_API_KEY
+                secretKeyRef:
+                  name: gunacipta-dev-secret
+                  key: FACEBOOK_API_KEY
             - name: YOUTUBE_API_KEY
               valueFrom:
-              secretKeyRef:
-                name: gunacipta-dev-secret
-                key: YOUTUBE_API_KEY
+                secretKeyRef:
+                  name: gunacipta-dev-secret
+                  key: YOUTUBE_API_KEY
           resources:
             limits:
               cpu: "500m"
@@ -250,19 +250,19 @@ spec:
           env:
             - name: DB_PASSWORD
               valueFrom:
-              secretKeyRef:
-                name: gunacipta-dev-secret
-                key: DB_PASSWORD
+                secretKeyRef:
+                  name: gunacipta-dev-secret
+                  key: DB_PASSWORD
             - name: FACEBOOK_API_KEY
               valueFrom:
-              secretKeyRef:
-                name: gunacipta-dev-secret
-                key: FACEBOOK_API_KEY
+                secretKeyRef:
+                  name: gunacipta-dev-secret
+                  key: FACEBOOK_API_KEY
             - name: YOUTUBE_API_KEY
               valueFrom:
-              secretKeyRef:
-                name: gunacipta-dev-secret
-                key: YOUTUBE_API_KEY
+                secretKeyRef:
+                  name: gunacipta-dev-secret
+                  key: YOUTUBE_API_KEY
           resources:
             limits:
               cpu: "500m"
