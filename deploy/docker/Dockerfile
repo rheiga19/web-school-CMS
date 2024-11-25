@@ -2,7 +2,7 @@
 # STAGE 1: GET REQUIRED PHP PACKAGES
 ######
 
-FROM git.winteraccess.id/docker/composer:2.7.2-ubuntu-php8.0 AS php_build
+FROM git.winteraccess.id/docker/composer:2.7.2-ubuntu-php8.2 AS php_build
 LABEL maintainer="<Muhammad Ariq Akbar> ariqakbar.muhammad.ma16@gmail.com"
 
 WORKDIR /build
@@ -65,7 +65,7 @@ FROM ghcr.io/surnet/alpine-wkhtmltopdf:3.19.0-0.12.6-full AS wkhtmltopdf
 # STAGE 4: Build Runtime Container
 ######
 
-FROM php:8.2-cli AS runtime
+FROM git.winteraccess.id/docker/php:8.2-apache-alpine AS runtime
 LABEL maintainer="<Muhammad Ariq Akbar> ariqakbar.muhammad.ma16@gmail.com"
 
 ARG BUILD_ENV=dev
