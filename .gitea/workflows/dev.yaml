@@ -36,8 +36,6 @@ jobs:
           file: deploy/docker/Dockerfile
           push: true
           tags: |
-            git.winteraccess.id/winter-access/gunacipta-web:${{ steps.get-version.outputs.version }}-dev-${{ steps.get-short-sha.outputs.id }}
-            git.winteraccess.id/winter-access/gunacipta-web:${{ steps.get-version.outputs.version }}-dev
             git.winteraccess.id/winter-access/gunacipta-web:dev                        
   deploy:
     name: Deploy to kubernetes cluster
