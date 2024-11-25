@@ -36,7 +36,6 @@ jobs:
           file: deploy/docker/Dockerfile
           push: true
           tags: |
-            git.winteraccess.id/${{ gitea.repository }}:${{ needs.versioning.outputs.next-version }}
             git.winteraccess.id/${{ gitea.repository }}:dev                           
   deploy:
     name: Deploy to kubernetes cluster
