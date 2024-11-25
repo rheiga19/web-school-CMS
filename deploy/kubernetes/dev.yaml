@@ -374,16 +374,16 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-    - host: school.gunacipta.sch.id
-      http:
-        paths:
-          - backend:
-              service:
-                name: website-dev
-                port:
-                  number: 80
-            path: /
-            pathType: Prefix
+  - host: school.gunacipta.sch.id
+    http:
+      paths:
+        - backend:
+            service:
+              name: website-dev
+              port:
+                number: 80
+          path: /
+          pathType: Prefix
 ---
 apiVersion: networking.k8s.io/v1
 kind: Ingress
@@ -402,17 +402,17 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-    - host: school.gunacipta.sch.id
-      http:
-        paths:
-          - backend:
-              service:
-                name: gunacipta-dev
-                port:
-                  number: 80
-            path: /
-            pathType: Prefix
+  - host: school.gunacipta.sch.id
+    http:
+      paths:
+        - backend:
+            service:
+              name: gunacipta-dev
+              port:
+                number: 80
+          path: /
+          pathType: Prefix
   tls:
-    - hosts:
-        - school.gunacipta.sch.id
-      secretName: gunacipta-dev-tls
+  - hosts:
+    - school.gunacipta.sch.id
+    secretName: gunacipta-dev-tls
