@@ -104,7 +104,7 @@ data:
     INSTAGRAM_APP_ID=
 
     INSTAGRAMM_API_KEY=
-    INSTAGRAM_APP_ID=   
+    INSTAGRAM_APP_ID=
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -182,15 +182,15 @@ spec:
         app.kubernetes.io/name: gunacipta-dev
     spec:
       affinity:
-          podAntiAffinity:
-            preferredDuringSchedulingIgnoredDuringExecution:
-              - weight: 100
-                podAffinityTerm:
-                  labelSelector:
-                    matchLabels:
-                      app.kubernetes.io/instance: gunacipta-dev
-                      app.kubernetes.io/name: gunacipta-dev
-                  topologyKey: "kubernetes.io/hostname"
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                labelSelector:
+                  matchLabels:
+                    app.kubernetes.io/instance: gunacipta-dev
+                    app.kubernetes.io/name: gunacipta-dev
+                topologyKey: "kubernetes.io/hostname"
       containers:
         - name: web
           image: git.winteraccess.id/winter-access/gunacipta-web:dev
@@ -244,7 +244,7 @@ spec:
             - mountPath: /tmp
               name: tmp
             - mountPath: /app/htdocs/.env
-              subPath: '.env'
+              subPath: ".env"
               name: config
             - mountPath: /app/htdocs/bootstrap/cache
               name: cache
@@ -292,7 +292,7 @@ spec:
             - mountPath: /tmp
               name: tmp
             - mountPath: /app/htdocs/.env
-              subPath: '.env'
+              subPath: ".env"
               name: config
             - mountPath: /app/htdocs/bootstrap/cache
               name: cache
@@ -374,16 +374,16 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-  - host: school.gunacipta.sch.id
-    http:
-      paths:
-      - backend:
-          service:
-            name: website-dev
-            port:
-              number: 80
-        path: /
-        pathType: Prefix
+    - host: school.gunacipta.sch.id
+      http:
+        paths:
+          - backend:
+              service:
+                name: website-dev
+                port:
+                  number: 80
+            path: /
+            pathType: Prefix
 ---
 apiVersion: networking.k8s.io/v1
 kind: Ingress
@@ -402,17 +402,17 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-  - host: school.gunacipta.sch.id
-    http:
-      paths:
-      - backend:
-          service:
-            name: gunacipta-dev
-            port:
-              number: 80
-        path: /
-        pathType: Prefix
+    - host: school.gunacipta.sch.id
+      http:
+        paths:
+          - backend:
+              service:
+                name: gunacipta-dev
+                port:
+                  number: 80
+            path: /
+            pathType: Prefix
   tls:
-  - hosts:
-    - school.gunacipta.sch.id
-    secretName: gunacipta-dev-tls
+    - hosts:
+        - school.gunacipta.sch.id
+      secretName: gunacipta-dev-tls
