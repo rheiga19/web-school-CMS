@@ -492,7 +492,7 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-    - host: dev.gunacipta.sch.id
+    - host: dev.gunacipta.winteraccess.id
       http:
         paths:
           - backend:
@@ -504,5 +504,5 @@ spec:
             pathType: Prefix
   tls:
     - hosts:
-        - dev.gunacipta.sch.id
+        - dev.gunacipta.winteraccess.id
       secretName: gunacipta-dev-tls
