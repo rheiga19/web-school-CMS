@@ -24,6 +24,9 @@ chmod -R 755 ${APP_DIR}/storage/logs
 chmod -R 755 ${APP_DIR}/storage/framework/cache
 chmod -R 755 ${APP_DIR}/storage/framework/views
 chmod -R 755 ${APP_DIR}/storage/framework/sessions
+chmod -R 755 ${APP_DIR}/public/assets
+chmod -R 755 ${APP_DIR}/public/asset
+chmod -R 755 ${APP_DIR}/public/images
 
 echo ""
 echo "------------------------------"
