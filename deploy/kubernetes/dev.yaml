@@ -13,7 +13,6 @@ data:
   DB_PASSWORD: IUAuY2RjLl8r
   FACEBOOK_API_KEY: RUFBYVpDeG9aQll1azhCTzhKckExcE9oZG9kZ0JFUGxzV2VENHFiTFIwWkFncHVGcDlJOG5vUkp4ZGRDbU5VZHFocHVMd25XWVpCSmNLWkNRRHV6MlJpbERDRkhobGVJald4RXNra2poZ3Z3aGVWRUtFT1pDNjZzdGZkYUtIT2xwRlZDWkExSmJ4QjRkb0dCN2p2N3ZjbmhaQkt3MFhHOGhNUXZqV2pWRmEwUEFLajFBQ1Y1WkFaQ3dOcVFFemRxcmVwakRhVzg4aTZ2MkJHZTk3eHJPNHdzWkJFSFpDZVBXeHRxSGtXMFZjbzBidk9vdQ==
   YOUTUBE_API_KEY: QUl6YVN5Q3FaeWlGMVQwanM4UXpRSllmNVV6bUJ0dUFzU3d5Q2hZ
-  APP_KEY: pQmGauc4UlqMd/tKZOtmUK31dpBDkAf0JEoWHT2zNf4=
 
 ---
 apiVersion: v1
@@ -276,11 +275,6 @@ spec:
           image: git.winteraccess.id/winter-access/gunacipta-web:dev
           imagePullPolicy: Always
           env:
-            - name: APP_KEY
-              valueFrom:
-                secretKeyRef:
-                  name: gunacipta-dev-secret
-                  key: APP_KEY
             - name: APP_NAME
               value: "Gunacipta Development"
             - name: APP_ENV
@@ -350,11 +344,6 @@ spec:
           imagePullPolicy: Always
           command: ["/scripts/initialize"]
           env:
-            - name: APP_KEY
-              valueFrom:
-                secretKeyRef:
-                  name: gunacipta-dev-secret
-                  key: APP_KEY
             - name: APP_NAME
               value: "Gunacipta Development"
             - name: APP_ENV
