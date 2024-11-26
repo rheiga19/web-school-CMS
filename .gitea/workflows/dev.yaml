@@ -38,7 +38,6 @@ jobs:
             BUILD_ENV=dev            
           push: true
           tags: |
-            git.winteraccess.id/${{ gitea.repository }}:${{ steps.get-version.outputs.version }}-dev.${{ steps.get-short-sha.outputs.id }}
             git.winteraccess.id/${{ gitea.repository }}:dev            
   deploy:
     name: Deploy Dev to kubernetes cluster
@@ -80,4 +79,4 @@ jobs:
           manifests: |
             deploy/kubernetes/dev.yaml            
           images: |
-            git.winteraccess.id/${{ gitea.repository }}:${{ steps.get-version.outputs.version }}-dev.${{ steps.get-short-sha.outputs.id }}            
+            git.winteraccess.id/${{ gitea.repository }}:dev            
