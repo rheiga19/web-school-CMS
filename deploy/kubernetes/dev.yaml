@@ -289,7 +289,7 @@ spec:
             - name: APP_DEBUG
               value: "true"
             - name: APP_URL
-              value: "https://dev.gunacipta.sch.id"
+              value: "https://dev.school.gunacipta.sch.id"
             - name: DB_HOST
               value: "sql.cifo.co.id"
             - name: DB_PORT
@@ -363,7 +363,7 @@ spec:
             - name: APP_DEBUG
               value: "true"
             - name: APP_URL
-              value: "https://dev.gunacipta.sch.id"
+              value: "https://dev.school.gunacipta.sch.id"
             - name: DB_HOST
               value: "sql.cifo.co.id"
             - name: DB_PORT
@@ -493,7 +493,7 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-    - host: dev.gunacipta.sch.id
+    - host: dev.school.gunacipta.sch.id
       http:
         paths:
           - backend:
@@ -522,7 +522,7 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-    - host: dev.gunacipta.sch.id
+    - host: dev.school.gunacipta.sch.id
       http:
         paths:
           - backend:
@@ -534,5 +534,5 @@ spec:
             pathType: Prefix
   tls:
     - hosts:
-        - dev.gunacipta.sch.id
+        - dev.school.gunacipta.sch.id
       secretName: gunacipta-dev-tls
