@@ -155,7 +155,7 @@ data:
 
     MAIL_FROM_NAME="${APP_NAME}"
 
-
+    FORCE_SCHEMA=https
 
     AWS_DEFAULT_REGION=us-east-1
 
@@ -303,6 +303,8 @@ spec:
                   key: YOUTUBE_API_KEY
             - name: YOUTUBE_CHANNEL_ID
               value: "UCHvEE9Edi3bLbQLQTaDtnhw"
+            - name: FORCE_SCHEMA
+              value: "https"
           resources:
             limits:
               cpu: "500m"

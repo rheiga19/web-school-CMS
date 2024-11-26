@@ -57,6 +57,10 @@ class AppServiceProvider extends ServiceProvider
             $view->with('event',$events);
         });
 
+        if (in_array($scheme = env('FORCE_SCHEMA', $_ENV["FORCE_SCHEMA"] ?? 'http'), ['http', 'https'])) {
+            \Illuminate\Support\Facades\URL::forceScheme($scheme);
+        }
+
     }
 
     

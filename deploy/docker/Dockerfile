@@ -170,8 +170,6 @@ RUN ln -s /var/log/apache2 /app/logs && \
 
 RUN chown -R apache:apache /app/htdocs
 
-RUN npm install
-
 EXPOSE 80
 
 # RUN addgroup -g 10001 apache && adduser -u 10001 -G apache -D apache
