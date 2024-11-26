@@ -206,15 +206,15 @@ spec:
         app.kubernetes.io/name: gunacipta-dev
     spec:
       affinity:
-        podAntiAffinity:
-          preferredDuringSchedulingIgnoredDuringExecution:
-            - weight: 100
-              podAffinityTerm:
-                labelSelector:
-                  matchLabels:
-                    app.kubernetes.io/instance: gunacipta-dev
-                    app.kubernetes.io/name: gunacipta-dev
-                topologyKey: "kubernetes.io/hostname"
+          podAntiAffinity:
+            preferredDuringSchedulingIgnoredDuringExecution:
+              - weight: 100
+                podAffinityTerm:
+                  labelSelector:
+                    matchLabels:
+                      app.kubernetes.io/instance: gunacipta-dev
+                      app.kubernetes.io/name: gunacipta-dev
+                  topologyKey: "kubernetes.io/hostname"
       imagePullSecrets:
         - name: winter-registry
       containers:
