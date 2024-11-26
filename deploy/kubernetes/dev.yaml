@@ -268,7 +268,7 @@ spec:
                   matchLabels:
                     app.kubernetes.io/instance: gunacipta-dev
                     app.kubernetes.io/name: gunacipta-dev
-                topologyKey: kubernetes.io/hostname
+                topologyKey: "kubernetes.io/hostname"
       imagePullSecrets:
         - name: winter-registry
       containers:
@@ -421,9 +421,9 @@ metadata:
   namespace: website-dev
   annotations:
     traefik.ingress.kubernetes.io/service.sticky.cookie: "true"
-    traefik.ingress.kubernetes.io/service.sticky.cookie.name: gunacipta_dev
+    traefik.ingress.kubernetes.io/service.sticky.cookie.name: "gunacipta_dev"
     traefik.ingress.kubernetes.io/service.sticky.cookie.secure: "true"
-    traefik.ingress.kubernetes.io/service.sticky.cookie.samesite: none
+    traefik.ingress.kubernetes.io/service.sticky.cookie.samesite: "none"
   labels:
     app.kubernetes.io/instance: gunacipta-dev
     app.kubernetes.io/name: gunacipta-dev
@@ -463,7 +463,7 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-    - host: school.gunacipta.sch.id
+    - host: dev.gunacipta.winteraccess.id
       http:
         paths:
           - backend:
