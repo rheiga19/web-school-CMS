@@ -1,3 +1,4 @@
+---
 apiVersion: v1
 kind: Secret
 metadata:
@@ -13,6 +14,7 @@ data:
   DB_PASSWORD: IUAuY2RjLl8r
   FACEBOOK_API_KEY: RUFBYVpDeG9aQll1azhCTzhKckExcE9oZG9kZ0JFUGxzV2VENHFiTFIwWkFncHVGcDlJOG5vUkp4ZGRDbU5VZHFocHVMd25XWVpCSmNLWkNRRHV6MlJpbERDRkhobGVJald4RXNra2poZ3Z3aGVWRUtFT1pDNjZzdGZkYUtIT2xwRlZDWkExSmJ4QjRkb0dCN2p2N3ZjbmhaQkt3MFhHOGhNUXZqV2pWRmEwUEFLajFBQ1Y1WkFaQ3dOcVFFemRxcmVwakRhVzg4aTZ2MkJHZTk3eHJPNHdzWkJFSFpDZVBXeHRxSGtXMFZjbzBidk9vdQ==
   YOUTUBE_API_KEY: QUl6YVN5Q3FaeWlGMVQwanM4UXpRSllmNVV6bUJ0dUFzU3d5Q2hZ
+
 ---
 apiVersion: v1
 kind: ConfigMap
@@ -25,109 +27,160 @@ metadata:
     io.portainer.kubernetes.application.name: gunacipta-dev
     io.portainer.kubernetes.application.owner: admin
 data:
-  ".env": |
+  .env: >
     APP_NAME=Laravel
+
     APP_ENV=local
+
     APP_KEY=base64:pQmGauc4UlqMd/tKZOtmUK31dpBDkAf0JEoWHT2zNf4=
+
     APP_DEBUG=true
+
     APP_TIMEZONE=UTC
+
     APP_URL=http://localhost
+
     APP_LOCALE=en
+
     APP_FALLBACK_LOCALE=en
+
     APP_FAKER_LOCALE=en_US
+
     APP_MAINTENANCE_DRIVER=file
+
     PHP_CLI_SERVER_WORKERS=4
+
 
 
     BCRYPT_ROUNDS=12
 
 
+
     LOG_CHANNEL=stack
+
 
     LOG_STACK=single
 
+
     LOG_DEPRECATIONS_CHANNEL=null
+
 
     LOG_LEVEL=debug
 
 
+
     DB_CONNECTION=mysql
+
 
     DB_HOST=sql.cifo.co.id
 
+
     DB_PORT=3310
+
 
     DB_DATABASE=cdc_dev
 
+
     DB_USERNAME=cdc_dev
+
 
     DB_PASSWORD=!@.cdc._+
 
 
+
     SESSION_DRIVER=database
+
 
     SESSION_LIFETIME=120
 
+
     SESSION_ENCRYPT=false
 
+
     SESSION_PATH=/
+
 
     SESSION_DOMAIN=null
 
 
+
     BROADCAST_CONNECTION=log
+
 
     FILESYSTEM_DISK=local
 
+
     QUEUE_CONNECTION=database
 
+
     CACHE_STORE=database
+
 
     MEMCACHED_HOST=127.0.0.1
 
 
+
     REDIS_CLIENT=phpredis
+
 
     REDIS_HOST=127.0.0.1
 
+
     REDIS_PASSWORD=null
+
 
     REDIS_PORT=6379
 
 
+
     MAIL_MAILER=log
+
 
     MAIL_HOST=127.0.0.1
 
+
     MAIL_PORT=2525
+
 
     MAIL_USERNAME=null
 
+
     MAIL_PASSWORD=nullX
+
 
     MAIL_ENCRYPTION=null
 
+
     MAIL_FROM_ADDRESS="hello@example.com"
+
 
     MAIL_FROM_NAME="${APP_NAME}"
 
 
+
     AWS_DEFAULT_REGION=us-east-1
 
+
     AWS_USE_PATH_STYLE_ENDPOINT=false
+
 
 
     VITE_APP_NAME="${APP_NAME}"
 
 
+
     YOUTUBE_API_KEY=AIzaSyCqZyiF1T0js8QzQJYf5UzmBtuAsSwyChY
+
 
     YOUTUBE_CHANNEL_ID=UCHvEE9Edi3bLbQLQTaDtnhw
 
 
+
     FACEBOOK_API_KEY=EAAaZCxoZBYuk8BO8JrA1pOhdodgBEPlsWeD4qbLR0ZAgpuFp9I8noRJxddCmNUdqhpuLwnWYZBJcKZCQDuz2RilDCFHhleIjWxEskkjhgvwheVEKEOZC66stfdaKHOlpFVCZA1JbxB4doGB7jv7vcnhZBKw0XG8hMQvjWjVFa0PAKj1ACV5ZAZCwNqQEzdqrepjDaW88i6v2BGe97xrO4wsZBEHZCePWxtqHkW0Vco0bvOou
 
+
     FACEBOOK_APP_ID=1899709393844815
+
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -175,6 +228,7 @@ spec:
       storage: 1Gi
   storageClassName: nfs
   volumeMode: Filesystem
+
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -206,15 +260,15 @@ spec:
         app.kubernetes.io/name: gunacipta-dev
     spec:
       affinity:
-          podAntiAffinity:
-            preferredDuringSchedulingIgnoredDuringExecution:
-              - weight: 100
-                podAffinityTerm:
-                  labelSelector:
-                    matchLabels:
-                      app.kubernetes.io/instance: gunacipta-dev
-                      app.kubernetes.io/name: gunacipta-dev
-                  topologyKey: "kubernetes.io/hostname"
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                labelSelector:
+                  matchLabels:
+                    app.kubernetes.io/instance: gunacipta-dev
+                    app.kubernetes.io/name: gunacipta-dev
+                topologyKey: kubernetes.io/hostname
       imagePullSecrets:
         - name: winter-registry
       containers:
@@ -239,10 +293,10 @@ spec:
                   key: YOUTUBE_API_KEY
           resources:
             limits:
-              cpu: "500m"
+              cpu: 500m
               memory: 1024M
             requests:
-              cpu: "100m"
+              cpu: 100m
               memory: 512M
           ports:
             - containerPort: 80
@@ -251,8 +305,11 @@ spec:
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
-              drop: ["ALL"]
-              add: ["NET_ADMIN", "SYS_TIME"]
+              drop:
+                - ALL
+              add:
+                - NET_ADMIN
+                - SYS_TIME
             readOnlyRootFilesystem: true
           terminationMessagePath: /dev/termination-log
           terminationMessagePolicy: File
@@ -276,7 +333,8 @@ spec:
         - name: init
           image: git.winteraccess.id/winter-access/gunacipta-web:dev
           imagePullPolicy: Always
-          command: ["/scripts/initialize"]
+          command:
+            - /scripts/initialize
           env:
             - name: DB_PASSWORD
               valueFrom:
@@ -295,10 +353,10 @@ spec:
                   key: YOUTUBE_API_KEY
           resources:
             limits:
-              cpu: "500m"
+              cpu: 500m
               memory: 1024M
             requests:
-              cpu: "100m"
+              cpu: 100m
               memory: 512M
           ports:
             - containerPort: 80
@@ -307,8 +365,11 @@ spec:
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
-              drop: ["ALL"]
-              add: ["NET_ADMIN", "SYS_TIME"]
+              drop:
+                - ALL
+              add:
+                - NET_ADMIN
+                - SYS_TIME
             readOnlyRootFilesystem: true
           terminationMessagePath: /dev/termination-log
           terminationMessagePolicy: File
@@ -320,7 +381,7 @@ spec:
             - mountPath: /tmp
               name: tmp
             - mountPath: /app/htdocs/.env
-              subPath: '.env'
+              subPath: .env
               name: config
             - mountPath: /app/htdocs/bootstrap/cache
               name: cache
@@ -351,6 +412,7 @@ spec:
         - name: storage
           persistentVolumeClaim:
             claimName: gunacipta-dev-storage
+
 ---
 apiVersion: v1
 kind: Service
@@ -359,9 +421,9 @@ metadata:
   namespace: website-dev
   annotations:
     traefik.ingress.kubernetes.io/service.sticky.cookie: "true"
-    traefik.ingress.kubernetes.io/service.sticky.cookie.name: "gunacipta_dev"
+    traefik.ingress.kubernetes.io/service.sticky.cookie.name: gunacipta_dev
     traefik.ingress.kubernetes.io/service.sticky.cookie.secure: "true"
-    traefik.ingress.kubernetes.io/service.sticky.cookie.samesite: "none"
+    traefik.ingress.kubernetes.io/service.sticky.cookie.samesite: none
   labels:
     app.kubernetes.io/instance: gunacipta-dev
     app.kubernetes.io/name: gunacipta-dev
@@ -382,6 +444,7 @@ spec:
     app.kubernetes.io/name: gunacipta-dev
   sessionAffinity: None
   type: ClusterIP
+
 ---
 apiVersion: networking.k8s.io/v1
 kind: Ingress
@@ -400,16 +463,17 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-  - host: school.gunacipta.sch.id
-    http:
-      paths:
-      - backend:
-          service:
-            name: gunacipta-dev
-            port:
-              number: 80
-        path: /
-        pathType: Prefix
+    - host: school.gunacipta.sch.id
+      http:
+        paths:
+          - backend:
+              service:
+                name: gunacipta-dev
+                port:
+                  number: 80
+            path: /
+            pathType: Prefix
+
 ---
 apiVersion: networking.k8s.io/v1
 kind: Ingress
@@ -428,17 +492,17 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-  - host: school.gunacipta.sch.id
-    http:
-      paths:
-      - backend:
-          service:
-            name: gunacipta-dev
-            port:
-              number: 80
-        path: /
-        pathType: Prefix
+    - host: school.gunacipta.sch.id
+      http:
+        paths:
+          - backend:
+              service:
+                name: gunacipta-dev
+                port:
+                  number: 80
+            path: /
+            pathType: Prefix
   tls:
-  - hosts:
-    - school.gunacipta.sch.id
-    secretName: gunacipta-dev-tls
+    - hosts:
+        - school.gunacipta.sch.id
+      secretName: gunacipta-dev-tls
