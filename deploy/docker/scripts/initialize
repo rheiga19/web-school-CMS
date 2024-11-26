@@ -51,8 +51,6 @@ php ${APP_DIR}/artisan view:cache
 php ${APP_DIR}/artisan config:clear
 php ${APP_DIR}/artisan storage:link
 
-composer install
-
 echo ""
 echo "------------------------------"
 echo " Initialization done          "
