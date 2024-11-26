@@ -391,10 +391,6 @@ spec:
             requests:
               cpu: "100m"
               memory: 512M
-          ports:
-            - containerPort: 80
-              name: http
-              protocol: TCP
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
