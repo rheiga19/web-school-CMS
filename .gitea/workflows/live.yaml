@@ -33,12 +33,7 @@ jobs:
         run: |
           base=$(echo ${{ steps.get-base-version.outputs._0 }})
           sha=$(echo ${{ github.sha }} | cut -c 1-7)
-          # Ensure that the version does not start with a hyphen
-          version="$base-$sha"
-          if [[ $version == -* ]]; then
-            version="v$version"  # Add a prefix like 'v' if necessary
-          fi
-          echo "::set-output name=version::$version"
+          echo "::set-output name=version::$base-$sha"
   build:
     name: Build, and push image to registry
     needs:
@@ -68,7 +63,7 @@ jobs:
           file: deploy/docker/Dockerfile
           push: true
           tags: |
-            git.winteraccess.id/${{ gitea.repository }}:${{ needs.versioning.outputs.next-version }}
+            git.winteraccess.id/${{ gitea.repository }}:dev
   deploy:
     name: Deploy live to kubernetes cluster
     runs-on: ubuntu-latest
