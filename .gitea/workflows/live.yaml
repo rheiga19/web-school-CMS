@@ -33,7 +33,12 @@ jobs:
         run: |
           base=$(echo ${{ steps.get-base-version.outputs._0 }})
           sha=$(echo ${{ github.sha }} | cut -c 1-7)
-          echo "::set-output name=version::$base-$sha"
+          # Ensure that the version does not start with a hyphen
+          version="$base-$sha"
+          if [[ $version == -* ]]; then
+            version="v$version"  # Add a prefix like 'v' if necessary
+          fi
+          echo "::set-output name=version::$version"
   build:
     name: Build, and push image to registry
     needs:
