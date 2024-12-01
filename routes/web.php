@@ -54,46 +54,46 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard/admin', [DashboardController::class, 'admin'])->name('dashboard.admin');
 
     // Blog Routes
-    Route::get('/dashboard/blog', [DashboardController::class, 'blog'])->name('dashboard.blog');
-    Route::get('/dashboard/blog/add', [DashboardController::class, 'addBlog'])->name('dashboard.blog.add');
-    Route::post('/dashboard/blog/store', [DashboardController::class, 'storeBlog'])->name('dashboard.blog.store');
-    Route::get('/dashboard/blog/{blog}/edit', [DashboardController::class, 'editBlog'])->name('dashboard.blog.edit');
-    Route::put('/dashboard/blog/{blog}', [DashboardController::class, 'updateBlog'])->name('dashboard.blog.update');
-    Route::delete('/dashboard/blog/{blog}', [DashboardController::class, 'deleteBlog'])->name('dashboard.blog.delete');
+    Route::get('/dashboard/blog', [BlogController::class, 'blog'])->name('dashboard.blog');
+    Route::get('/dashboard/blog/add', [BlogController::class, 'addBlog'])->name('dashboard.blog.add');
+    Route::post('/dashboard/blog/store', [BlogController::class, 'storeBlog'])->name('dashboard.blog.store');
+    Route::get('/dashboard/blog/{blog}/edit', [BlogController::class, 'editBlog'])->name('dashboard.blog.edit');
+    Route::put('/dashboard/blog/{blog}', [BlogController::class, 'updateBlog'])->name('dashboard.blog.update');
+    Route::delete('/dashboard/blog/{blog}', [BlogController::class, 'deleteBlog'])->name('dashboard.blog.delete');
 
 
     //event Routes
-    Route::get('/dashboard/event', [DashboardController::class, 'event'])->name('dashboard.event');
-    Route::get('/dashboard/event/add', [DashboardController::class, 'addevent'])->name('dashboard.event.add');
-    Route::post('/dashboard/event/store', [DashboardController::class, 'storeEvent'])->name('dashboard.event.store');
-    Route::get('/dashboard/event/{event}/edit', [DashboardController::class, 'editEvent'])->name('dashboard.event.edit');
-    Route::put('/dashboard/event/{event}', [DashboardController::class, 'updateEvent'])->name('dashboard.event.update');
-    Route::delete('/dashboard/event/{event}', [DashboardController::class, 'deleteEvent'])->name('dashboard.event.delete');
+    Route::get('/dashboard/event', [EventController::class, 'event'])->name('dashboard.event');
+    Route::get('/dashboard/event/add', [EventController::class, 'addevent'])->name('dashboard.event.add');
+    Route::post('/dashboard/event/store', [EventController::class, 'storeEvent'])->name('dashboard.event.store');
+    Route::get('/dashboard/event/{event}/edit', [EventController::class, 'editEvent'])->name('dashboard.event.edit');
+    Route::put('/dashboard/event/{event}', [EventController::class, 'updateEvent'])->name('dashboard.event.update');
+    Route::delete('/dashboard/event/{event}', [EventController::class, 'deleteEvent'])->name('dashboard.event.delete');
 
     
     //gallery foto Routes
-    Route::get('/dashboard/galleryfoto', [DashboardController::class, 'galleryfoto'])->name('dashboard.galleryfoto');
-    Route::get('/dashboard/galleryfoto/add', [DashboardController::class, 'addgalleryfoto'])->name('dashboard.galleryfoto.add');
-    Route::post('/dashboard/galleryfoto/store', [DashboardController::class, 'storeGallery'])->name('dashboard.galleryfoto.store');
-    Route::get('/dashboard/galleryfoto/{gallery}/edit', [DashboardController::class, 'editGallery'])->name('dashboard.galleryfoto.edit');
-    Route::put('/dashboard/galleryfoto/{gallery}', [DashboardController::class, 'updateGallery'])->name('dashboard.galleryfoto.update');
-    Route::delete('/dashboard/galleryfoto/{gallery}', [DashboardController::class, 'deleteGallery'])->name('dashboard.galleryfoto.delete');
+    Route::get('/dashboard/galleryfoto', [GalleryFotoController::class, 'galleryfoto'])->name('dashboard.galleryfoto');
+    Route::get('/dashboard/galleryfoto/add', [GalleryFotoController::class, 'addgalleryfoto'])->name('dashboard.galleryfoto.add');
+    Route::post('/dashboard/galleryfoto/store', [GalleryFotoController::class, 'storeGallery'])->name('dashboard.galleryfoto.store');
+    Route::get('/dashboard/galleryfoto/{gallery}/edit', [GalleryFotoController::class, 'editGallery'])->name('dashboard.galleryfoto.edit');
+    Route::put('/dashboard/galleryfoto/{gallery}', [GalleryFotoController::class, 'updateGallery'])->name('dashboard.galleryfoto.update');
+    Route::delete('/dashboard/galleryfoto/{gallery}', [GalleryFotoController::class, 'deleteGallery'])->name('dashboard.galleryfoto.delete');
 
 
     //video galery Routes
-    Route::get('/dashboard/video', [DashboardController::class, 'video'])->name('dashboard.video');
-    Route::get('/dashboard/video/add', [DashboardController::class, 'addVideo'])->name('dashboard.video.add');
-    Route::post('/dashboard/video/store', [DashboardController::class, 'storeVideo'])->name('dashboard.video.store');
-    Route::get('/dashboard/video/{video}/edit', [DashboardController::class, 'editVideo'])->name('dashboard.video.edit');
-    Route::put('/dashboard/video/{video}', [DashboardController::class, 'updateVideo'])->name('dashboard.video.update');
-    Route::delete('/dashboard/video/{video}', [DashboardController::class, 'deleteVideo'])->name('dashboard.video.delete');
+    Route::get('/dashboard/video', [VideoGalleryController::class, 'video'])->name('dashboard.video');
+    Route::get('/dashboard/video/add', [VideoGalleryController::class, 'addVideo'])->name('dashboard.video.add');
+    Route::post('/dashboard/video/store', [VideoGalleryController::class, 'storeVideo'])->name('dashboard.video.store');
+    Route::get('/dashboard/video/{video}/edit', [VideoGalleryController::class, 'editVideo'])->name('dashboard.video.edit');
+    Route::put('/dashboard/video/{video}', [VideoGalleryController::class, 'updateVideo'])->name('dashboard.video.update');
+    Route::delete('/dashboard/video/{video}', [VideoGalleryController::class, 'deleteVideo'])->name('dashboard.video.delete');
 
     
     //link terkait Routes
-    Route::get('/linkterkait', [DashboardController::class, 'linkterkait'])->name('dashboard.linkterkait');
-    Route::post('/linkterkait/store', [DashboardController::class, 'storeLinkTerkait'])->name('dashboard.linkterkait.store');
-    Route::put('/linkterkait/{link}', [DashboardController::class, 'updateLinkTerkait'])->name('dashboard.linkterkait.update');
-    Route::delete('/linkterkait/{link}', [DashboardController::class, 'deleteLinkTerkait'])->name('dashboard.linkterkait.delete');
+    Route::get('/linkterkait', [LinkTerkaitController::class, 'linkterkait'])->name('dashboard.linkterkait');
+    Route::post('/linkterkait/store', [LinkTerkaitController::class, 'storeLinkTerkait'])->name('dashboard.linkterkait.store');
+    Route::put('/linkterkait/{link}', [LinkTerkaitController::class, 'updateLinkTerkait'])->name('dashboard.linkterkait.update');
+    Route::delete('/linkterkait/{link}', [LinkTerkaitController::class, 'deleteLinkTerkait'])->name('dashboard.linkterkait.delete');
 
     //add
 });
