@@ -96,6 +96,9 @@ jobs:
             deploy/kubernetes/live.yaml
           images: |
             git.winteraccess.id/${{ gitea.repository }}:dev
+      - name: Rollout deployment
+        run: |
+          kubectl rollout restart deployment/gunacipta -n website-live
   set-next-version:
     name: Commit back to repo with new version
     needs:

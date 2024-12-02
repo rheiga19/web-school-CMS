@@ -80,3 +80,6 @@ jobs:
             deploy/kubernetes/dev.yaml            
           images: |
             git.winteraccess.id/${{ gitea.repository }}:dev            
+      - name: Rollout restart deployment
+        run: |
+          kubectl rollout restart deployment/gunacipta-dev -n website-dev
