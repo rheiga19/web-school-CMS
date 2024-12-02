@@ -1,12 +1,4 @@
-<?php
-use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\AboutController;
-use App\Http\Controllers\BlogController;
-use App\Http\Controllers\EventController;
-use App\Http\Controllers\GalleryFotoController;
-use App\Http\Controllers\VideoGalleryController;
-use App\Http\Controllers\SosialMediaController;
-use App\Http\Controllers\LinkTerkaitController;
+
 
 
 use App\Http\Controllers\Auth\DashboardController;
