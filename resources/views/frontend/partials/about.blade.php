@@ -6,7 +6,7 @@
             <!-- Image and Quick Facts -->
             <div class="lg:w-1/2">
                 <div class="relative">
-                    <img src="{{ asset('asset/img/Pimpinan.png') }}" alt="Our Leadership" class="w-full rounded-lg shadow-2xl hover:shadow-3xl transition-shadow duration-300">
+                    <img src="{{ asset('asset/img/pak-Sony.jpg') }}" alt="Our Leadership" class="w-full rounded-lg shadow-2xl hover:shadow-3xl transition-shadow duration-300">
                     <div class="absolute -bottom-6 -right-6 bg-red-600 text-white p-6 rounded-lg shadow-lg transform hover:scale-105 transition-transform duration-300">
                         <p class="font-bold text-2xl">20+ Years</p>
                         <p>of Excellence</p>
