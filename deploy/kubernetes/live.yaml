@@ -439,7 +439,7 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: gunacipta
+  name: gunacipta-live
   namespace: website-live
   annotations:
     traefik.ingress.kubernetes.io/service.sticky.cookie: "true"
