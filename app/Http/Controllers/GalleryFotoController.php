@@ -13,7 +13,7 @@ class GalleryFotoController extends Controller{
         $gallery = Gallery::where('is_active', true)
         ->orderBy('order','asc')
         ->get();
-        return view('frontend.pages.GalleryFoto.galleryfoto',['gallery'=>$gallery]); 
+        return view('frontend.pages.Galleryfoto.galleryfoto',['gallery'=>$gallery]); 
     }
 
     public function prestasi()
