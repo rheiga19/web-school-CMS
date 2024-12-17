@@ -133,7 +133,17 @@
 @push('styles')
 <link rel="stylesheet" href="{{ asset('assets/modules/datatables/datatables.min.css') }}">
 @endpush
-
+@push('styles')
+<style>
+    .modal-backdrop {
+        display: none !important;
+    }
+    
+    .modal {
+        background: rgba(0, 0, 0, 0.5);
+    }
+</style>
+@endpush
 @push('scripts')
 <script src="{{ asset('assets/modules/datatables/datatables.min.js') }}"></script>
 <script>
