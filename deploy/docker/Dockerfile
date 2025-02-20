@@ -45,7 +45,9 @@ ADD . .
 RUN --mount=type=cache,target=${YARN_CACHE_DIR} \
     yarn install --non-interactive
 
-
+# BUILD ASSETS THROUGH VITE
+RUN --mount=type=cache,target=${YARN_CACHE_DIR} \
+    yarn build
 
 ###### END OF STAGE 2
 
