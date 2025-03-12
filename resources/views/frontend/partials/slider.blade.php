@@ -1,51 +1,69 @@
-<div id="auto-carousel" class="relative w-full -mt-[1px]">
-    <div class="relative h-[300px] md:h-[400px] lg:h-[500px]">
-        <!-- Item 1 -->
-        <div class="absolute w-full h-full" data-carousel-item>
-            <img src="{{ asset('asset/img/Pimpinan.png') }}" class="absolute block w-full h-full object-cover md:object-contain bg-white" alt="Pimpinan">
+<div class="slider-container relative w-full -mt-[1px]">
+    <div class="slider-wrapper relative h-[300px] md:h-[400px] lg:h-[500px] overflow-hidden">
+        <div class="slide" data-active>
+            <img src="{{ asset('asset/img/Pimpinan.png') }}" class="slide-img" alt="Pimpinan">
         </div>
-
-        <!-- Item 2 -->
-        <div class="absolute w-full h-full" data-carousel-item>
-            <img src="{{ asset('asset/img/Kepsek-Smp.png') }}" class="absolute block w-full h-full object-cover md:object-contain bg-white" alt="Kepsek SMP">
+        <div class="slide">
+            <img src="{{ asset('asset/img/Kepsek-Smp.png') }}" class="slide-img" alt="Kepsek SMP">
         </div>
-
-        <!-- Item 3 -->
-        <div class="absolute w-full h-full" data-carousel-item>
-            <img src="{{ asset('asset/img/Kepsek-Sma.png') }}" class="absolute block w-full h-full object-cover md:object-contain bg-white" alt="Kepsek SMA">
+        <div class="slide">
+            <img src="{{ asset('asset/img/Kepsek-Sma.png') }}" class="slide-img" alt="Kepsek SMA">
         </div>
-
-        <!-- Item 4 -->
-        <div class="absolute w-full h-full" data-carousel-item>
-            <img src="{{ asset('asset/img/Kepsek-Smk.png') }}" class="absolute block w-full h-full object-cover md:object-contain bg-white" alt="Kepsek SMK">
+        <div class="slide">
+            <img src="{{ asset('asset/img/Kepsek-Smk.png') }}" class="slide-img" alt="Kepsek SMK">
         </div>
-
-        <!-- Item 5 -->
-        <div class="absolute w-full h-full" data-carousel-item>
-            <img src="{{ asset('asset/img/Slider-Dokumentasi-Siswa.png') }}" class="absolute block w-full h-full object-cover md:object-contain bg-white" alt="Dokumentasi Siswa">
+        <div class="slide">
+            <img src="{{ asset('asset/img/Slider-Dokumentasi-Siswa.png') }}" class="slide-img" alt="Dokumentasi Siswa">
         </div>
     </div>
 </div>
 
+<style>
+.slider-wrapper {
+    position: relative;
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.slide[data-active] {
+    opacity: 1;
+}
+
+.slide-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: white;
+}
+
+@media (min-width: 768px) {
+    .slide-img {
+        object-fit: contain;
+    }
+}
+</style>
+
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-    const items = document.querySelectorAll('[data-carousel-item]');
-    let currentIndex = 0;
-
+document.addEventListener('DOMContentLoaded', () => {
+    const slides = document.querySelectorAll('.slide');
+    let currentSlide = 0;
+    
     function showSlide(index) {
-        items.forEach(item => item.style.display = 'none');
-        items[index].style.display = 'block';
+        slides.forEach(slide => slide.removeAttribute('data-active'));
+        slides[index].setAttribute('data-active', '');
     }
-
+    
     function nextSlide() {
-        currentIndex = (currentIndex + 1) % items.length;
-        showSlide(currentIndex);
+        currentSlide = (currentSlide + 1) % slides.length;
+        showSlide(currentSlide);
     }
 
-    // Show first slide
-    showSlide(0);
-
-    // Rotate slides every 4 seconds
+    // Auto advance every 4 seconds
     setInterval(nextSlide, 4000);
 });
 </script>
