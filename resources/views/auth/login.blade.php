@@ -13,101 +13,7 @@
     <link rel="stylesheet" href="{{ asset('assets/modules/bootstrap-social/bootstrap-social.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/components.css') }}">
-    
-    <!-- Custom Alert Style -->
-    <style>
-        .custom-alert {
-            border-radius: 10px;
-            border-left: 4px solid;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            margin-bottom: 20px;
-            animation: slideIn 0.4s ease-out;
-            display: none;
-        }
-        
-        .custom-alert.success {
-            border-left-color: #0abb87;
-            background-color: #efffef;
-        }
-        
-        .custom-alert.error {
-            border-left-color: #fd397a;
-            background-color: #fff5f8;
-        }
-        
-        @keyframes slideIn {
-            from {
-                transform: translateY(-10px);
-                opacity: 0;
-            }
-            to {
-                transform: translateY(0);
-                opacity: 1;
-            }
-        }
-        
-        .alert-icon {
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-right: 15px;
-        }
-        
-        .alert-content {
-            flex: 1;
-        }
-
-        #overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(255, 255, 255, 0.9);
-            z-index: 9999;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .success-popup {
-            background: white;
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-            text-align: center;
-            animation: popIn 0.5s ease-out;
-        }
-
-        @keyframes popIn {
-            from {
-                transform: scale(0.8);
-                opacity: 0;
-            }
-            to {
-                transform: scale(1);
-                opacity: 1;
-            }
-        }
-
-        .loading-spinner {
-            width: 50px;
-            height: 50px;
-            border: 3px solid #f3f3f3;
-            border-top: 3px solid #dc3545;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin: 20px auto;
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-    </style>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.32/dist/sweetalert2.min.css">
 </head>
 
 <body>
@@ -136,19 +42,6 @@
                         <div class="card card-danger">
                             <div class="card-header"><h4>Login</h4></div>
                             <div class="card-body">
-                                <!-- Error Alert -->
-                                <div class="custom-alert error d-flex align-items-center p-3">
-                                    <div class="alert-icon bg-danger text-white">
-                                        <i class="fas fa-exclamation-triangle"></i>
-                                    </div>
-                                    <div class="alert-content">
-                                        <ul class="mb-0 list-unstyled"></ul>
-                                    </div>
-                                    <button type="button" class="close" data-dismiss="alert">
-                                        <span>&times;</span>
-                                    </button>
-                                </div>
-
                                 <form id="loginForm" method="POST" action="{{ route('login') }}" class="needs-validation" novalidate="">
                                     @csrf
                                     <div class="form-group">
@@ -204,65 +97,114 @@
     <script src="{{ asset('assets/js/stisla.js') }}"></script>
     <script src="{{ asset('assets/js/scripts.js') }}"></script>
     <script src="{{ asset('assets/js/custom.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.32/dist/sweetalert2.all.min.js"></script>
 
     <script>
-$(document).ready(function() {
-    $.ajaxSetup({
-        headers: {
-            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-        }
-    });
-
-    // Hide error alert initially
-    $('.custom-alert.error').hide();
-
-    $('#loginForm').on('submit', function(e) {
-        e.preventDefault();
-        
-        // Get form values
-        const email = $('#email').val().trim();
-        const password = $('#password').val().trim();
-        
-        // Validate form before submission
-        if (!email && !password) {
-            return false;
-        }
-        
-        $.ajax({
-            url: $(this).attr('action'),
-            method: 'POST',
-            data: $(this).serialize(),
-            success: function(response) {
-                if(response.success) {
-                    const overlay = document.getElementById('overlay');
-                    overlay.style.display = 'flex';
-                    
-                    setTimeout(function() {
-                        window.location.href = "{{ route('dashboard') }}";
-                    }, 5000);
-                }
-            },
-            error: function(xhr) {
-                if (xhr.responseJSON && xhr.responseJSON.errors) {
-                    const errors = xhr.responseJSON.errors;
-                    let errorHtml = '';
-                    for(let error in errors) {
-                        errorHtml += `<li>${errors[error]}</li>`;
-                    }
-                    $('.alert-content ul').html(errorHtml);
-                    $('.custom-alert.error').fadeIn('slow');
-                    
-                    setTimeout(function() {
-                        $('.custom-alert.error').fadeOut('slow');
-                    }, 3000);
-                }
+    $(document).ready(function() {
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             }
         });
+
+        $('#loginForm').on('submit', function(e) {
+            e.preventDefault();
+            
+            const email = $('#email').val().trim();
+            const password = $('#password').val().trim();
+            
+            if (!email || !password) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Validasi Gagal',
+                    text: 'Email dan password wajib diisi!',
+                    confirmButtonColor: '#dc3545'
+                });
+                return false;
+            }
+            
+            $.ajax({
+                url: $(this).attr('action'),
+                method: 'POST',
+                data: $(this).serialize(),
+                success: function(response) {
+                    if(response.success) {
+                        const overlay = document.getElementById('overlay');
+                        overlay.style.display = 'flex';
+                        setTimeout(function() {
+                            window.location.href = "{{ route('dashboard') }}";
+                        }, 2000);
+                    }
+                },
+                error: function(xhr) {
+                    let errorMessage = '';
+                    if (xhr.responseJSON && xhr.responseJSON.errors) {
+                        const errors = xhr.responseJSON.errors;
+                        for(let field in errors) {
+                            errorMessage += errors[field][0] + '\n';
+                        }
+                    }
+                    
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Login Gagal',
+                        text: errorMessage || 'Email atau password salah',
+                        confirmButtonColor: '#dc3545'
+                    });
+                }
+            });
+        });
     });
-});
-</script>
+    </script>
 
+    <style>
+        #overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
 
+        .success-popup {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            animation: popIn 0.5s ease-out;
+        }
 
+        @keyframes popIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #dc3545;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
 </body>
 </html>
