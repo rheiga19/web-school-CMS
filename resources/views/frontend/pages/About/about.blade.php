@@ -45,13 +45,15 @@
     </div>
 
     <!-- Vision & Mission -->
-    <div class="container mx-auto px-4 py-20">
+    <section class="container mx-auto px-4 py-20">
         <div class="grid md:grid-cols-2 gap-12">
-            <div class="bg-white rounded-3xl shadow-xl overflow-hidden group">
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden group hover:shadow-2xl transition-all duration-300">
                 <div class="p-8">
                     <div class="flex items-center mb-6">
-                        <span class="text-5xl text-red-600 font-bold">01</span>
-                        <div class="ml-4">
+                        <div class="w-16 h-16 bg-red-600 rounded-2xl flex items-center justify-center text-3xl font-bold text-white transform -rotate-6 group-hover:rotate-0 transition-transform duration-300">
+                            01
+                        </div>
+                        <div class="ml-6">
                             <h2 class="text-2xl font-bold text-gray-800">Visi Kami</h2>
                             <div class="h-1 w-20 bg-red-600 mt-2"></div>
                         </div>
@@ -62,85 +64,43 @@
                 </div>
             </div>
 
-
-            <div class="bg-white rounded-3xl shadow-xl overflow-hidden group">
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden group hover:shadow-2xl transition-all duration-300">
                 <div class="p-8">
                     <div class="flex items-center mb-6">
-                        <span class="text-5xl text-red-600 font-bold">02</span>
-                        <div class="ml-4">
+                        <div class="w-16 h-16 bg-red-600 rounded-2xl flex items-center justify-center text-3xl font-bold text-white transform -rotate-6 group-hover:rotate-0 transition-transform duration-300">
+                            02
+                        </div>
+                        <div class="ml-6">
                             <h2 class="text-2xl font-bold text-gray-800">Misi Kami</h2>
                             <div class="h-1 w-20 bg-red-600 mt-2"></div>
                         </div>
                     </div>
                     <div class="space-y-4 text-gray-600">
-                        <p class="leading-relaxed">
-                            1. Mengembangkan pendidikan yang seimbang antara ilmu pengetahuan, teknologi, dan spiritualitas dalam membentuk generasi yang beriman dan bertaqwa.
+                        <p class="leading-relaxed flex items-start gap-3">
+                            <span class="text-red-600 font-bold">1.</span>
+                            Mengembangkan pendidikan yang seimbang antara ilmu pengetahuan, teknologi, dan spiritualitas dalam membentuk generasi yang beriman dan bertaqwa.
                         </p>
-                        <p class="leading-relaxed">
-                            2. Mendorong kesadaran akan pentingnya lingkungan hidup serta menjaga kebersihan, kesehatan, dan ketertiban untuk menciptakan lingkungan yang kondusif bagi pendidikan.
+                        <p class="leading-relaxed flex items-start gap-3">
+                            <span class="text-red-600 font-bold">2.</span>
+                            Mendorong kesadaran akan pentingnya lingkungan hidup serta menjaga kebersihan, kesehatan, dan ketertiban untuk menciptakan lingkungan yang kondusif bagi pendidikan.
                         </p>
-                        <p class="leading-relaxed">
-                            3. Meningkatkan kualitas pembelajaran dan bimbingan yang kreatif dan inovatif guna mencapai keunggulan akademik dan spiritual siswa.
+                        <p class="leading-relaxed flex items-start gap-3">
+                            <span class="text-red-600 font-bold">3.</span>
+                            Meningkatkan kualitas pembelajaran dan bimbingan yang kreatif dan inovatif guna mencapai keunggulan akademik dan spiritual siswa.
                         </p>
-                        <p class="leading-relaxed">
-                            4. Membangun budaya disiplin dan tanggung jawab dalam setiap aktivitas sekolah untuk membentuk karakter unggul siswa.
+                        <p class="leading-relaxed flex items-start gap-3">
+                            <span class="text-red-600 font-bold">4.</span>
+                            Membangun budaya disiplin dan tanggung jawab dalam setiap aktivitas sekolah untuk membentuk karakter unggul siswa.
                         </p>
-                        <p class="leading-relaxed">
-                            5. Menyiapkan lulusan yang kompeten, baik yang melanjutkan pendidikan ke jenjang lebih tinggi maupun yang siap terjun ke dunia kerja, sesuai dengan kebutuhan masyarakat, dunia usaha, dan industri.
+                        <p class="leading-relaxed flex items-start gap-3">
+                            <span class="text-red-600 font-bold">5.</span>
+                            Menyiapkan lulusan yang kompeten, baik yang melanjutkan pendidikan ke jenjang lebih tinggi maupun yang siap terjun ke dunia kerja.
                         </p>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-
-    <!-- Core Values -->
-    <div class="bg-gradient-to-b from-red-900 to-red-800 py-20">
-        <div class="container mx-auto px-4">
-            <h2 class="text-3xl md:text-4xl font-bold text-center text-white mb-16">Nilai-Nilai Utama Kami</h2>
-            <div class="grid md:grid-cols-4 gap-8">
-                <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-6 text-white border border-white/20 hover:bg-white/20 transition duration-300">
-                    <div class="w-16 h-16 bg-red-600 rounded-2xl flex items-center justify-center mb-6 transform -rotate-6">
-                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-bold mb-4">Keunggulan</h3>
-                    <p class="text-gray-200">Mengutamakan kualitas dalam setiap aspek pendidikan</p>
-                </div>
-                
-                <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-6 text-white border border-white/20 hover:bg-white/20 transition duration-300">
-                    <div class="w-16 h-16 bg-red-600 rounded-2xl flex items-center justify-center mb-6 transform -rotate-6">
-                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-bold mb-4">Integritas</h3>
-                    <p class="text-gray-200">Menjunjung tinggi kejujuran dan etika</p>
-                </div>
-
-                <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-6 text-white border border-white/20 hover:bg-white/20 transition duration-300">
-                    <div class="w-16 h-16 bg-red-600 rounded-2xl flex items-center justify-center mb-6 transform -rotate-6">
-                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-bold mb-4">Inovasi</h3>
-                    <p class="text-gray-200">Mengembangkan metode pembelajaran modern</p>
-                </div>
-
-                <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-6 text-white border border-white/20 hover:bg-white/20 transition duration-300">
-                    <div class="w-16 h-16 bg-red-600 rounded-2xl flex items-center justify-center mb-6 transform -rotate-6">
-                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-bold mb-4">Kolaborasi</h3>
-                    <p class="text-gray-200">Membangun kerjasama yang kuat</p>
-                </div>
-            </div>
-        </div>
-    </div>
+    </section>
 
     <!-- Leadership Section -->
     <div class="container mx-auto px-4 py-20">

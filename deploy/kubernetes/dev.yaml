@@ -200,7 +200,7 @@ spec:
     - ReadWriteMany
   resources:
     requests:
-      storage: 1Gi
+      storage: 5Gi
   storageClassName: nfs
   volumeMode: Filesystem
 
@@ -224,7 +224,7 @@ spec:
     - ReadWriteMany
   resources:
     requests:
-      storage: 1Gi
+      storage: 5Gi
   storageClassName: nfs
   volumeMode: Filesystem
 
@@ -374,6 +374,8 @@ spec:
                   key: YOUTUBE_API_KEY
             - name: YOUTUBE_CHANNEL_ID
               value: "UCHvEE9Edi3bLbQLQTaDtnhw"
+            - name: FORCE_SCHEMA
+              value: "https"
           resources:
             limits:
               cpu: "500m"

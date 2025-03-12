@@ -7,6 +7,7 @@
     use App\Http\Controllers\VideoGalleryController;
     use App\Http\Controllers\SosialMediaController;
     use App\Http\Controllers\LinkTerkaitController;
+    use App\Http\Controllers\AdminController;
 
 
 use App\Http\Controllers\Auth\DashboardController;
@@ -16,6 +17,12 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('frontend.home');
 })->name('home');
+
+// Add this at the bottom of your routes file, after all other routes
+Route::fallback(function () {
+    return view('error.404');
+});
+
 
 Route::get('/about', [AboutController::class, 'index'])->name('about');
 Route::get('/blog', [BlogController::class, 'index'])->name('blog');
@@ -51,7 +58,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
     // Admin Routes
-    Route::get('/dashboard/admin', [DashboardController::class, 'admin'])->name('dashboard.admin');
+    Route::get('/dashboard/admin', [AdminController::class, 'index'])->name('dashboard.admin');
+    Route::post('/admin', [AdminController::class, 'store'])->name('admin.store');
+    Route::put('/admin/{admin}', [AdminController::class, 'update'])->name('admin.update');
+    Route::delete('/admin/{admin}', [AdminController::class, 'destroy'])->name('admin.destroy');
+    Route::put('/admin/{admin}/password', [AdminController::class, 'updatePassword'])->name('admin.update-password');
 
     // Blog Routes
     Route::get('/dashboard/blog', [BlogController::class, 'blog'])->name('dashboard.blog');
