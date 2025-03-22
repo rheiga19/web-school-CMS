@@ -18,6 +18,12 @@ Route::get('/', function () {
     return view('frontend.home');
 })->name('home');
 
+// Add this at the bottom of your routes file, after all other routes
+Route::fallback(function () {
+    return view('error.404');
+});
+
+
 Route::get('/about', [AboutController::class, 'index'])->name('about');
 Route::get('/blog', [BlogController::class, 'index'])->name('blog');
 Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
