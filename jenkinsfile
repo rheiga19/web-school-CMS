@@ -33,7 +33,7 @@ spec:
 '''
         }
     }
-    
+
     triggers {
         pollSCM('H/5 * * * *')
     }
@@ -46,9 +46,25 @@ spec:
     }
 
     stages {
+
+        stage('Detect Branch') {
+            steps {
+                script {
+                    env.BRANCH_NAME = sh(script: 'git rev-parse --abbrev-ref HEAD', returnStdout: true).trim()
+                    echo "Detected branch: ${env.GIT_BRANCH}"
+                }
+            }
+        }
+
         stage('Checkout Code') {
             steps {
-                git branch: 'dev', url: 'https://git.winteraccess.id/winter-access/gunacipta-web.git', credentialsId: "${CREDENTIALS_ID}"
+                script {
+                    if (env.GIT_BRANCH == 'main') {
+                        git branch: 'main', url: 'https://git.winteraccess.id/winter-access/gunacipta-web.git', credentialsId: "${CREDENTIALS_ID}"
+                    } else {
+                        git branch: 'dev', url: 'https://git.winteraccess.id/winter-access/gunacipta-web.git', credentialsId: "${CREDENTIALS_ID}"
+                    }
+                }
             }
         }
 
@@ -72,36 +88,30 @@ spec:
             }
         }
 
-        stage('Testing container kubernetes') {
-            steps {
-                container('kubectl') {
-                    sh 'kubectl version'
-                }
-            }
-        }
-
-        stage('testing output')
-        {
-            steps {
-                sh 'ls -la'
-            }
-        }
 
         stage('Build and Push Docker Image') {
             steps {
-                container('docker') {  // Runs in the Docker container inside Kubernetes
+                container('docker') {
                     script {
-                        def imageTag = "dev-${env.SHORT_SHA}"
+                        def branchName = env.GIT_BRANCH
+                        def imageTag = "${branchName}-${env.SHORT_SHA}"
+                        
                         sh """
                         docker build -t ${REGISTRY_URL}/${IMAGE_NAME}:${imageTag} \
-                                     -t ${REGISTRY_URL}/${IMAGE_NAME}:dev \
-                                     -t ${REGISTRY_URL}/${IMAGE_NAME}:latest \
+                                     -t ${REGISTRY_URL}/${IMAGE_NAME}:${branchName} \
                                      -f deploy/docker/Dockerfile .
                         
                         docker push ${REGISTRY_URL}/${IMAGE_NAME}:${imageTag}
-                        docker push ${REGISTRY_URL}/${IMAGE_NAME}:dev
-                        docker push ${REGISTRY_URL}/${IMAGE_NAME}:latest
+                        docker push ${REGISTRY_URL}/${IMAGE_NAME}:${branchName}
                         """
+                        
+                        // Only tag as latest if it's the main branch
+                        if (branchName == 'main') {
+                            sh """
+                            docker tag ${REGISTRY_URL}/${IMAGE_NAME}:${imageTag} ${REGISTRY_URL}/${IMAGE_NAME}:latest
+                            docker push ${REGISTRY_URL}/${IMAGE_NAME}:latest
+                            """
+                        }
                     }
                 }
             }
@@ -110,20 +120,26 @@ spec:
         stage('Deploy to Kubernetes') {
             steps {
                 container('kubectl') {  // ✅ Runs kubectl inside the correct container
-                   sh 'ls -la deploy/kubernetes/'
                     withKubeConfig([credentialsId: '1c8bd8d9-1590-468c-afc7-24495d4330dc']) {  // ✅ Uses the Jenkins credential
-                        sh '''
-                        set -e
-                        kubectl apply -f deploy/kubernetes/dev.yaml --validate=true
-
-                        kubectl rollout restart deployment website-dev -n website-dev
-                        '''
+                        script {
+                            if (env.GIT_BRANCH == 'main') {
+                                sh '''
+                                set -e
+                                kubectl apply -f deploy/kubernetes/live.yaml --validate=true
+                                kubectl rollout restart deployment gunacipta -n website-live
+                                '''
+                            } else {
+                                sh '''
+                                set -e
+                                kubectl apply -f deploy/kubernetes/dev.yaml --validate=true
+                                kubectl rollout restart deployment gunacipta-dev -n website-dev
+                                '''
+                            }
+                        }
                     }
                 }
             }
         }
-
-
     }
 
     post {
