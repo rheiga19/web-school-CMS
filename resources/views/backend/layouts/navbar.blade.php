@@ -10,9 +10,9 @@
       <div class="d-sm-none d-lg-inline-block">Hi, {{ Auth::user()->name }}</div></a>
       <div class="dropdown-menu dropdown-menu-right">
         <div class="dropdown-title">Welcome</div>
-        <a href="{{ route('profile.edit') }}" class="dropdown-item has-icon">
+        <!-- <a href="{{ route('profile.edit') }}" class="dropdown-item has-icon">
           <i class="far fa-user"></i> Profile
-        </a>
+        </a> -->
         <div class="dropdown-divider"></div>
         <form method="POST" action="{{ route('logout') }}">
           @csrf
