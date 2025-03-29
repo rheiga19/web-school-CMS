@@ -119,8 +119,8 @@ spec:
 
         stage('Deploy to Kubernetes') {
             steps {
-                container('kubectl') {  // ✅ Runs kubectl inside the correct container
-                    withKubeConfig([credentialsId: '1c8bd8d9-1590-468c-afc7-24495d4330dc']) {  // ✅ Uses the Jenkins credential
+                container('kubectl') {  
+                    withKubeConfig([credentialsId: '1c8bd8d9-1590-468c-afc7-24495d4330dc']) {  
                         script {
                             if (env.GIT_BRANCH == 'main') {
                                 sh '''
