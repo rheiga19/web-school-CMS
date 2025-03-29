@@ -45,6 +45,11 @@ ADD . .
 RUN --mount=type=cache,target=${YARN_CACHE_DIR} \
     yarn install --non-interactive
 
+# BUILD FRONTEND ASSETS FOR LARAVEL WITH TAILWIND
+RUN yarn run build
+
+# Ensure the build directory exists
+RUN mkdir -p /build/public/build
 
 ###### END OF STAGE 2
 
