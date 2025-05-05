@@ -62,10 +62,10 @@ FROM jrottenberg/ffmpeg:4-alpine AS ffmpeg
 ######
 
 FROM git.winteraccess.id/docker/php:8.2-apache-alpine AS runtime
-LABEL maintainer "<Muhamad Aditya Prima> aprimediet@gmail.com"
+LABEL maintainer="<Muhamad Aditya Prima> aprimediet@gmail.com"
 
 # SET WORKDIR
-ENV APP_DIR /app/htdocs
+ENV APP_DIR=/app/htdocs
 WORKDIR /app/htdocs
 
 RUN mkdir -p /app/logs /app/htdocs/storage/logs /app/htdocs/storage/framework/cache /app/htdocs/storage/framework/sessions /app/htdocs/storage/framework/views
@@ -105,7 +105,7 @@ COPY ./deploy/docker/scripts/initialize /scripts/initialize
 RUN chmod +x /scripts/*
 
 # Copy application code
-COPY --chown=apache:apache . .
+COPY --chown=apache:apache . . 
 COPY --from=php_build --chown=apache:apache /build/vendor ./vendor
 COPY --from=static_build --chown=apache:apache /build/public/build ./public/build
 COPY --from=wkhtmltopdf /bin/wkhtmltopdf /bin/libwkhtmltox.so /bin/wkhtmltoimage /bin/
