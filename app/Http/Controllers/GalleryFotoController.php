@@ -55,7 +55,11 @@ class GalleryFotoController extends Controller{
             $validated['image'] = 'images/gallery/' . $imageName;
         }
 
-        Gallery::create($validated);
+        $gallery = Gallery::create($validated);
+        
+        // Tambahkan logging
+        ActivityLogService::log("Menambahkan foto baru ke galeri: {$gallery->title}", 'create');
+        
         return redirect()->route('dashboard.galleryfoto')->with('success', 'Foto berhasil ditambahkan');
     }
 
@@ -86,16 +90,26 @@ class GalleryFotoController extends Controller{
         }
 
         $gallery->update($validated);
+        
+        // Tambahkan logging
+        ActivityLogService::log("Memperbarui foto di galeri: {$gallery->title}", 'update');
+        
         return redirect()->route('dashboard.galleryfoto')->with('success', 'Foto berhasil diperbarui');
     }
 
     public function deleteGallery(Gallery $gallery)
     {
+        $galleryTitle = $gallery->title;
+        
         if ($gallery->image && file_exists(public_path($gallery->image))) {
             unlink(public_path($gallery->image));
         }
         
         $gallery->delete();
+        
+        // Tambahkan logging
+        ActivityLogService::log("Menghapus foto dari galeri: {$galleryTitle}", 'delete');
+        
         return redirect()->route('dashboard.galleryfoto')->with('success', 'Foto berhasil dihapus');
     }
 

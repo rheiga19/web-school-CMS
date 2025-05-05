@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 use App\Models\VideoGallery;
+use App\Services\ActivityLogService;
 
 class VideoGalleryController extends Controller
 {
@@ -54,7 +55,11 @@ class VideoGalleryController extends Controller
             'status' => 'required|in:publish,private'
         ]);
 
-        VideoGallery::create($request->all());
+        $video = VideoGallery::create($request->all());
+        
+        // Tambahkan logging
+        ActivityLogService::log("Menambahkan video baru: {$video->title}", 'create');
+        
         return redirect()->route('dashboard.video')->with('success', 'Video berhasil ditambahkan');
     }
 
@@ -74,13 +79,22 @@ class VideoGalleryController extends Controller
         ]);
 
         $video->update($request->all());
+        
+        // Tambahkan logging
+        ActivityLogService::log("Memperbarui video: {$video->title}", 'update');
+        
         return redirect()->route('dashboard.video')->with('success', 'Video berhasil diperbarui');
     }
 
 
     public function deleteVideo(VideoGallery $video)
     {
+        $videoTitle = $video->title;
         $video->delete();
+        
+        // Tambahkan logging
+        ActivityLogService::log("Menghapus video: {$videoTitle}", 'delete');
+        
         return redirect()->route('dashboard.video')->with('success', 'Video berhasil dihapus');
     }
 }

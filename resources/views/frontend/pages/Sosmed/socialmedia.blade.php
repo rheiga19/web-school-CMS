@@ -17,68 +17,121 @@
     <!-- Social Media Grid -->
     <div class="container mx-auto px-4 -mt-20 pb-24">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <!-- Instagram Card -->
-            <div class="group bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-300">
-                <div class="flex items-center mb-8">
-                    <div class="w-16 h-16 bg-gradient-to-br from-pink-500 via-red-500 to-yellow-500 rounded-2xl flex items-center justify-center transform group-hover:rotate-6 transition-transform duration-300">
-                        <i class="fab fa-instagram text-3xl text-white"></i>
+            @forelse($sosmeds as $sosmed)
+                @if($sosmed->status == 'active')
+                    <div class="group bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-300">
+                        <div class="flex items-center mb-8">
+                            <div class="w-16 h-16 
+                                @if(strpos($sosmed->icon, 'instagram') !== false)
+                                    bg-gradient-to-br from-pink-500 via-red-500 to-yellow-500
+                                @elseif(strpos($sosmed->icon, 'facebook') !== false)
+                                    bg-blue-600
+                                @elseif(strpos($sosmed->icon, 'youtube') !== false)
+                                    bg-red-600
+                                @elseif(strpos($sosmed->icon, 'twitter') !== false || strpos($sosmed->icon, 'x-twitter') !== false)
+                                    bg-black
+                                @elseif(strpos($sosmed->icon, 'tiktok') !== false)
+                                    bg-black
+                                @else
+                                    bg-gray-700
+                                @endif
+                                rounded-2xl flex items-center justify-center transform group-hover:rotate-6 transition-transform duration-300">
+                                <i class="{{ $sosmed->icon }} text-3xl text-white"></i>
+                            </div>
+                            <div class="ml-6">
+                                <h3 class="text-2xl font-bold text-gray-800">{{ $sosmed->name }}</h3>
+                                <p class="text-gray-500">{{ parse_url($sosmed->url, PHP_URL_HOST) }}</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 mb-8 leading-relaxed">Follow our {{ $sosmed->name }} for daily updates, student activities, and behind-the-scenes moments at our school.</p>
+                        <a href="{{ $sosmed->url }}" target="_blank" 
+                           class="inline-flex items-center 
+                           @if(strpos($sosmed->icon, 'instagram') !== false)
+                               text-pink-600 hover:text-pink-700
+                           @elseif(strpos($sosmed->icon, 'facebook') !== false)
+                               text-blue-600 hover:text-blue-700
+                           @elseif(strpos($sosmed->icon, 'youtube') !== false)
+                               text-red-600 hover:text-red-700
+                           @elseif(strpos($sosmed->icon, 'twitter') !== false || strpos($sosmed->icon, 'x-twitter') !== false)
+                               text-blue-400 hover:text-blue-500
+                           @elseif(strpos($sosmed->icon, 'tiktok') !== false)
+                               text-black hover:text-gray-800
+                           @else
+                               text-gray-700 hover:text-gray-800
+                           @endif
+                           group/link">
+                            <span class="font-medium">Visit {{ $sosmed->name }}</span>
+                            <svg class="w-5 h-5 ml-2 transform group-hover/link:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                            </svg>
+                        </a>
                     </div>
-                    <div class="ml-6">
-                        <h3 class="text-2xl font-bold text-gray-800">Instagram</h3>
-                        <p class="text-gray-500">@gunacipta.official</p>
+                @endif
+            @empty
+                <!-- Fallback jika tidak ada data sosial media -->
+                <!-- Instagram Card -->
+                <div class="group bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-300">
+                    <div class="flex items-center mb-8">
+                        <div class="w-16 h-16 bg-gradient-to-br from-pink-500 via-red-500 to-yellow-500 rounded-2xl flex items-center justify-center transform group-hover:rotate-6 transition-transform duration-300">
+                            <i class="fab fa-instagram text-3xl text-white"></i>
+                        </div>
+                        <div class="ml-6">
+                            <h3 class="text-2xl font-bold text-gray-800">Instagram</h3>
+                            <p class="text-gray-500">@gunacipta.official</p>
+                        </div>
                     </div>
+                    <p class="text-gray-600 mb-8 leading-relaxed">Follow our Instagram for daily updates, student activities, and behind-the-scenes moments at our school.</p>
+                    <a href="https://www.instagram.com/ylpgunacipta/" target="_blank" 
+                       class="inline-flex items-center text-pink-600 hover:text-pink-700 group/link">
+                        <span class="font-medium">Visit Instagram</span>
+                        <svg class="w-5 h-5 ml-2 transform group-hover/link:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                        </svg>
+                    </a>
                 </div>
-                <p class="text-gray-600 mb-8 leading-relaxed">Follow our Instagram for daily updates, student activities, and behind-the-scenes moments at our school.</p>
-                <a href="https://www.instagram.com/ylpgunacipta/" target="_blank" 
-                   class="inline-flex items-center text-pink-600 hover:text-pink-700 group/link">
-                    <span class="font-medium">Visit Instagram</span>
-                    <svg class="w-5 h-5 ml-2 transform group-hover/link:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-                    </svg>
-                </a>
-            </div>
 
-            <!-- Facebook Card -->
-            <div class="group bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-300">
-                <div class="flex items-center mb-8">
-                    <div class="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center transform group-hover:rotate-6 transition-transform duration-300">
-                        <i class="fab fa-facebook-f text-3xl text-white"></i>
+                <!-- Facebook Card -->
+                <div class="group bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-300">
+                    <div class="flex items-center mb-8">
+                        <div class="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center transform group-hover:rotate-6 transition-transform duration-300">
+                            <i class="fab fa-facebook-f text-3xl text-white"></i>
+                        </div>
+                        <div class="ml-6">
+                            <h3 class="text-2xl font-bold text-gray-800">Facebook</h3>
+                            <p class="text-gray-500">Yayasan Guna Cipta</p>
+                        </div>
                     </div>
-                    <div class="ml-6">
-                        <h3 class="text-2xl font-bold text-gray-800">Facebook</h3>
-                        <p class="text-gray-500">Yayasan Guna Cipta</p>
-                    </div>
+                    <p class="text-gray-600 mb-8 leading-relaxed">Join our Facebook community to stay connected with school events and announcements.</p>
+                    <a href="https://facebook.com/gunacipta" target="_blank" 
+                       class="inline-flex items-center text-blue-600 hover:text-blue-700 group/link">
+                        <span class="font-medium">Visit Facebook</span>
+                        <svg class="w-5 h-5 ml-2 transform group-hover/link:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                        </svg>
+                    </a>
                 </div>
-                <p class="text-gray-600 mb-8 leading-relaxed">Join our Facebook community to stay connected with school events and announcements.</p>
-                <a href="https://facebook.com/gunacipta" target="_blank" 
-                   class="inline-flex items-center text-blue-600 hover:text-blue-700 group/link">
-                    <span class="font-medium">Visit Facebook</span>
-                    <svg class="w-5 h-5 ml-2 transform group-hover/link:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-                    </svg>
-                </a>
-            </div>
 
-            <!-- YouTube Card -->
-            <div class="group bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-300">
-                <div class="flex items-center mb-8">
-                    <div class="w-16 h-16 bg-red-600 rounded-2xl flex items-center justify-center transform group-hover:rotate-6 transition-transform duration-300">
-                        <i class="fab fa-youtube text-3xl text-white"></i>
+                <!-- YouTube Card -->
+                <div class="group bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-300">
+                    <div class="flex items-center mb-8">
+                        <div class="w-16 h-16 bg-red-600 rounded-2xl flex items-center justify-center transform group-hover:rotate-6 transition-transform duration-300">
+                            <i class="fab fa-youtube text-3xl text-white"></i>
+                        </div>
+                        <div class="ml-6">
+                            <h3 class="text-2xl font-bold text-gray-800">YouTube</h3>
+                            <p class="text-gray-500">Guna Cipta Channel</p>
+                        </div>
                     </div>
-                    <div class="ml-6">
-                        <h3 class="text-2xl font-bold text-gray-800">YouTube</h3>
-                        <p class="text-gray-500">Guna Cipta Channel</p>
-                    </div>
+                    <p class="text-gray-600 mb-8 leading-relaxed">Subscribe to our YouTube channel for educational content and school event highlights.</p>
+                    <a href="https://www.youtube.com/@officialgunacipta" target="_blank" 
+                       class="inline-flex items-center text-red-600 hover:text-red-700 group/link">
+                        <span class="font-medium">Visit YouTube</span>
+                        <svg class="w-5 h-5 ml-2 transform group-hover/link:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                        </svg>
+                    </a>
                 </div>
-                <p class="text-gray-600 mb-8 leading-relaxed">Subscribe to our YouTube channel for educational content and school event highlights.</p>
-                <a href="https://www.youtube.com/@officialgunacipta" target="_blank" 
-                   class="inline-flex items-center text-red-600 hover:text-red-700 group/link">
-                    <span class="font-medium">Visit YouTube</span>
-                    <svg class="w-5 h-5 ml-2 transform group-hover/link:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-                    </svg>
-                </a>
-            </div>
+            @endforelse
         </div>
     </div>
 
@@ -90,7 +143,7 @@
             <div class="bg-white rounded-xl shadow-lg overflow-hidden">
                 <div class="aspect-video">
                     <iframe class="w-full h-full" 
-                            src="https://www.youtube.com/embed/VIDEO_ID" 
+                            src="https://www.youtube.com/embed/{{ $latestVideo ?? 'VIDEO_ID' }}" 
                             frameborder="0" 
                             allowfullscreen></iframe>
                 </div>
@@ -103,10 +156,16 @@
             <!-- Instagram Feature -->
             <div class="bg-white rounded-xl shadow-lg overflow-hidden">
                 <div class="grid grid-cols-2 gap-1">
-                    <img src="{{ asset('path/to/insta1.jpg') }}" class="w-full h-48 object-cover" alt="Instagram Post">
-                    <img src="{{ asset('path/to/insta2.jpg') }}" class="w-full h-48 object-cover" alt="Instagram Post">
-                    <img src="{{ asset('path/to/insta3.jpg') }}" class="w-full h-48 object-cover" alt="Instagram Post">
-                    <img src="{{ asset('path/to/insta4.jpg') }}" class="w-full h-48 object-cover" alt="Instagram Post">
+                    @if(isset($instagramPosts) && count($instagramPosts) > 0)
+                        @foreach($instagramPosts as $post)
+                            <img src="{{ $post }}" class="w-full h-48 object-cover" alt="Instagram Post">
+                        @endforeach
+                    @else
+                        <img src="{{ asset('assets/img/placeholder-image.jpg') }}" class="w-full h-48 object-cover" alt="Instagram Post">
+                        <img src="{{ asset('assets/img/placeholder-image.jpg') }}" class="w-full h-48 object-cover" alt="Instagram Post">
+                        <img src="{{ asset('assets/img/placeholder-image.jpg') }}" class="w-full h-48 object-cover" alt="Instagram Post">
+                        <img src="{{ asset('assets/img/placeholder-image.jpg') }}" class="w-full h-48 object-cover" alt="Instagram Post">
+                    @endif
                 </div>
                 <div class="p-6">
                     <h3 class="text-xl font-bold mb-2">Instagram Highlights</h3>
@@ -139,8 +198,6 @@
     opacity: 0;
 }
 </style>
-
-
 
 @push('styles')
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\LinkTerkait;
+use App\Services\ActivityLogService;
 
 class LinkTerkaitController extends Controller
 {
@@ -38,7 +39,11 @@ class LinkTerkaitController extends Controller
                 $validated['image'] = 'images/linkterkait/' . $imageName;
             }
 
-            LinkTerkait::create($validated);
+            $link = LinkTerkait::create($validated);
+            
+            // Tambahkan logging
+            ActivityLogService::log("Menambahkan link terkait baru: {$link->nama}", 'create');
+            
             return redirect()->route('dashboard.linkterkait')->with('success', 'Link berhasil ditambahkan');
         } catch (\Exception $e) {
             return redirect()->route('dashboard.linkterkait')->with('error', 'Gagal menambahkan link: ' . $e->getMessage());
@@ -70,6 +75,10 @@ class LinkTerkaitController extends Controller
             }
 
             $link->update($validated);
+            
+            // Tambahkan logging
+            ActivityLogService::log("Memperbarui link terkait: {$link->nama}", 'update');
+            
             return redirect()->route('dashboard.linkterkait')->with('success', 'Link berhasil diperbarui');
         } catch (\Exception $e) {
             return redirect()->route('dashboard.linkterkait')->with('error', 'Gagal memperbarui link: ' . $e->getMessage());
@@ -80,11 +89,17 @@ class LinkTerkaitController extends Controller
     {
         try {
             $link = LinkTerkait::findOrFail($id);
+            $linkName = $link->nama;
+            
             if ($link->image && file_exists(public_path($link->image))) {
                 unlink(public_path($link->image));
             }
             
             $link->delete();
+            
+            // Tambahkan logging
+            ActivityLogService::log("Menghapus link terkait: {$linkName}", 'delete');
+            
             return redirect()->route('dashboard.linkterkait')->with('success', 'Link berhasil dihapus');
         } catch (\Exception $e) {
             return redirect()->route('dashboard.linkterkait')->with('error', 'Gagal menghapus link: ' . $e->getMessage());

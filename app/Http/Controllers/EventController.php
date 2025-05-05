@@ -48,7 +48,11 @@ class EventController extends Controller{
             $validated['image'] = 'images/events/' . $imageName;
         }
 
-        Event::create($validated);
+        $event = Event::create($validated);
+        
+        // Tambahkan logging aktivitas
+        ActivityLogService::log("Menambahkan event baru: {$event->name}", 'create');
+
         return redirect()->route('dashboard.event')->with('success', 'Event berhasil ditambahkan');
     }
 
@@ -80,16 +84,26 @@ class EventController extends Controller{
         }
 
         $event->update($validated);
+        
+        // Tambahkan logging aktivitas
+        ActivityLogService::log("Memperbarui event: {$event->name}", 'update');
+
         return redirect()->route('dashboard.event')->with('success', 'Event berhasil diperbarui');
     }
 
     public function deleteEvent(Event $event)
     {
+        $eventName = $event->name;
+        
         if ($event->image && file_exists(public_path($event->image))) {
             unlink(public_path($event->image));
         }
         
         $event->delete();
+        
+        // Tambahkan logging aktivitas
+        ActivityLogService::log("Menghapus event: {$eventName}", 'delete');
+
         return redirect()->route('dashboard.event')->with('success', 'Event berhasil dihapus');
     }
 

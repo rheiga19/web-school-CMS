@@ -35,9 +35,9 @@
                         </svg>
                     </button>
                     <div id="ppdbMenu" class="hidden md:absolute left-0 mt-2 w-48 rounded-lg shadow-lg bg-white">
-                        <a href="https://ppdbsmp.gunacipta.sch.id/" class="block px-4 py-2 text-gray-700 hover:bg-red-50">SMP GUNA CIPTA</a>
-                        <a href="https://ppdbsma.gunacipta.sch.id/" class="block px-4 py-2 text-gray-700 hover:bg-red-50">SMA GUNA CIPTA</a>
-                        <a href="https://ppdbsmk.gunacipta.sch.id/" class="block px-4 py-2 text-gray-700 hover:bg-red-50">SMK GUNA CIPTA</a>
+                        <a href="error.404" class="block px-4 py-2 text-gray-700 hover:bg-red-50">SMP GUNA CIPTA</a>
+                        <a href="error.404" class="block px-4 py-2 text-gray-700 hover:bg-red-50">SMA GUNA CIPTA</a>
+                        <a href="error.404" class="block px-4 py-2 text-gray-700 hover:bg-red-50">SMK GUNA CIPTA</a>
                     </div>
                 </li>
 

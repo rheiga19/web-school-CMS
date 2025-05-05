@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\View\View;
+use App\Services\ActivityLogService;
 
 class ProfileController extends Controller
 {
@@ -33,6 +34,9 @@ class ProfileController extends Controller
         }
 
         $request->user()->save();
+        
+        // Tambahkan logging
+        ActivityLogService::log("Memperbarui profil pengguna", 'update');
 
         return Redirect::route('profile.edit')->with('status', 'profile-updated');
     }
@@ -47,10 +51,14 @@ class ProfileController extends Controller
         ]);
 
         $user = $request->user();
+        $userName = $user->name;
 
         Auth::logout();
 
         $user->delete();
+        
+        // Tambahkan logging
+        ActivityLogService::log("Menghapus akun pengguna: {$userName}", 'delete');
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();

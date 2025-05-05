@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
+use App\Providers\RouteServiceProvider;
+use App\Services\ActivityLogService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -12,7 +14,7 @@ use Illuminate\View\View;
 class AuthenticatedSessionController extends Controller
 {
     /**
-     * Display the login view.
+     * Menampilkan halaman login.
      */
     public function create(): View
     {
@@ -20,24 +22,28 @@ class AuthenticatedSessionController extends Controller
     }
 
     /**
-     * Handle an incoming authentication request.
+     * Menangani permintaan autentikasi.
      */
-    public function store(LoginRequest $request)
+    public function store(LoginRequest $request): RedirectResponse
     {
         $request->authenticate();
+
         $request->session()->regenerate();
-        
-        return response()->json([
-            'success' => true,
-            'message' => 'Login berhasil! Selamat datang kembali ' . Auth::user()->name
-        ]);
+
+        // Catat login berhasil
+        ActivityLogService::log('Login berhasil ke sistem', 'login');
+
+        return redirect()->intended(RouteServiceProvider::HOME);
     }
 
     /**
-     * Destroy an authenticated session.
+     * Menghancurkan sesi autentikasi.
      */
     public function destroy(Request $request): RedirectResponse
     {
+        // Catat logout sebelum menghancurkan sesi
+        ActivityLogService::log('Logout dari sistem', 'logout');
+        
         Auth::guard('web')->logout();
 
         $request->session()->invalidate();

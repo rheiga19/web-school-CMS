@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Services\ActivityLogService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 
@@ -22,11 +23,14 @@ class AdminController extends Controller
             'password' => 'required|string|min:8|confirmed',
         ]);
 
-        User::create([
+        $admin = User::create([
             'name' => $validated['name'],
             'email' => $validated['email'],
             'password' => Hash::make($validated['password']),
         ]);
+
+        // Catat aktivitas ini
+        ActivityLogService::log("Menambahkan admin baru: {$admin->name}", 'create');
 
         return redirect()->route('dashboard.admin')->with('success', 'Admin berhasil ditambahkan');
     }
@@ -38,33 +42,41 @@ class AdminController extends Controller
             'email' => 'required|string|email|max:255|unique:users,email,' . $admin->id,
         ]);
 
-        $admin->update($validated);
-
+        $admin->update([
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+        ]);
+        
+        // Catat aktivitas ini
+        ActivityLogService::log("Mengubah data admin: {$admin->name}", 'update');
+        
         return redirect()->route('dashboard.admin')->with('success', 'Data admin berhasil diperbarui');
     }
 
     public function destroy(User $admin)
     {
-        if ($admin->id === auth()->id()) {
-            return redirect()->route('dashboard.admin')
-                ->with('error', 'Tidak dapat menghapus akun yang sedang digunakan');
-        }
-    
+        $adminName = $admin->name;
         $admin->delete();
-        return redirect()->route('dashboard.admin')
-            ->with('success', 'Admin berhasil dihapus');
+        
+        // Catat aktivitas ini
+        ActivityLogService::log("Menghapus admin: {$adminName}", 'delete');
+        
+        return redirect()->route('dashboard.admin')->with('success', 'Admin berhasil dihapus');
     }
 
     public function updatePassword(Request $request, User $admin)
     {
-        $request->validate([
-            'password' => 'required|string|min:8|confirmed'
+        $validated = $request->validate([
+            'password' => 'required|string|min:8|confirmed',
         ]);
 
         $admin->update([
-            'password' => Hash::make($request->password)
+            'password' => Hash::make($validated['password']),
         ]);
-
-        return redirect()->route('dashboard.admin')->with('success', 'Password berhasil diperbarui');
+        
+        // Catat aktivitas ini
+        ActivityLogService::log("Mengubah password admin: {$admin->name}", 'update');
+        
+        return redirect()->route('dashboard.admin')->with('success', 'Password admin berhasil diperbarui');
     }
 }

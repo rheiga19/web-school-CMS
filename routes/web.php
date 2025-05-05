@@ -106,7 +106,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::put('/linkterkait/{link}', [LinkTerkaitController::class, 'updateLinkTerkait'])->name('dashboard.linkterkait.update');
     Route::delete('/linkterkait/{link}', [LinkTerkaitController::class, 'deleteLinkTerkait'])->name('dashboard.linkterkait.delete');
 
-    //add
+    //sosmed
+    Route::get('/dashboard/sosmed', [SosialMediaController::class, 'sosmed'])->name('dashboard.sosmed');
+    Route::get('/dashboard/sosmed/add', [SosialMediaController::class, 'addSosmed'])->name('dashboard.sosmed.add');
+    Route::post('/dashboard/sosmed/store', [SosialMediaController::class, 'storeSosmed'])->name('dashboard.sosmed.store');
+    Route::get('/dashboard/sosmed/{sosmed}/edit', [SosialMediaController::class, 'editSosmed'])->name('dashboard.sosmed.edit');
+    Route::put('/dashboard/sosmed/{sosmed}', [SosialMediaController::class, 'updateSosmed'])->name('dashboard.sosmed.update');  
+    Route::delete('/dashboard/sosmed/{sosmed}', [SosialMediaController::class, 'deleteSosmed'])->name('dashboard.sosmed.delete');
 });
 
 require __DIR__.'/auth.php';
