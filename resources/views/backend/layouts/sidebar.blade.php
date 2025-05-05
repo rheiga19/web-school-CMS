@@ -26,7 +26,7 @@
         <a href="{{route('dashboard.video')}}" class="btn btn-danger btn-lg btn-block btn-icon-split">
           <i class="far fa-images"></i>Video Gallery
         </a>
-        <a href="#" class="btn btn-danger btn-lg btn-block btn-icon-split">
+        <a href="{{route('dashboard.sosmed')}}" class="btn btn-danger btn-lg btn-block btn-icon-split">
           <i class="fas fa-link"></i>Sosial Media
         </a>
         <a href="{{route('dashboard.linkterkait')}}" class="btn btn-danger btn-lg btn-block btn-icon-split">
