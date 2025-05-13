@@ -1,4 +1,4 @@
-# Alternatif Dockerfile Tanpa PPA
+# Alternatif Dockerfile Tanpa PPA - Fixed
 
 # Pendekatan alternatif dengan base image yang sudah memiliki PHP yang dibutuhkan
 
@@ -28,10 +28,13 @@ LABEL maintainer="<Muhamad Aditya Prima> aprimediet@gmail.com"
 WORKDIR /build
 
 # Salin file yang diperlukan untuk build
-COPY package.json yarn.lock* ./
+COPY package.json ./
 COPY resources/ ./resources/
 COPY public/ ./public/
 COPY tailwind.config.js postcss.config.js vite.config.js ./
+
+# Cek dan salin yarn.lock jika ada
+RUN if [ -f ../yarn.lock ]; then cp ../yarn.lock ./; fi
 
 # Install dependencies
 RUN yarn install --non-interactive || npm ci
@@ -49,9 +52,7 @@ FROM jrottenberg/ffmpeg:4-alpine AS ffmpeg
 ######
 
 FROM php:8.2-apache AS runtime
-LABEL maintainer "<Muhamad Aditya Prima> aprimediet@gmail.com"
-
-# Menggunakan image PHP resmi untuk menghindari masalah PPA
+LABEL maintainer="<Muhamad Aditya Prima> aprimediet@gmail.com"
 
 # Set working directory
 WORKDIR /var/www/html
@@ -83,16 +84,22 @@ RUN a2enmod rewrite && \
     a2enmod deflate && \
     sed -i 's/DocumentRoot \/var\/www\/html/DocumentRoot \/var\/www\/html\/public/g' /etc/apache2/sites-available/000-default.conf
 
-# Buat direktori logs
+# Buat direktori logs dan scripts
 RUN mkdir -p /app/logs && \
-    mkdir -p /app/htdocs
+    mkdir -p /app/htdocs && \
+    mkdir -p /scripts
 
-# Salin script initialize jika ada
-COPY ./deploy/docker/scripts/initialize /scripts/initialize 2>/dev/null || :
-RUN if [ -f /scripts/initialize ]; then chmod +x /scripts/*; fi
+# Buat direktori untuk scripts initialize
+RUN mkdir -p /scripts
 
 # Salin kode aplikasi
 COPY . .
+
+# Cek dan salin scripts initialize jika ada
+RUN if [ -d ./deploy/docker/scripts ]; then \
+        cp -R ./deploy/docker/scripts/* /scripts/ 2>/dev/null || true; \
+        if [ -f /scripts/initialize ]; then chmod +x /scripts/*; fi; \
+    fi
 
 # COPY BUILD FILES
 COPY --from=php_build /build/vendor ./vendor
@@ -104,8 +111,8 @@ COPY --from=ffmpeg /usr/local /usr/local
 # Konfigurasi Laravel
 RUN touch .env && \
     echo "APP_KEY=" > .env && \
-    rm -rf ./bootstrap/cache/* && \
-    rm -rf ./deploy 2>/dev/null || :
+    rm -rf ./bootstrap/cache/* || true && \
+    if [ -d ./deploy ]; then rm -rf ./deploy; fi
 
 # Set Composer path
 COPY --from=composer:2.7 /usr/bin/composer /usr/local/bin/composer
