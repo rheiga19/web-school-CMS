@@ -35,9 +35,13 @@ WORKDIR /build
 
 # ADD REQUIRED NODE FILES - Modified to handle missing yarn.lock
 COPY package.json ./
-COPY vite.config.js tailwind.config.js postcss.config.js ./ || true
-# Create an empty yarn.lock if it doesn't exist
-RUN touch yarn.lock
+# Create empty config files if they don't exist in the repo
+RUN touch vite.config.js tailwind.config.js postcss.config.js yarn.lock
+# Try to copy the actual config files if they exist (will overwrite the empty ones)
+COPY vite.config.js ./vite.config.js 2>/dev/null || true
+COPY tailwind.config.js ./tailwind.config.js 2>/dev/null || true
+COPY postcss.config.js ./postcss.config.js 2>/dev/null || true
+# Copy resources directory
 COPY resources/ ./resources/
 
 # INSTALL REQUIRED NODE PACKAGES
