@@ -41,13 +41,6 @@ RUN echo 'module.exports = {content: ["./resources/**/*.{js,jsx,ts,tsx,vue,blade
     echo 'module.exports = {};' > postcss.config.js && \
     echo 'import { defineConfig } from "vite"; import laravel from "laravel-vite-plugin"; export default defineConfig({plugins: [laravel({input: ["resources/css/app.css", "resources/js/app.js"],refresh: true})]});' > vite.config.js
 
-# Coba salin file konfigurasi asli jika ada (menggunakan shell script)
-RUN mkdir -p /tmp/configs
-COPY *.js /tmp/configs/ || true
-RUN if [ -f /tmp/configs/vite.config.js ]; then cp /tmp/configs/vite.config.js ./; fi && \
-    if [ -f /tmp/configs/tailwind.config.js ]; then cp /tmp/configs/tailwind.config.js ./; fi && \
-    if [ -f /tmp/configs/postcss.config.js ]; then cp /tmp/configs/postcss.config.js ./; fi
-
 # Salin resources untuk TailwindCSS
 COPY resources/ ./resources/
 
