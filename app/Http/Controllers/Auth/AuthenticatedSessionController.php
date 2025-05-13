@@ -22,19 +22,33 @@ class AuthenticatedSessionController extends Controller
     }
 
     /**
-     * Menangani permintaan autentikasi.
-     */
-    public function store(LoginRequest $request): RedirectResponse
-    {
+ * Menangani permintaan autentikasi.
+ */
+public function store(LoginRequest $request)
+{
+    try {
         $request->authenticate();
-
         $request->session()->regenerate();
-
+        
         // Catat login berhasil
         ActivityLogService::log('Login berhasil ke sistem', 'login');
-
+        
+        if ($request->ajax()) {
+            return response()->json(['success' => true]);
+        }
+        
         return redirect()->intended(RouteServiceProvider::HOME);
+    } catch (\Exception $e) {
+        if ($request->ajax()) {
+            return response()->json(['success' => false, 'message' => 'Email atau password salah'], 422);
+        }
+        
+        return back()->withErrors([
+            'email' => 'Email atau password salah',
+        ]);
     }
+}
+
 
     /**
      * Menghancurkan sesi autentikasi.

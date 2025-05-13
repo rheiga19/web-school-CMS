@@ -100,62 +100,63 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.32/dist/sweetalert2.all.min.js"></script>
 
     <script>
-    $(document).ready(function() {
-        $.ajaxSetup({
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            }
-        });
+$(document).ready(function() {
+    $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        }
+    });
 
-        $('#loginForm').on('submit', function(e) {
-            e.preventDefault();
-            
-            const email = $('#email').val().trim();
-            const password = $('#password').val().trim();
-            
-            if (!email || !password) {
+    $('#loginForm').on('submit', function(e) {
+        e.preventDefault();
+        
+        const email = $('#email').val().trim();
+        const password = $('#password').val().trim();
+        
+        if (!email || !password) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Validasi Gagal',
+                text: 'Email dan password wajib diisi!',
+                confirmButtonColor: '#dc3545'
+            });
+            return false;
+        }
+        
+        $.ajax({
+            url: "{{ route('login') }}", // This should point to login-admin
+            method: 'POST',
+            data: $(this).serialize(),
+            success: function(response) {
+                if(response.success) {
+                    const overlay = document.getElementById('overlay');
+                    overlay.style.display = 'flex';
+                    setTimeout(function() {
+                        window.location.href = "{{ route('dashboard') }}";
+                    }, 2000);
+                }
+            },
+            error: function(xhr) {
+                let errorMessage = '';
+                if (xhr.responseJSON && xhr.responseJSON.errors) {
+                    const errors = xhr.responseJSON.errors;
+                    for(let field in errors) {
+                        errorMessage += errors[field][0] + '\n';
+                    }
+                }
+                
                 Swal.fire({
                     icon: 'error',
-                    title: 'Validasi Gagal',
-                    text: 'Email dan password wajib diisi!',
+                    title: 'Login Gagal',
+                    text: errorMessage || 'Email atau password salah',
                     confirmButtonColor: '#dc3545'
                 });
-                return false;
             }
-            
-            $.ajax({
-                url: $(this).attr('action'),
-                method: 'POST',
-                data: $(this).serialize(),
-                success: function(response) {
-                    if(response.success) {
-                        const overlay = document.getElementById('overlay');
-                        overlay.style.display = 'flex';
-                        setTimeout(function() {
-                            window.location.href = "{{ route('dashboard') }}";
-                        }, 2000);
-                    }
-                },
-                error: function(xhr) {
-                    let errorMessage = '';
-                    if (xhr.responseJSON && xhr.responseJSON.errors) {
-                        const errors = xhr.responseJSON.errors;
-                        for(let field in errors) {
-                            errorMessage += errors[field][0] + '\n';
-                        }
-                    }
-                    
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Login Gagal',
-                        text: errorMessage || 'Email atau password salah',
-                        confirmButtonColor: '#dc3545'
-                    });
-                }
-            });
         });
     });
-    </script>
+});
+</script>
+
 
     <style>
         #overlay {
