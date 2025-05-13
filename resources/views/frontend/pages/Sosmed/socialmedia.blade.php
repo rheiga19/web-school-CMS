@@ -18,57 +18,54 @@
     <div class="container mx-auto px-4 -mt-20 pb-24">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
             @forelse($sosmeds as $sosmed)
-                @if($sosmed->status == 'active')
-                    <div class="group bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-300">
-                        <div class="flex items-center mb-8">
-                            <div class="w-16 h-16 
-                                @if(strpos($sosmed->icon, 'instagram') !== false)
-                                    bg-gradient-to-br from-pink-500 via-red-500 to-yellow-500
-                                @elseif(strpos($sosmed->icon, 'facebook') !== false)
-                                    bg-blue-600
-                                @elseif(strpos($sosmed->icon, 'youtube') !== false)
-                                    bg-red-600
-                                @elseif(strpos($sosmed->icon, 'twitter') !== false || strpos($sosmed->icon, 'x-twitter') !== false)
-                                    bg-black
-                                @elseif(strpos($sosmed->icon, 'tiktok') !== false)
-                                    bg-black
-                                @else
-                                    bg-gray-700
-                                @endif
-                                rounded-2xl flex items-center justify-center transform group-hover:rotate-6 transition-transform duration-300">
-                                <i class="{{ $sosmed->icon }} text-3xl text-white"></i>
-                            </div>
-                            <div class="ml-6">
-                                <h3 class="text-2xl font-bold text-gray-800">{{ $sosmed->name }}</h3>
-                                <p class="text-gray-500">{{ parse_url($sosmed->url, PHP_URL_HOST) }}</p>
-                            </div>
+                <div class="group bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-300">
+                    <div class="flex items-center mb-8">
+                        <div class="w-16 h-16 
+                            @if(strpos($sosmed->icon, 'instagram') !== false)
+                                bg-gradient-to-br from-pink-500 via-red-500 to-yellow-500
+                            @elseif(strpos($sosmed->icon, 'facebook') !== false)
+                                bg-blue-600
+                            @elseif(strpos($sosmed->icon, 'youtube') !== false)
+                                bg-red-600
+                            @elseif(strpos($sosmed->icon, 'twitter') !== false || strpos($sosmed->icon, 'x-twitter') !== false)
+                                bg-black
+                            @elseif(strpos($sosmed->icon, 'tiktok') !== false)
+                                bg-black
+                            @else
+                                bg-gray-700
+                            @endif
+                            rounded-2xl flex items-center justify-center transform group-hover:rotate-6 transition-transform duration-300">
+                            <i class="{{ $sosmed->icon }} text-3xl text-white"></i>
                         </div>
-                        <p class="text-gray-600 mb-8 leading-relaxed">Follow our {{ $sosmed->name }} for daily updates, student activities, and behind-the-scenes moments at our school.</p>
-                        <a href="{{ $sosmed->url }}" target="_blank" 
-                           class="inline-flex items-center 
-                           @if(strpos($sosmed->icon, 'instagram') !== false)
-                               text-pink-600 hover:text-pink-700
-                           @elseif(strpos($sosmed->icon, 'facebook') !== false)
-                               text-blue-600 hover:text-blue-700
-                           @elseif(strpos($sosmed->icon, 'youtube') !== false)
-                               text-red-600 hover:text-red-700
-                           @elseif(strpos($sosmed->icon, 'twitter') !== false || strpos($sosmed->icon, 'x-twitter') !== false)
-                               text-blue-400 hover:text-blue-500
-                           @elseif(strpos($sosmed->icon, 'tiktok') !== false)
-                               text-black hover:text-gray-800
-                           @else
-                               text-gray-700 hover:text-gray-800
-                           @endif
-                           group/link">
-                            <span class="font-medium">Visit {{ $sosmed->name }}</span>
-                            <svg class="w-5 h-5 ml-2 transform group-hover/link:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-                            </svg>
-                        </a>
+                        <div class="ml-6">
+                            <h3 class="text-2xl font-bold text-gray-800">{{ $sosmed->name }}</h3>
+                            <p class="text-gray-500">{{ parse_url($sosmed->url, PHP_URL_HOST) }}</p>
+                        </div>
                     </div>
-                @endif
+                    <p class="text-gray-600 mb-8 leading-relaxed">Follow our {{ $sosmed->name }} for daily updates, student activities, and behind-the-scenes moments at our school.</p>
+                    <a href="{{ $sosmed->url }}" target="_blank" 
+                       class="inline-flex items-center 
+                       @if(strpos($sosmed->icon, 'instagram') !== false)
+                           text-pink-600 hover:text-pink-700
+                       @elseif(strpos($sosmed->icon, 'facebook') !== false)
+                           text-blue-600 hover:text-blue-700
+                       @elseif(strpos($sosmed->icon, 'youtube') !== false)
+                           text-red-600 hover:text-red-700
+                       @elseif(strpos($sosmed->icon, 'twitter') !== false || strpos($sosmed->icon, 'x-twitter') !== false)
+                           text-blue-400 hover:text-blue-500
+                       @elseif(strpos($sosmed->icon, 'tiktok') !== false)
+                           text-black hover:text-gray-800
+                       @else
+                           text-gray-700 hover:text-gray-800
+                       @endif
+                       group/link">
+                        <span class="font-medium">Visit {{ $sosmed->name }}</span>
+                        <svg class="w-5 h-5 ml-2 transform group-hover/link:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                        </svg>
+                    </a>
+                </div>
             @empty
-                <!-- Fallback jika tidak ada data sosial media -->
                 <!-- Instagram Card -->
                 <div class="group bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-300">
                     <div class="flex items-center mb-8">

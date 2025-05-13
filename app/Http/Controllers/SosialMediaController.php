@@ -82,4 +82,3 @@ class SosialMediaController extends Controller{
         return redirect()->route('dashboard.sosmed')->with('success', 'Sosial media berhasil dihapus');
     }
 }
-
