@@ -40,7 +40,7 @@ jobs:
         uses: azure/k8s-set-context@v2
         with:
           method: service-account
-          k8s-url: ${{ secrets.KUBE_URL }}
+          k8s-url: ${{ vars.KUBE_URL }}
           k8s-secret: ${{ secrets.KUBE_SECRET }}
       - name: Deploy to the Kubernetes cluster
         uses: azure/k8s-deploy@v5
