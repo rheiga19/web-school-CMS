@@ -33,21 +33,31 @@ LABEL maintainer="<Muhamad Aditya Prima> aprimediet@gmail.com"
 
 WORKDIR /build
 
-# ADD REQUIRED NODE FILES - Modified to handle missing yarn.lock
+# Salin package.json terlebih dahulu
 COPY package.json ./
-# Create empty config files if they don't exist in the repo
-RUN touch vite.config.js tailwind.config.js postcss.config.js yarn.lock
-# Try to copy the actual config files if they exist (will overwrite the empty ones)
-COPY vite.config.js ./vite.config.js 2>/dev/null || true
-COPY tailwind.config.js ./tailwind.config.js 2>/dev/null || true
-COPY postcss.config.js ./postcss.config.js 2>/dev/null || true
-# Copy resources directory
+
+# Buat file konfigurasi default untuk frontend
+RUN echo 'module.exports = {content: ["./resources/**/*.{js,jsx,ts,tsx,vue,blade.php}"],theme: {extend: {}},plugins: []};' > tailwind.config.js && \
+    echo 'module.exports = {};' > postcss.config.js && \
+    echo 'import { defineConfig } from "vite"; import laravel from "laravel-vite-plugin"; export default defineConfig({plugins: [laravel({input: ["resources/css/app.css", "resources/js/app.js"],refresh: true})]});' > vite.config.js
+
+# Coba salin file konfigurasi asli jika ada (menggunakan shell script)
+RUN mkdir -p /tmp/configs
+COPY *.js /tmp/configs/ || true
+RUN if [ -f /tmp/configs/vite.config.js ]; then cp /tmp/configs/vite.config.js ./; fi && \
+    if [ -f /tmp/configs/tailwind.config.js ]; then cp /tmp/configs/tailwind.config.js ./; fi && \
+    if [ -f /tmp/configs/postcss.config.js ]; then cp /tmp/configs/postcss.config.js ./; fi
+
+# Salin resources untuk TailwindCSS
 COPY resources/ ./resources/
 
-# INSTALL REQUIRED NODE PACKAGES
+# Install paket Node.js yang diperlukan
 RUN npm install
 
-# BUILD FRONTEND ASSETS FOR LARAVEL WITH TAILWIND
+# Pastikan TailwindCSS dan dependensi frontend terinstal
+RUN npm install -D tailwindcss postcss autoprefixer
+
+# Build aset frontend untuk Laravel dengan TailwindCSS
 RUN npm run build
 
 ###### END OF STAGE 2
