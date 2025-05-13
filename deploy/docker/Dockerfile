@@ -33,16 +33,18 @@ LABEL maintainer="<Muhamad Aditya Prima> aprimediet@gmail.com"
 
 WORKDIR /build
 
-# ADD REQUIRED NODE FILES
-COPY package.json yarn.lock vite.config.js tailwind.config.js postcss.config.js ./
+# ADD REQUIRED NODE FILES - Modified to handle missing yarn.lock
+COPY package.json ./
+COPY vite.config.js tailwind.config.js postcss.config.js ./ || true
+# Create an empty yarn.lock if it doesn't exist
+RUN touch yarn.lock
 COPY resources/ ./resources/
 
 # INSTALL REQUIRED NODE PACKAGES
-RUN --mount=type=cache,target=${YARN_CACHE_DIR} \
-    yarn install --frozen-lockfile --non-interactive
+RUN npm install
 
 # BUILD FRONTEND ASSETS FOR LARAVEL WITH TAILWIND
-RUN yarn run build
+RUN npm run build
 
 ###### END OF STAGE 2
 
