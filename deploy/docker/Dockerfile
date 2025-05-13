@@ -8,18 +8,23 @@ LABEL maintainer="<Muhamad Aditya Prima> aprimediet@gmail.com"
 WORKDIR /build
 
 # ADD COMPOSER file
-COPY composer.json composer.lock ./
+ADD composer* ./
 
 # INSTALL REQUIRED PHP EXT
 RUN --mount=type=cache,target=/var/cache/apt/archives \
     apt -y update && apt -y upgrade && apt -y install \
     php${PHP_VERSION}-curl php${PHP_VERSION}-dom php${PHP_VERSION}-xml \
-    php${PHP_VERSION}-gd php${PHP_VERSION}-zip php${PHP_VERSION}-mbstring \
-    php${PHP_VERSION}-pdo php${PHP_VERSION}-mysql php${PHP_VERSION}-bcmath
+    php${PHP_VERSION}-gd php${PHP_VERSION}-zip
+
+# RUN COMPOSER UPDATE FIRST
+RUN --mount=type=cache,target=${COMPOSER_CACHE_DIR} \
+    composer update -n --prefer-dist \
+    --no-install --no-autoloader --no-scripts; exit 0
 
 # RUN COMPOSER INSTALL
 RUN --mount=type=cache,target=${COMPOSER_CACHE_DIR} \
-    composer install --no-dev --no-interaction --prefer-dist --no-scripts
+    composer install -n --prefer-dist \
+    --no-autoloader --no-scripts
 
 ###### END OF STAGE 1
 
@@ -33,24 +38,16 @@ LABEL maintainer="<Muhamad Aditya Prima> aprimediet@gmail.com"
 
 WORKDIR /build
 
-# Salin package.json terlebih dahulu
-COPY package.json ./
+# ADD REQUIRED NODE FILES
+ADD . .
 
-# Buat file konfigurasi default untuk frontend
-RUN echo 'module.exports = {content: ["./resources/**/*.{js,jsx,ts,tsx,vue,blade.php}"],theme: {extend: {}},plugins: []};' > tailwind.config.js && \
-    echo 'module.exports = {};' > postcss.config.js && \
-    echo 'import { defineConfig } from "vite"; import laravel from "laravel-vite-plugin"; export default defineConfig({plugins: [laravel({input: ["resources/css/app.css", "resources/js/app.js"],refresh: true})]});' > vite.config.js
+# INSTALL REQUIRED NODE PACKAGES
+RUN --mount=type=cache,target=${YARN_CACHE_DIR} \
+    yarn install --non-interactive
 
-# Salin resources untuk TailwindCSS
-COPY resources/ ./resources/
-
-# Perbaiki izin npm cache dan install paket
-RUN mkdir -p /tmp/npm-cache && \
-    chmod -R 777 /tmp/npm-cache && \
-    npm config set cache /tmp/npm-cache --global && \
-    npm install --no-fund --no-audit --progress=false && \
-    npm install -D tailwindcss postcss autoprefixer --no-fund --no-audit --progress=false && \
-    npm run build
+# BUILD ASSETS THROUGH VITE
+RUN --mount=type=cache,target=${YARN_CACHE_DIR} \
+    yarn build
 
 ###### END OF STAGE 2
 
@@ -70,13 +67,15 @@ FROM jrottenberg/ffmpeg:4-alpine AS ffmpeg
 ######
 
 FROM git.winteraccess.id/docker/php:8.2-apache-alpine AS runtime
-LABEL maintainer="<Muhamad Aditya Prima> aprimediet@gmail.com"
+LABEL maintainer "<Muhamad Aditya Prima> aprimediet@gmail.com"
+
+ARG BUILD_ENV dev
 
 # SET WORKDIR
-ENV APP_DIR=/app/htdocs
+ENV APP_DIR /app/htdocs
 WORKDIR /app/htdocs
 
-RUN mkdir -p /app/logs /app/htdocs/storage/logs /app/htdocs/storage/framework/cache /app/htdocs/storage/framework/sessions /app/htdocs/storage/framework/views
+RUN mkdir -p /app/logs
 
 # INSTALL REQUIRED WKHTMLTOPDF DEPENDENCIES
 RUN --mount=type=cache,target=/var/cache/apk \
@@ -92,60 +91,88 @@ RUN --mount=type=cache,target=/var/cache/apk \
     php${PHP_VERSION}-gd php${PHP_VERSION}-xml php${PHP_VERSION}-xmlreader \
     php${PHP_VERSION}-xmlwriter php${PHP_VERSION}-zip php${PHP_VERSION}-simplexml \
     php${PHP_VERSION}-mbstring php${PHP_VERSION}-mysqli php${PHP_VERSION}-pdo_mysql \
-    php${PHP_VERSION}-bcmath php${PHP_VERSION}-opcache \
     fcgi libgomp apache2 php${PHP_VERSION}-apache2
 
-# INSTALL PHP OpenSSL, PHAR, JSON, ICONV
+# INSTALL PHP OpenSSL
 RUN --mount=type=cache,target=/var/cache/apk \
-    apk add php${PHP_VERSION}-openssl php${PHP_VERSION}-phar php${PHP_VERSION}-json php${PHP_VERSION}-iconv || \
-    apk add php${PHP_VERSION}-openssl@testing php${PHP_VERSION}-phar@testing php${PHP_VERSION}-json@testing php${PHP_VERSION}-iconv@testing
+    apk add php${PHP_VERSION}-openssl; exit 0
+
+# Install php83-openssl from testing if main or community doesn't exists
+RUN --mount=type=cache,target=/var/cache/apk \
+    apk add php${PHP_VERSION}-openssl@testing; exit 0
+
+# INSTALL PHP PHAR
+RUN --mount=type=cache,target=/var/cache/apk \
+    apk add php${PHP_VERSION}-phar; exit 0
+
+# Install php83-phar from testing if main or community doesn't exists
+RUN --mount=type=cache,target=/var/cache/apk \
+    apk add php${PHP_VERSION}-phar@testing; exit 0
+
+# Install php83-json
+RUN --mount=type=cache,target=/var/cache/apk \
+    apk add php${PHP_VERSION}-json; exit 0
+
+# Install php83-json from testing if main or community doesn't exists
+RUN --mount=type=cache,target=/var/cache/apk \
+    apk add php${PHP_VERSION}-json@testing; exit 0
+
+# Install php83-iconv
+RUN --mount=type=cache,target=/var/cache/apk \
+    apk add php${PHP_VERSION}-iconv; exit 0
+
+# Install php83-iconv from testing if main or community doesn't exists
+RUN --mount=type=cache,target=/var/cache/apk \
+    apk add php${PHP_VERSION}-iconv@testing; exit 0
 
 # Reconfigure apache mod
 RUN sed -i "s|#LoadModule rewrite_module|LoadModule rewrite_module|" /etc/apache2/httpd.conf && \
     sed -i "s|#LoadModule deflate_module|LoadModule deflate_module|" /etc/apache2/httpd.conf && \
     sed -i "s|#LoadModule expires_module|LoadModule expires_module|" /etc/apache2/httpd.conf && \
     sed -i "s|DocumentRoot \"/app/htdocs\"|DocumentRoot \"/app/htdocs/public\"|" /etc/apache2/httpd.conf && \
-    sed -i "s|Directory \"/app/htdocs\"|Directory \"/app/htdocs/public\"|" /etc/apache2/httpd.conf && \
-    sed -i 's|AllowOverride None|AllowOverride All|g' /etc/apache2/httpd.conf
+    sed -i "s|Directory \"/app/htdocs\"|Directory \"/app/htdocs/public\"|" /etc/apache2/httpd.conf
 
-# Copy initialization scripts
-COPY ./deploy/docker/scripts/initialize /scripts/initialize
-RUN chmod +x /scripts/*
+ADD ./deploy/docker/scripts/initialize /scripts/initialize
 
-# Copy application code
-COPY --chown=apache:apache . . 
-COPY --from=php_build --chown=apache:apache /build/vendor ./vendor
-COPY --from=static_build --chown=apache:apache /build/public/build ./public/build
+ADD . .
+
+# TEMPORARY MOVE PUBLIC TO PUBLIC-TMP DIR, BECAUSE IT HAS TO BE WRITABLE
+RUN chmod +x /scripts/* && \
+    mv ./public ./public-tmp
+
+# COPY BUILD FILES
+COPY --from=php_build /build/vendor ./vendor
+COPY --from=php_build /build/composer.lock ./composer.lock
+COPY --from=php_build /usr/local/bin/composer /usr/local/bin/composer
+COPY --from=static_build /build/node_modules ./node_modules
+COPY --from=static_build /build/public/build ./public-tmp/build
 COPY --from=wkhtmltopdf /bin/wkhtmltopdf /bin/libwkhtmltox.so /bin/wkhtmltoimage /bin/
 COPY --from=ffmpeg /usr/local /usr/local
 
-# Configure PHP for production
-RUN { \
-    echo 'opcache.memory_consumption=128'; \
-    echo 'opcache.interned_strings_buffer=8'; \
-    echo 'opcache.max_accelerated_files=4000'; \
-    echo 'opcache.revalidate_freq=2'; \
-    echo 'opcache.fast_shutdown=1'; \
-    echo 'opcache.enable_cli=1'; \
-    echo 'upload_max_filesize=64M'; \
-    echo 'post_max_size=64M'; \
-    echo 'max_execution_time=600'; \
-    echo 'max_input_vars=3000'; \
-} > /etc/php${PHP_VERSION}/conf.d/99-custom.ini
+# CONFIGURE ENVIRONMENT
+RUN touch .env
+RUN echo "APP_KEY=" > .env
 
-# Set up Laravel environment
-RUN cp .env.example .env && \
-    php artisan key:generate && \
-    php artisan config:cache && \
-    php artisan route:cache && \
-    php artisan view:cache && \
-    chown -R apache:apache /app/htdocs/storage /app/htdocs/bootstrap/cache
+# REMOVE BOOTSTRAP CACHE
+RUN rm -rf ./bootstrap/cache/*
 
-# Link logs and Apache modules
+# CLEAR CACHE AND DEPLOY FILES
+RUN rm -vrf /var/cache/apk/* && rm -rf ./deploy
+
+# RUN DUMP AUTOLOAD && GENERATE APP_KEY
+# TO ENSURE APP_KEY IS IDENTICAL BETWEEN ALL
+# CONTAINERS
+RUN composer dump-autoload && php artisan key:generate
+
 RUN ln -s /var/log/apache2 /app/logs && \
     ln -s /usr/lib/apache2 /app/modules && \
     ln -s /run/apache2 /app/run
 
+RUN chown -R apache:apache /app/htdocs
+
 EXPOSE 80
 
-CMD ["httpd", "-D", "FOREGROUND"]
+# RUN addgroup -g 10001 apache && adduser -u 10001 -G apache -D apache
+# USER apache
+
+# CMD ["httpd", "-D", "FOREGROUND"]
