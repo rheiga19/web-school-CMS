@@ -2,7 +2,7 @@ name: Deploy Development Env to Kubernetes
 on:
   push:
     branches:
-      - main
+      - dev
 
 jobs:
   build:
@@ -33,7 +33,7 @@ jobs:
           push: true
           tags: |
             git.winteraccess.id/${{ gitea.repository }}:${{ github.sha }}
-            git.winteraccess.id/${{ gitea.repository }}:main            
+            git.winteraccess.id/${{ gitea.repository }}:dev            
       - name: Setup Kubectl
         uses: azure/setup-kubectl@v4
       - name: Set the Kubernetes context

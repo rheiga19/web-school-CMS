@@ -120,7 +120,7 @@
 
             <div class="group">
                 <div class="relative overflow-hidden rounded-3xl shadow-xl">
-                    <img src="{{ asset('asset/img/Egies.jpg') }}" alt="Kepala SMA" class="w-full h-96 object-cover transform group-hover:scale-110 transition duration-500">
+                    <img src="{{ asset('asset/img/Fadlan.jpg') }}" alt="Kepala SMA" class="w-full h-96 object-cover transform group-hover:scale-110 transition duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent">
                         <div class="absolute bottom-0 left-0 right-0 p-8">
                             <h3 class="text-2xl font-bold text-white mb-2">Kepala SMA</h3>
@@ -132,7 +132,7 @@
 
             <div class="group">
                 <div class="relative overflow-hidden rounded-3xl shadow-xl">
-                    <img src="{{ asset('asset/img/Fadlan.jpg') }}" alt="Kepala SMK" class="w-full h-96 object-cover transform group-hover:scale-110 transition duration-500">
+                    <img src="{{ asset('asset/img/Egies.jpg') }}" alt="Kepala SMK" class="w-full h-96 object-cover transform group-hover:scale-110 transition duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent">
                         <div class="absolute bottom-0 left-0 right-0 p-8">
                             <h3 class="text-2xl font-bold text-white mb-2">Kepala SMK</h3>
