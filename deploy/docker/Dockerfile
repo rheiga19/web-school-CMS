@@ -44,14 +44,13 @@ RUN echo 'module.exports = {content: ["./resources/**/*.{js,jsx,ts,tsx,vue,blade
 # Salin resources untuk TailwindCSS
 COPY resources/ ./resources/
 
-# Install paket Node.js yang diperlukan
-RUN npm install
-
-# Pastikan TailwindCSS dan dependensi frontend terinstal
-RUN npm install -D tailwindcss postcss autoprefixer
-
-# Build aset frontend untuk Laravel dengan TailwindCSS
-RUN npm run build
+# Perbaiki izin npm cache dan install paket
+RUN mkdir -p /tmp/npm-cache && \
+    chmod -R 777 /tmp/npm-cache && \
+    npm config set cache /tmp/npm-cache --global && \
+    npm install --no-fund --no-audit --progress=false && \
+    npm install -D tailwindcss postcss autoprefixer --no-fund --no-audit --progress=false && \
+    npm run build
 
 ###### END OF STAGE 2
 
