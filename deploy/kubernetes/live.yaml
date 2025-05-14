@@ -20,11 +20,6 @@ kind: ConfigMap
 metadata:
   name: gunacipta-config
   namespace: website-live
-  labels:
-    app.kubernetes.io/instance: gunacipta
-    app.kubernetes.io/name: gunacipta
-    io.portainer.kubernetes.application.name: gunacipta
-    io.portainer.kubernetes.application.owner: admin
 data:
   ".env": |
     APP_NAME=Laravel
@@ -104,11 +99,6 @@ metadata:
     volume.alpha.kubernetes.io/storage-class: generic
     volume.beta.kubernetes.io/storage-provisioner: cluster.local/nfs-nfs-subdir-external-provisioner
     volume.kubernetes.io/storage-provisioner: cluster.local/nfs-nfs-subdir-external-provisioner
-  labels:
-    app.kubernetes.io/instance: gunacipta
-    app.kubernetes.io/name: gunacipta
-    io.portainer.kubernetes.application.name: gunacipta
-    io.portainer.kubernetes.application.owner: admin
   name: gunacipta-storage
   namespace: website-live
 spec:
@@ -116,7 +106,7 @@ spec:
     - ReadWriteMany
   resources:
     requests:
-      storage: 1Gi
+      storage: 40Gi
   storageClassName: nfs
   volumeMode: Filesystem
 
@@ -128,11 +118,6 @@ metadata:
     volume.alpha.kubernetes.io/storage-class: generic
     volume.beta.kubernetes.io/storage-provisioner: cluster.local/nfs-nfs-subdir-external-provisioner
     volume.kubernetes.io/storage-provisioner: cluster.local/nfs-nfs-subdir-external-provisioner
-  labels:
-    app.kubernetes.io/instance: gunacipta
-    app.kubernetes.io/name: gunacipta
-    io.portainer.kubernetes.application.name: gunacipta
-    io.portainer.kubernetes.application.owner: admin
   name: gunacipta-public
   namespace: website-live
 spec:
@@ -150,15 +135,10 @@ kind: Deployment
 metadata:
   name: gunacipta
   namespace: website-live
-  labels:
-    app.kubernetes.io/instance: gunacipta
-    app.kubernetes.io/name: gunacipta
-    io.portainer.kubernetes.application.name: gunacipta
-    io.portainer.kubernetes.application.owner: admin
 spec:
   progressDeadlineSeconds: 600
-  replicas: 2
-  revisionHistoryLimit: 10
+  replicas: 1
+  revisionHistoryLimit: 5
   selector:
     matchLabels:
       app.kubernetes.io/instance: gunacipta
@@ -380,11 +360,6 @@ metadata:
     kubernetes.io/ingress.class: traefik
     traefik.ingress.kubernetes.io/router.entrypoints: web
     traefik.ingress.kubernetes.io/router.middlewares: default-https-redirect@kubernetescrd
-  labels:
-    app.kubernetes.io/instance: gunacipta
-    app.kubernetes.io/name: gunacipta
-    io.portainer.kubernetes.application.name: gunacipta
-    io.portainer.kubernetes.application.owner: admin
   name: gunacipta-http
   namespace: website-live
 spec:
@@ -419,11 +394,6 @@ metadata:
     cert-manager.io/cluster-issuer: letsencrypt-production
     kubernetes.io/ingress.class: traefik
     traefik.ingress.kubernetes.io/router.entrypoints: websecure
-  labels:
-    app.kubernetes.io/instance: gunacipta
-    app.kubernetes.io/name: gunacipta
-    io.portainer.kubernetes.application.name: gunacipta
-    io.portainer.kubernetes.application.owner: admin
   name: gunacipta-https
   namespace: website-live
 spec:
