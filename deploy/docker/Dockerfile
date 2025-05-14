@@ -129,13 +129,17 @@ RUN composer dump-autoload && \
     php artisan route:cache && \
     php artisan view:cache
 
-# Set permissions
+# Set permission dan ownership
 RUN chown -R www-data:www-data /var/www/html && \
-    chmod -R 755 /var/www/html/storage /var/www/html/bootstrap/cache
+    chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache && \
+    find /var/www/html/storage -type f -exec chmod 664 {} \; && \
+    find /var/www/html/storage -type d -exec chmod 775 {} \; && \
+    find /var/www/html/bootstrap/cache -type f -exec chmod 664 {} \; && \
+    find /var/www/html/bootstrap/cache -type d -exec chmod 775 {} \;
 
-# Konfigurasi User Apache untuk mengatasi masalah setgid
-RUN echo "Group root" >> /etc/apache2/apache2.conf && \
-    echo "User www-data" >> /etc/apache2/apache2.conf
+# Ganti dengan ini atau bahkan bisa dihapus (karena default-nya www-data)
+RUN echo "User www-data" >> /etc/apache2/apache2.conf && \
+    echo "Group www-data" >> /etc/apache2/apache2.conf
 
 EXPOSE 80
 
