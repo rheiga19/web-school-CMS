@@ -238,7 +238,9 @@ spec:
               drop: ["ALL"]
               add: ["NET_ADMIN", "SYS_TIME"]
             readOnlyRootFilesystem: true
-            runAsGroup: 1000
+            runAsUser: 33      
+            runAsGroup: 33     
+            fsGroup: 33        
           terminationMessagePath: /dev/termination-log
           terminationMessagePolicy: File
           volumeMounts:
