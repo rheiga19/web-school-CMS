@@ -46,14 +46,8 @@
                                 <tr>
                                     <td>{{ $index + 1 }}</td>
                                     <td>{{ $sosmed->name }}</td>
-                                    <td>
-                                        <a href="{{ $sosmed->url }}" target="_blank">
-                                            {{ $sosmed->url }}
-                                        </a>
-                                    </td>
-                                    <td>
-                                        <i class="{{ $sosmed->icon }}"></i> {{ $sosmed->icon }}
-                                    </td>
+                                    <td><a href="{{ $sosmed->url }}" target="_blank">{{ $sosmed->url }}</a></td>
+                                    <td><i class="{{ $sosmed->icon }}"></i> {{ $sosmed->icon }}</td>
                                     <td>
                                         <span class="badge badge-{{ $sosmed->status == 'active' ? 'success' : 'danger' }}">
                                             {{ $sosmed->status == 'active' ? 'Aktif' : 'Nonaktif' }}
@@ -107,6 +101,7 @@
                 @csrf
                 @method('PUT')
                 <div class="modal-body">
+                    <input type="hidden" id="edit_id" name="id">
                     <div class="form-group">
                         <label>Nama Sosial Media</label>
                         <input type="text" name="name" id="edit_name" class="form-control" required>
@@ -120,62 +115,26 @@
                         <select name="icon" id="edit_icon" class="form-control select2" required>
                             <option value="">Pilih Icon</option>
                             <optgroup label="Social Media">
-                                <option value="fab fa-facebook">
-                                    <i class="fab fa-facebook"></i> Facebook
-                                </option>
-                                <option value="fab fa-facebook-f">
-                                    <i class="fab fa-facebook-f"></i> Facebook (Alternate)
-                                </option>
-                                <option value="fab fa-instagram">
-                                    <i class="fab fa-instagram"></i> Instagram
-                                </option>
-                                <option value="fab fa-twitter">
-                                    <i class="fab fa-twitter"></i> Twitter
-                                </option>
-                                <option value="fab fa-x-twitter">
-                                    <i class="fab fa-x-twitter"></i> X (Twitter)
-                                </option>
-                                <option value="fab fa-youtube">
-                                    <i class="fab fa-youtube"></i> YouTube
-                                </option>
-                                <option value="fab fa-tiktok">
-                                    <i class="fab fa-tiktok"></i> TikTok
-                                </option>
-                                <option value="fab fa-linkedin">
-                                    <i class="fab fa-linkedin"></i> LinkedIn
-                                </option>
-                                <option value="fab fa-linkedin-in">
-                                    <i class="fab fa-linkedin-in"></i> LinkedIn (Alternate)
-                                </option>
-                                <option value="fab fa-pinterest">
-                                    <i class="fab fa-pinterest"></i> Pinterest
-                                </option>
-                                <option value="fab fa-snapchat">
-                                    <i class="fab fa-snapchat"></i> Snapchat
-                                </option>
-                                <option value="fab fa-whatsapp">
-                                    <i class="fab fa-whatsapp"></i> WhatsApp
-                                </option>
-                                <option value="fab fa-telegram">
-                                    <i class="fab fa-telegram"></i> Telegram
-                                </option>
-                                <option value="fab fa-discord">
-                                    <i class="fab fa-discord"></i> Discord
-                                </option>
-                                <option value="fab fa-threads">
-                                    <i class="fab fa-threads"></i> Threads
-                                </option>
+                                <option value="fab fa-facebook">Facebook</option>
+                                <option value="fab fa-facebook-f">Facebook (Alternate)</option>
+                                <option value="fab fa-instagram">Instagram</option>
+                                <option value="fab fa-twitter">Twitter</option>
+                                <option value="fab fa-x-twitter">X (Twitter)</option>
+                                <option value="fab fa-youtube">YouTube</option>
+                                <option value="fab fa-tiktok">TikTok</option>
+                                <option value="fab fa-linkedin">LinkedIn</option>
+                                <option value="fab fa-linkedin-in">LinkedIn (Alternate)</option>
+                                <option value="fab fa-pinterest">Pinterest</option>
+                                <option value="fab fa-snapchat">Snapchat</option>
+                                <option value="fab fa-whatsapp">WhatsApp</option>
+                                <option value="fab fa-telegram">Telegram</option>
+                                <option value="fab fa-discord">Discord</option>
+                                <option value="fab fa-threads">Threads</option>
                             </optgroup>
                             <optgroup label="Messaging & Communication">
-                                <option value="fas fa-envelope">
-                                    <i class="fas fa-envelope"></i> Email
-                                </option>
-                                <option value="fas fa-phone">
-                                    <i class="fas fa-phone"></i> Phone
-                                </option>
-                                <option value="fas fa-comment">
-                                    <i class="fas fa-comment"></i> Comment
-                                </option>
+                                <option value="fas fa-envelope">Email</option>
+                                <option value="fas fa-phone">Phone</option>
+                                <option value="fas fa-comment">Comment</option>
                             </optgroup>
                         </select>
                         <div class="mt-3">
@@ -203,23 +162,12 @@
 
 @push('styles')
 <link rel="stylesheet" href="{{ asset('assets/modules/datatables/datatables.min.css') }}">
-<link rel="stylesheet" href="{{ asset('assets/modules/datatables/DataTables-1.10.16/css/dataTables.bootstrap4.min.css') }}">
 <link rel="stylesheet" href="{{ asset('assets/modules/select2/dist/css/select2.min.css') }}">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 <style>
-    .select2-container--default .select2-results__option {
-        padding: 8px 12px;
-    }
-    .select2-container--default .select2-results__option i {
-        margin-right: 8px;
-        font-size: 16px;
-    }
     #icon-preview {
         font-size: 24px;
         color: #6777ef;
-    }
-    .select2-container {
-        width: 100% !important;
     }
 </style>
 @endpush
@@ -229,31 +177,16 @@
 <script src="{{ asset('assets/modules/select2/dist/js/select2.full.min.js') }}"></script>
 <script>
     $(document).ready(function() {
-        $('#sosmedTable').DataTable({
-            responsive: true,
-            language: {
-                search: "Pencarian:",
-                lengthMenu: "Tampilkan _MENU_ data per halaman",
-                zeroRecords: "Data tidak ditemukan",
-                info: "Menampilkan halaman _PAGE_ dari _PAGES_",
-                infoEmpty: "Tidak ada data yang tersedia",
-                infoFiltered: "(difilter dari _MAX_ total data)"
-            }
+        $('#sosmedTable').DataTable();
+
+        $('.select2').select2({
+            dropdownParent: $('#editModal')
         });
 
-        // Inisialisasi Select2 dengan template kustom
-        $('.select2').select2({
-            dropdownParent: $('#editModal'),
-            templateResult: formatIconOption,
-            templateSelection: formatIconOption
-        });
-        
-        // Update preview icon saat pilihan berubah
         $('#edit_icon').on('change', function() {
             $('#icon-preview').attr('class', $(this).val());
         });
 
-        // Edit Modal
         $('#editModal').on('show.bs.modal', function (event) {
             var button = $(event.relatedTarget);
             var id = button.data('id');
@@ -261,35 +194,15 @@
             var url = button.data('url');
             var icon = button.data('icon');
             var status = button.data('status');
-            
+
             var modal = $(this);
+            modal.find('#editForm').attr('action', '/dashboard/sosmed/update/' + id); // pastikan route ini sesuai
             modal.find('#edit_name').val(name);
             modal.find('#edit_url').val(url);
-            
-            // Set nilai dropdown icon
-            var iconSelect = modal.find('#edit_icon');
-            iconSelect.val(icon).trigger('change');
-            
-            // Update preview icon
-            $('#icon-preview').attr('class', icon);
-            
             modal.find('#edit_status').val(status);
-            
-            $('#editForm').attr('action', '/dashboard/sosmed/' + id);
+            modal.find('#edit_icon').val(icon).trigger('change');
+            $('#icon-preview').attr('class', icon);
         });
     });
-    
-    // Format opsi dengan icon
-    function formatIconOption(option) {
-        if (!option.id) {
-            return option.text;
-        }
-        
-        var $option = $(
-            '<span><i class="' + option.value + '"></i> ' + option.text + '</span>'
-        );
-        
-        return $option;
-    }
 </script>
 @endpush

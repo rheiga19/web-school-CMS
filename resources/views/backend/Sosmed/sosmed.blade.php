@@ -63,6 +63,8 @@
                                         <button class="btn btn-sm btn-info" 
                                                 data-toggle="modal" 
                                                 data-target="#editModal"
+                                                data-backdrop="false"
+                                                data-keyboard="false"
                                                 data-id="{{ $sosmed->id }}"
                                                 data-name="{{ $sosmed->name }}"
                                                 data-url="{{ $sosmed->url }}"
