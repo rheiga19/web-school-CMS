@@ -129,14 +129,19 @@ RUN composer dump-autoload && \
     php artisan route:cache && \
     php artisan view:cache
 
-# Set permissions
-RUN chown -R www-data:www-data /var/www/html && \
+# Konfigurasi Apache untuk mode non-root
+RUN sed -i 's/^User .*/User www-data/' /etc/apache2/apache2.conf && \
+    sed -i 's/^Group .*/Group www-data/' /etc/apache2/apache2.conf && \
+    chown -R www-data:www-data /var/www/html && \
     chmod -R 755 /var/www/html/storage /var/www/html/bootstrap/cache
 
-# Konfigurasi User Apache untuk mengatasi masalah setgid
-RUN echo "Group root" >> /etc/apache2/apache2.conf && \
-    echo "User www-data" >> /etc/apache2/apache2.conf
+# Create entrypoint script
+COPY entrypoint.sh /usr/local/bin/
+RUN chmod +x /usr/local/bin/entrypoint.sh
+
+# Run as www-data
+USER www-data:www-data
 
 EXPOSE 80
 
-CMD ["apache2-foreground"]
+CMD ["entrypoint.sh"]
