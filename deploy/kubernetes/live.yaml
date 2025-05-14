@@ -27,7 +27,7 @@ data:
     APP_KEY=base64:pQmGauc4UlqMd/tKZOtmUK31dpBDkAf0JEoWHT2zNf4=
     APP_DEBUG=true
     APP_TIMEZONE=UTC
-    APP_URL=http://localhost
+    APP_URL=https://gunacipta.sch.id
     APP_LOCALE=en
     APP_FALLBACK_LOCALE=en
     APP_FAKER_LOCALE=en_US
