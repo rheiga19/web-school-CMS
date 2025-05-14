@@ -3,6 +3,10 @@
         Options -MultiViews -Indexes
     </IfModule>
 
+    <IfModule mod_headers.c>
+        Header always set Content-Security-Policy "upgrade-insecure-requests;"
+    </IfModule>
+
     RewriteEngine On
 
     # Handle Authorization Header

@@ -15,4 +15,9 @@ export default defineConfig({
         outDir: 'public/build',
         emptyOutDir: true,
     },
+    server: {
+        https: true,
+    },
+    // Force HTTPS for all assets
+    base: process.env.APP_URL ? process.env.APP_URL : '/'
 });
