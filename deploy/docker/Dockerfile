@@ -82,7 +82,8 @@ RUN apt-get update && apt-get install -y \
 RUN a2enmod rewrite && \
     a2enmod expires && \
     a2enmod deflate && \
-    sed -i 's/DocumentRoot \/var\/www\/html/DocumentRoot \/var\/www\/html\/public/g' /etc/apache2/sites-available/000-default.conf
+    sed -i 's/DocumentRoot \/var\/www\/html/DocumentRoot \/var\/www\/html\/public/g' /etc/apache2/sites-available/000-default.conf && \
+    echo "ServerName localhost" >> /etc/apache2/apache2.conf
 
 # Buat direktori logs dan scripts
 RUN mkdir -p /app/logs && \
@@ -131,6 +132,10 @@ RUN composer dump-autoload && \
 # Set permissions
 RUN chown -R www-data:www-data /var/www/html && \
     chmod -R 755 /var/www/html/storage /var/www/html/bootstrap/cache
+
+# Konfigurasi User Apache untuk mengatasi masalah setgid
+RUN echo "Group root" >> /etc/apache2/apache2.conf && \
+    echo "User www-data" >> /etc/apache2/apache2.conf
 
 EXPOSE 80
 
