@@ -1,54 +1,34 @@
-name: Deploy Development Env to Kubernetes
+name: Deploy Gunacipta to VPS
+
 on:
   push:
     branches:
       - main
 
 jobs:
-  build:
-    name: Build and push image
+  deploy:
     runs-on: ubuntu-latest
-    container:
-      image: ghcr.io/catthehacker/ubuntu:act-latest
+
     steps:
-      - name: Check out repository code
+      - name: Checkout code
         uses: actions/checkout@v3
-      - name: Create Kubeconfig
-        run: |
-          mkdir $HOME/.kube
-          echo "${{ secrets.KUBECONFIG }}" > $HOME/.kube/config          
-      - name: Login to Docker Registry
-        uses: docker/login-action@v3
+
+      - name: Deploy via SSH to VPS
+        uses: appleboy/ssh-action@v1.0.3
         with:
-          registry: git.winteraccess.id
-          username: ${{ vars.REGISTRY_USER }}
-          password: ${{ secrets.REGISTRY_TOKEN }}
-      - name: Build and push
-        uses: docker/build-push-action@v5
-        with:
-          context: .
-          file: deploy/docker/Dockerfile
-          build-args: |
-            BUILD_ENV=dev            
-          push: true
-          tags: |
-            git.winteraccess.id/${{ gitea.repository }}:${{ github.sha }}
-            git.winteraccess.id/${{ gitea.repository }}:main            
-      - name: Setup Kubectl
-        uses: azure/setup-kubectl@v4
-      - name: Set the Kubernetes context
-        uses: azure/k8s-set-context@v2
-        with:
-          method: service-account
-          k8s-url: ${{ vars.KUBE_URL }}
-          k8s-secret: ${{ secrets.KUBE_SECRET }}
-      - name: Deploy to the Kubernetes cluster
-        uses: azure/k8s-deploy@v5
-        with:
-          action: deploy
-          namespace: website-live
-          manifests: |
-            deploy/kubernetes/live.yaml           
-          images: |
-            git.winteraccess.id/${{ gitea.repository }}:${{ github.sha }}            
-      
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script: |
+            echo "Deploying Laravel..."
+            cd /var/www/html/gunacipta-web
+            git pull origin main
+
+            echo "Running Laravel optimization..."
+            composer install --no-interaction --prefer-dist --optimize-autoloader
+            php artisan migrate --force
+            php artisan config:cache
+            php artisan route:cache
+            php artisan view:cache
+
+            echo "✅ Deploy completed!"
