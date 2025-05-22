@@ -29,6 +29,10 @@ jobs:
                 exit 1
               }
 
+              echo "Setting ownership and permissions..."
+              sudo chown -R gunaciptalive:gunaciptalive .
+              sudo chmod -R 775 storage bootstrap/cache
+
               echo "Adding Git safe directory..."
               git config --global --add safe.directory /var/www/html/gunacipta-web
 
