@@ -18,14 +18,15 @@ class GalleryFotoController extends Controller{
     }
 
     public function prestasi()
-    {
-        $gallery = Gallery::where('is_active', true)
+{
+    $gallery = Gallery::where('is_active', true)
         ->where('category', 'prestasi')
-        ->orderBy('order', 'asc')
+        ->latest()
+        ->take(3)
         ->get();
-        
-        return view('frontend.partials.prestasi', ['gallery' => $gallery]);
-    }
+    
+    return view('frontend.partials.prestasi', ['gallery' => $gallery]);
+}
 
     //Controller Gallery Foto`
     public function galleryfoto()
