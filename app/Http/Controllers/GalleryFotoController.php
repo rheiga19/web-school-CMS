@@ -6,7 +6,7 @@ namespace App\Http\Controllers;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Http\Request;
 use App\Models\Gallery;
-use App\Http\Controllers\ActivityLogService;
+use App\Services\ActivityLogService;
 
 class GalleryFotoController extends Controller{
     public function index()
