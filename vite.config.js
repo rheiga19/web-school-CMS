@@ -14,6 +14,8 @@ export default defineConfig({
     build: {
         outDir: 'public/build',
         emptyOutDir: true,
+        cssMinify: true,
+        cssCodeSplit: true,
     },
     server: {
         https: true,
