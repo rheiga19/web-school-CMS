@@ -13,7 +13,7 @@
                         <img src="{{ asset('asset/img/smpgunacipta.png') }}" alt="SMP Logo" class="w-full h-full object-contain">
                     </div>
                     <h3 class="text-lg font-semibold text-gray-800 mb-2">Sekolah Menengah Pertama</h3>
-                    <p class="text-sm text-gray-600 text-center">SMP Gunacipta Cirebon</p>
+                    <p class="text-sm text-gray-600 text-center">SMP Gunacipta</p>
                 </div>
             </div>
 
@@ -24,7 +24,7 @@
                         <img src="{{ asset('asset/img/smagunacipta.png') }}" alt="SMA Logo" class="w-full h-full object-contain">
                     </div>
                     <h3 class="text-lg font-semibold text-gray-800 mb-2">Sekolah Menengah Atas</h3>
-                    <p class="text-sm text-gray-600 text-center">SMA Gunacipta Cirebon</p>
+                    <p class="text-sm text-gray-600 text-center">SMA Gunacipta</p>
                 </div>
             </div>
 
@@ -35,7 +35,7 @@
                         <img src="{{ asset('asset/img/smkgunacipta.png') }}" alt="SMK Logo" class="w-full h-full object-contain">
                     </div>
                     <h3 class="text-lg font-semibold text-gray-800 mb-2">Sekolah Menengah Kejuruan</h3>
-                    <p class="text-sm text-gray-600 text-center">SMK Gunacipta Cirebon</p>
+                    <p class="text-sm text-gray-600 text-center">SMK Gunacipta</p>
                 </div>
             </div>
         </div>
