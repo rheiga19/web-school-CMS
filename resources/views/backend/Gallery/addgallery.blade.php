@@ -39,7 +39,7 @@
                                 <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
-                            <small class="form-text text-muted">Format: JPG, PNG, JPEG. Max: 2MB</small>
+                            <small class="form-text text-muted">Format: JPG, PNG, JPEG. Ukuran : 1280x1280</small>
                         </div>
 
                         <div class="form-group">

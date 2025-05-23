@@ -7,37 +7,26 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            @forelse($gallery as $item)
-                <div class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 border border-gray-100">
-                    <div class="relative w-full h-[200px] md:h-[240px] overflow-hidden bg-gray-50">
-                        <div class="absolute inset-0 flex items-center justify-center p-6">
+            @forelse($gallery->take(3) as $item)
+                <div class="group cursor-pointer" onclick="openPrestasiModal('{{ $item->id }}')">
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                        <div class="relative">
                             <img src="{{ $item->image }}" 
                                  alt="{{ $item->title }}" 
-                                 class="max-w-full max-h-full w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-105"
-                                 loading="lazy">
+                                 class="w-full h-auto object-contain">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300"></div>
                         </div>
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                    </div>
-                    
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold mb-3 text-gray-800 group-hover:text-red-600 transition-colors">
-                            {{ $item->title }}
-                        </h3>
-                        <p class="text-gray-600 mb-5 line-clamp-3">{{ $item->description }}</p>
-                        <div class="flex items-center justify-between">
-                            <div class="inline-flex items-center text-red-600 group-hover:translate-x-2 transition-transform">
-                                <span class="text-sm font-medium">Selengkapnya</span>
-                                <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-                                </svg>
-                            </div>
-                            <span class="text-xs text-gray-400">{{ $item->created_at->diffForHumans() }}</span>
+                        <div class="p-4">
+                            <h3 class="text-lg font-bold text-gray-800 group-hover:text-red-600 transition-colors">
+                                {{ $item->title }}
+                            </h3>
+                            <p class="text-gray-600 mt-2 text-sm">{{ $item->description }}</p>
                         </div>
                     </div>
                 </div>
             @empty
                 <div class="col-span-full">
-                    <div class="bg-white rounded-2xl p-10 text-center shadow-sm border border-gray-100">
+                    <div class="bg-white rounded-2xl p-10 text-center shadow-sm">
                         <div class="w-16 h-16 bg-red-50 rounded-full flex items-center justify-center mx-auto mb-4">
                             <svg class="w-8 h-8 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
@@ -50,4 +39,93 @@
             @endforelse
         </div>
     </div>
+
+    <!-- Modal -->
+    <div id="prestasiModal" class="fixed inset-0 bg-black/90 z-50 hidden items-center justify-center">
+        <div class="relative max-w-6xl w-full mx-4 flex items-center">
+            <!-- Previous Button -->
+            <button onclick="prevPrestasi()" class="absolute left-0 -ml-16 text-white hover:text-gray-300 focus:outline-none">
+                <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                </svg>
+            </button>
+
+            <!-- Modal Content -->
+            <div class="bg-white rounded-xl overflow-hidden w-full">
+                <div class="relative">
+                    <img id="modalPrestasiImage" src="" alt="" class="w-full h-auto">
+                    <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/70 to-transparent">
+                        <h3 id="modalPrestasiTitle" class="text-2xl font-semibold text-white"></h3>
+                        <p id="modalPrestasiDescription" class="text-white/90 mt-2"></p>
+                        <p id="modalPrestasiDate" class="text-white/80 text-sm mt-2"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Next Button -->
+            <button onclick="nextPrestasi()" class="absolute right-0 -mr-16 text-white hover:text-gray-300 focus:outline-none">
+                <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                </svg>
+            </button>
+
+            <!-- Close Button -->
+            <button onclick="closePrestasiModal()" class="absolute -top-10 right-0 text-white hover:text-gray-300">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let currentPrestasiIndex = 0;
+        const prestasiGallery = @json($gallery);
+
+        function openPrestasiModal(id) {
+            currentPrestasiIndex = prestasiGallery.findIndex(item => item.id == id);
+            updatePrestasiModalContent();
+            document.getElementById('prestasiModal').classList.remove('hidden');
+            document.getElementById('prestasiModal').classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function updatePrestasiModalContent() {
+            const item = prestasiGallery[currentPrestasiIndex];
+            document.getElementById('modalPrestasiImage').src = item.image;
+            document.getElementById('modalPrestasiTitle').textContent = item.title;
+            document.getElementById('modalPrestasiDescription').textContent = item.description;
+            document.getElementById('modalPrestasiDate').textContent = item.created_at;
+        }
+
+        function nextPrestasi() {
+            currentPrestasiIndex = (currentPrestasiIndex + 1) % prestasiGallery.length;
+            updatePrestasiModalContent();
+        }
+
+        function prevPrestasi() {
+            currentPrestasiIndex = (currentPrestasiIndex - 1 + prestasiGallery.length) % prestasiGallery.length;
+            updatePrestasiModalContent();
+        }
+
+        function closePrestasiModal() {
+            document.getElementById('prestasiModal').classList.add('hidden');
+            document.getElementById('prestasiModal').classList.remove('flex');
+            document.body.style.overflow = 'auto';
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (document.getElementById('prestasiModal').classList.contains('flex')) {
+                if (e.key === 'ArrowRight') nextPrestasi();
+                if (e.key === 'ArrowLeft') prevPrestasi();
+                if (e.key === 'Escape') closePrestasiModal();
+            }
+        });
+
+        document.getElementById('prestasiModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closePrestasiModal();
+            }
+        });
+    </script>
 </section>
