@@ -31,7 +31,7 @@
                             <label>URL Video (Embed)</label>
                             <input type="text" name="video_url" class="form-control" placeholder="https://www.youtube.com/embed/..." required>
                             <small class="form-text text-muted">
-                                Masukkan URL embed video YouTube (contoh: https://www.youtube.com/embed/VIDEO_ID)
+                                Masukkan URL video YouTube (contoh: https://www.youtube.com/)
                             </small>
                         </div>
 
