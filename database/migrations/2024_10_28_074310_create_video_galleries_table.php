@@ -11,7 +11,7 @@ return new class extends Migration
         Schema::create('video_galleries', function (Blueprint $table) {
             $table->id();
             $table->string('title');
-            $table->string('video_url');
+            $table->text('video_url');
             $table->text('description')->nullable();
             $table->enum('status', ['publish', 'private'])->default('private');
             $table->timestamps();

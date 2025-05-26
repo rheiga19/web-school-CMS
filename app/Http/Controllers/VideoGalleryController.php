@@ -11,30 +11,36 @@ class VideoGalleryController extends Controller
 {
     public function index()
     {
+        // Ambil video dari database yang statusnya publish
+        $databaseVideos = VideoGallery::where('status', 'publish')
+                                     ->orderBy('created_at', 'desc')
+                                     ->get();
+
+        // Jika Anda masih ingin menampilkan YouTube API juga
+        $youtubeVideos = [];
         try {
             $response = Http::get('https://www.googleapis.com/youtube/v3/search', [
                 'key' => env('YOUTUBE_API_KEY'),
                 'channelId' => env('YOUTUBE_CHANNEL_ID'),
                 'part' => 'snippet,id',
                 'order' => 'date',
-                'maxResults' => 50, // Increased to maximum allowed per request
+                'maxResults' => 50,
                 'type' => 'video'
             ]);
 
             $data = $response->json();
-
-            return view('frontend.pages.videogallery.videogallery', [
-                'videos' => $data['items']
-            ]);
+            $youtubeVideos = $data['items'] ?? [];
         } catch (\Exception $e) {
-            return view('frontend.pages.videogallery.videogallery', [
-                'videos' => [],
-                'error' => 'Unable to fetch videos. Please try again later.'
-            ]);
+            // Jika YouTube API error, tetap lanjut dengan database videos
         }
+
+        return view('frontend.pages.videogallery.videogallery', [
+            'databaseVideos' => $databaseVideos,
+            'youtubeVideos' => $youtubeVideos
+        ]);
     }
 
-    //Controller Video Gallery
+    // Method lainnya tetap sama...
     public function video()
     {
         $videos = VideoGallery::latest()->get();
@@ -57,14 +63,12 @@ class VideoGalleryController extends Controller
 
         $video = VideoGallery::create($request->all());
         
-        // Tambahkan logging
         ActivityLogService::log("Menambahkan video baru: {$video->title}", 'create');
         
         return redirect()->route('dashboard.video')->with('success', 'Video berhasil ditambahkan');
     }
 
-
-        public function editVideo(VideoGallery $video)
+    public function editVideo(VideoGallery $video)
     {
         return response()->json($video);
     }
@@ -80,19 +84,16 @@ class VideoGalleryController extends Controller
 
         $video->update($request->all());
         
-        // Tambahkan logging
         ActivityLogService::log("Memperbarui video: {$video->title}", 'update');
         
         return redirect()->route('dashboard.video')->with('success', 'Video berhasil diperbarui');
     }
-
 
     public function deleteVideo(VideoGallery $video)
     {
         $videoTitle = $video->title;
         $video->delete();
         
-        // Tambahkan logging
         ActivityLogService::log("Menghapus video: {$videoTitle}", 'delete');
         
         return redirect()->route('dashboard.video')->with('success', 'Video berhasil dihapus');

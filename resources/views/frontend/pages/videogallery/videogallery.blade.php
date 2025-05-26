@@ -13,8 +13,27 @@
         @endif
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            @if(isset($videos) && count($videos) > 0)
-                @foreach($videos as $video)
+            {{-- Video dari Database --}}
+            @if(isset($databaseVideos) && count($databaseVideos) > 0)
+                @foreach($databaseVideos as $video)
+                <div class="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300 overflow-hidden">
+                    <div class="responsive-video">
+                        {!! $video->video_url !!}
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-lg text-slate-800 mb-2">{{ $video->title }}</h3>
+                        <p class="text-slate-600 text-sm">{{ \Illuminate\Support\Str::limit($video->description ?? '', 100) }}</p>
+                        <div class="mt-4 text-sm text-slate-500">
+                            Published: {{ $video->created_at->format('M d, Y') }}
+                        </div>
+                    </div>
+                </div>
+                @endforeach
+            @endif
+
+            {{-- Video dari YouTube API --}}
+            @if(isset($youtubeVideos) && count($youtubeVideos) > 0)
+                @foreach($youtubeVideos as $video)
                 <div class="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300 overflow-hidden">
                     <div class="aspect-video">
                         <iframe class="w-full h-full" 
@@ -35,7 +54,32 @@
                 </div>
                 @endforeach
             @endif
+
+            {{-- Jika tidak ada video sama sekali --}}
+            @if((!isset($databaseVideos) || count($databaseVideos) == 0) && (!isset($youtubeVideos) || count($youtubeVideos) == 0))
+                <div class="col-span-full text-center text-slate-500 py-12">
+                    <p class="text-lg">No videos available at the moment.</p>
+                </div>
+            @endif
         </div>
     </div>
 </div>
+
+<style>
+.responsive-video {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 aspect ratio */
+    height: 0;
+    overflow: hidden;
+}
+
+.responsive-video iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+</style>
 @endsection
