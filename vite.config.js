@@ -18,7 +18,7 @@ export default defineConfig({
         cssCodeSplit: true,
     },
     server: {
-        https: true,
+        https: false,
     },
     // Force HTTPS for all assets
     base: process.env.APP_URL ? process.env.APP_URL : '/'

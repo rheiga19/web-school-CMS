@@ -90,9 +90,10 @@
                                             <div class="form-group">
                                                 <label>Kategori</label>
                                                 <select name="category" class="form-control" required>
-                                                    <option value="berita" {{ $blog->category == 'berita' ? 'selected' : '' }}>Berita</option>
-                                                    <option value="artikel" {{ $blog->category == 'artikel' ? 'selected' : '' }}>Artikel</option>
-                                                    <option value="pengumuman" {{ $blog->category == 'pengumuman' ? 'selected' : '' }}>Pengumuman</option>
+                                                    <option value="berita" {{ old('category') == 'berita' ? 'selected' : '' }}>Berita</option>
+                                    <option value="artikel" {{ old('category') == 'artikel' ? 'selected' : '' }}>Artikel</option>
+                                    <option value="pengumuman" {{ old('category') == 'pengumuman' ? 'selected' : '' }}>Pengumuman</option>
+                                    <option value="prestasi" {{ old('category') == 'prestasi' ? 'selected' : '' }}>Prestasi</option>
                                                 </select>
                                             </div>
 
