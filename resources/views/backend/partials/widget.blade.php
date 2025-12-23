@@ -1,69 +1,75 @@
 <div class="row">
-    <!-- Total Admin Card -->
-    <div class="col-lg-3 col-md-6 col-sm-6 col-12">
-        <div class="card card-statistic-1">
-            <div class="card-icon bg-primary">
-                <i class="far fa-user"></i>
-            </div>
-            <div class="card-wrap">
-                <div class="card-header">
-                    <h4>Total Admin</h4>
+
+    <!-- Welcome Card -->
+    <div class="col-12 mb-4">
+        <div class="card welcome-card">
+            <div class="card-body d-flex align-items-center justify-content-between flex-wrap">
+
+                <div>
+                    <h3 class="mb-1 font-weight-bold">
+                        Welcome back, {{ Auth::user()->name }}
+                    </h3>
+                    <p class="mb-0 welcome-desc">
+                        Kelola seluruh konten dan pantau aktivitas sistem
+                        <strong>Guna Cipta</strong> secara terpusat dan efisien.
+                    </p>
                 </div>
-                <div class="card-body">
-                    {{ $totalAdmin ?? '-'}}
+
+                <div class="welcome-icon">
+                    <i class="fas fa-layer-group"></i>
                 </div>
+
             </div>
         </div>
     </div>
 
-    <!-- Blog News Card -->
+    <!-- Stat Cards -->
     <div class="col-lg-3 col-md-6 col-sm-6 col-12">
-        <div class="card card-statistic-1">
-            <div class="card-icon bg-danger">
+        <div class="card stat-card">
+            <div class="stat-icon bg-primary-soft">
+                <i class="fas fa-user-shield"></i>
+            </div>
+            <div class="stat-info">
+                <span>Total Admin</span>
+                <h4>{{ $totalAdmin ?? '-' }}</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-md-6 col-sm-6 col-12">
+        <div class="card stat-card">
+            <div class="stat-icon bg-danger-soft">
                 <i class="far fa-newspaper"></i>
             </div>
-            <div class="card-wrap">
-                <div class="card-header">
-                    <h4>Blog News</h4>
-                </div>
-                <div class="card-body">
-                    {{ $totalNews ?? '-' }}
-                </div>
+            <div class="stat-info">
+                <span>Blog News</span>
+                <h4>{{ $totalNews ?? '-' }}</h4>
             </div>
         </div>
     </div>
 
-    <!-- Event Card -->
     <div class="col-lg-3 col-md-6 col-sm-6 col-12">
-        <div class="card card-statistic-1">
-            <div class="card-icon bg-warning">
-                <i class="far fa-calendar"></i>
+        <div class="card stat-card">
+            <div class="stat-icon bg-warning-soft">
+                <i class="far fa-calendar-alt"></i>
             </div>
-            <div class="card-wrap">
-                <div class="card-header">
-                    <h4>Event</h4>
-                </div>
-                <div class="card-body">
-                    {{ $totalEvents ?? '-' }}
-                </div>
+            <div class="stat-info">
+                <span>Event</span>
+                <h4>{{ $totalEvents ?? '-' }}</h4>
             </div>
         </div>
     </div>
 
-    <!-- Additional Stats Card -->
     <div class="col-lg-3 col-md-6 col-sm-6 col-12">
-        <div class="card card-statistic-1">
-            <div class="card-icon bg-success">
-                <i class="far fa-file"></i>
+        <div class="card stat-card">
+            <div class="stat-icon bg-success-soft">
+                <i class="far fa-images"></i>
             </div>
-            <div class="card-wrap">
-                <div class="card-header">
-                    <h4>Gallery</h4>
-                </div>
-                <div class="card-body">
-                    {{ $totalGallery ?? '-' }}
-                </div>
+            <div class="stat-info">
+                <span>Gallery</span>
+                <h4>{{ $totalGallery ?? '-' }}</h4>
             </div>
         </div>
     </div>
+
 </div>

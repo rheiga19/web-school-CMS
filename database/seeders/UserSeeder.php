@@ -14,15 +14,15 @@ class UserSeeder extends Seeder
     public function run()
     {
         User::create([
-            'name' => 'admin',
+            'name' => 'admin3',
             'email' => 'admin@example.id',
-            'password' => bcrypt('@Bandung2025'),
+            'password' => bcrypt('password'),
         ]);
 
         User::create([
-            'name' => 'admin',
-            'email' => 'admin@gunacipta.id',
-            'password' => bcrypt('@Bandung2025--'),
+            'name' => 'admin2',
+            'email' => 'admin@example.com',
+            'password' => bcrypt('password'),
         ]);
     }
 }

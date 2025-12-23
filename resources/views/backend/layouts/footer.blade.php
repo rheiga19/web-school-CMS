@@ -1,6 +1,6 @@
 <footer class="main-footer">
         <div class="footer-left">
-          Copyright &copy; 2024 <div class="bullet"></div> Design By <a href="#">Yayasan Lembaga Guna Cipta</a>
+          Copyright &copy; 2024 <div class="bullet"></div> Design By <a href="#">Rheiga Ruhul Qudus</a>
         </div>
         <div class="footer-right">  
         </div>
