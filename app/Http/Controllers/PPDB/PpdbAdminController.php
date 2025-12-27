@@ -8,9 +8,6 @@ use Illuminate\Http\Request;
 
 class PpdbAdminController extends Controller
 {
-    /**
-     * List pendaftar PPDB
-     */
     public function index()
     {
         $registrations = PpdbRegistration::with([
@@ -22,9 +19,6 @@ class PpdbAdminController extends Controller
         return view('ppdb.admin.index', compact('registrations'));
     }
 
-    /**
-     * Detail pendaftaran
-     */
     public function show(PpdbRegistration $ppdb)
     {
         $ppdb->load([
@@ -36,9 +30,6 @@ class PpdbAdminController extends Controller
         return view('ppdb.admin.show', compact('ppdb'));
     }
 
-    /**
-     * Verifikasi pendaftaran
-     */
     public function verify(Request $request, PpdbRegistration $ppdb)
     {
         $ppdb->update([
@@ -51,9 +42,6 @@ class PpdbAdminController extends Controller
             ->with('success', 'Pendaftaran diverifikasi');
     }
 
-    /**
-     * Tolak pendaftaran
-     */
     public function reject(Request $request, PpdbRegistration $ppdb)
     {
         $request->validate([

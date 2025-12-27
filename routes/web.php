@@ -1,7 +1,5 @@
 <?php
-
 use Illuminate\Support\Facades\Route;
-
 use App\Http\Controllers\Auth\DashboardController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\AboutController;
@@ -14,11 +12,6 @@ use App\Http\Controllers\LinkTerkaitController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\PPDB\PpdbAdminController;
 
-/*
-|--------------------------------------------------------------------------
-| Frontend Routes
-|--------------------------------------------------------------------------
-*/
 
 Route::get('/', function () {
     return view('frontend.home');
@@ -44,36 +37,21 @@ Route::get('/prestasi', [GalleryFotoController::class, 'prestasi'])->name('prest
 
 // Tes API
 Route::get('/facebook-json', [BlogController::class, 'facebook']);
-
 // Fallback
 Route::fallback(function () {
     return view('error.404');
 });
 
-/*
-|--------------------------------------------------------------------------
-| Backend Routes (Auth)
-|--------------------------------------------------------------------------
-*/
 
 Route::middleware(['auth', 'verified'])->group(function () {
 
-    /*
-    | Dashboard
-    */
-    Route::get('/dashboard', [DashboardController::class, 'index'])
-        ->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    /*
-    | Profile
-    */
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-    /*
-    | Admin Management
-    */
+    
     Route::get('/dashboard/admin', [AdminController::class, 'index'])->name('dashboard.admin');
     Route::post('/admin', [AdminController::class, 'store'])->name('admin.store');
     Route::put('/admin/{admin}', [AdminController::class, 'update'])->name('admin.update');
@@ -81,9 +59,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::put('/admin/{admin}/password', [AdminController::class, 'updatePassword'])
         ->name('admin.update-password');
 
-    /*
-    | Blog
-    */
+   
     Route::get('/dashboard/blog', [BlogController::class, 'blog'])->name('dashboard.blog');
     Route::get('/dashboard/blog/add', [BlogController::class, 'addBlog'])->name('dashboard.blog.add');
     Route::post('/dashboard/blog/store', [BlogController::class, 'storeBlog'])->name('dashboard.blog.store');
