@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use App\Models\User;
 
@@ -13,16 +12,34 @@ class UserSeeder extends Seeder
      */
     public function run()
     {
-        User::create([
-            'name' => 'admin3',
-            'email' => 'admin@example.id',
-            'password' => bcrypt('password'),
-        ]);
+        // Super admin
+        User::firstOrCreate(
+            ['email' => 'superadmin@example.com'],
+            [
+                'name' => 'Super Admin',
+                'password' => bcrypt('password'),
+                'role' => 'super-admin',
+            ]
+        );
 
-        User::create([
-            'name' => 'admin2',
-            'email' => 'admin@example.com',
-            'password' => bcrypt('password'),
-        ]);
+        // Admin
+        User::firstOrCreate(
+            ['email' => 'admin@example.com'],
+            [
+                'name' => 'Admin',
+                'password' => bcrypt('password'),
+                'role' => 'admin',
+            ]
+        );
+
+        // Regular user
+        User::firstOrCreate(
+            ['email' => 'user@example.com'],
+            [
+                'name' => 'User Demo',
+                'password' => bcrypt('password'),
+                'role' => 'user',
+            ]
+        );
     }
 }

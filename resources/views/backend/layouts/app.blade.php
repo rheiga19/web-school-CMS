@@ -30,6 +30,17 @@
             <!-- Konten Utama -->
             <div class="main-content">
                 <section class="section">
+                    @if(session('error'))
+                        <div class="container mt-3">
+                            <div class="alert alert-danger">{{ session('error') }}</div>
+                        </div>
+                    @endif
+                    @if(session('success'))
+                        <div class="container mt-3">
+                            <div class="alert alert-success">{{ session('success') }}</div>
+                        </div>
+                    @endif
+
                     @yield('content')
                 </section>
             </div>

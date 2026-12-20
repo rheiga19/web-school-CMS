@@ -12,6 +12,7 @@ class Blog extends Model
         'title',
         'slug',
         'content',
+        'user_id',
         'image',
         'category',
         'status'

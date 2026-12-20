@@ -17,18 +17,7 @@
 </head>
 
 <body>
-    <!-- Success Overlay -->
-    <div id="overlay">
-        <div class="success-popup">
-            <div class="mb-4">
-                <i class="fas fa-check-circle text-success" style="font-size: 48px;"></i>
-            </div>
-            <h4 class="mb-3">Login Berhasil!</h4>
-            <p class="text-muted mb-4">Selamat datang kembali</p>
-            <div class="loading-spinner"></div>
-            <p class="text-muted">Mengalihkan ke Dashboard...</p>
-        </div>
-    </div>
+    <!-- Success overlay removed: page will redirect on successful login -->
 
     <div id="app">
         <section class="section">
@@ -128,23 +117,26 @@ $(document).ready(function() {
             method: 'POST',
             data: $(this).serialize(),
             success: function(response) {
-                if(response.success) {
-                    const overlay = document.getElementById('overlay');
-                    overlay.style.display = 'flex';
-                    setTimeout(function() {
-                        window.location.href = "{{ route('dashboard') }}";
-                    }, 2000);
+                // Use server-provided redirect when available
+                if (response && response.redirect) {
+                    window.location.href = response.redirect;
+                } else {
+                    window.location.href = "{{ route('home') }}";
                 }
             },
             error: function(xhr) {
                 let errorMessage = '';
-                if (xhr.responseJSON && xhr.responseJSON.errors) {
-                    const errors = xhr.responseJSON.errors;
-                    for(let field in errors) {
-                        errorMessage += errors[field][0] + '\n';
+                if (xhr.responseJSON) {
+                    if (xhr.responseJSON.message) {
+                        errorMessage = xhr.responseJSON.message;
+                    } else if (xhr.responseJSON.errors) {
+                        const errors = xhr.responseJSON.errors;
+                        for(let field in errors) {
+                            errorMessage += errors[field][0] + '\n';
+                        }
                     }
                 }
-                
+
                 Swal.fire({
                     icon: 'error',
                     title: 'Login Gagal',
@@ -159,53 +151,7 @@ $(document).ready(function() {
 
 
     <style>
-        #overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(255, 255, 255, 0.9);
-            z-index: 9999;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .success-popup {
-            background: white;
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-            text-align: center;
-            animation: popIn 0.5s ease-out;
-        }
-
-        @keyframes popIn {
-            from {
-                transform: scale(0.8);
-                opacity: 0;
-            }
-            to {
-                transform: scale(1);
-                opacity: 1;
-            }
-        }
-
-        .loading-spinner {
-            width: 50px;
-            height: 50px;
-            border: 3px solid #f3f3f3;
-            border-top: 3px solid #dc3545;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin: 20px auto;
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
+        /* Success overlay removed; keep minimal styles here if needed */
     </style>
 </body>
 </html>

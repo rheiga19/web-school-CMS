@@ -126,3 +126,4 @@ For technical support or questions, contact the development team at Winter Acces
 ## License
 
 This is a proprietary software. Unauthorized copying, modification, distribution, or use is strictly prohibited.
+

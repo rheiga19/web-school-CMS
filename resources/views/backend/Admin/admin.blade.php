@@ -8,7 +8,6 @@
 </div>
 
 <div class="section-body">
-
     {{-- Alert --}}
     @if(session('success'))
         <div class="alert alert-success alert-dismissible fade show">
@@ -134,7 +133,65 @@
                     </select>
                 </div>
 
+                    <div class="form-group">
+                        <label>Role</label>
+                        <select name="role" class="form-control">
+                            @foreach($roles as $r)
+                                <option value="{{ $r->name }}">{{ $r->label ?? $r->name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
                 <button class="btn btn-primary">Tambah Admin</button>
+                <button type="reset" class="btn btn-danger">Reset</button>
+            </form>
+        </div>
+    </div>
+
+    {{-- Tambah Pengguna Biasa --}}
+    <div class="card mt-4">
+        <div class="card-header">
+            <h4>Tambah Pengguna Biasa</h4>
+        </div>
+        <div class="card-body">
+            <form action="{{ route('admin.store') }}" method="POST">
+                @csrf
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Nama Lengkap</label>
+                            <input type="text" name="name" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" name="email" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" name="password" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Konfirmasi Password</label>
+                            <input type="password" name="password_confirmation" class="form-control" required>
+                        </div>
+                    </div>
+                </div>
+
+                <input type="hidden" name="role" value="user">
+                <div class="form-group">
+                    <label>Status</label>
+                    <select name="status" class="form-control" required>
+                        <option value="active">Aktif</option>
+                        <option value="inactive">Tidak Aktif</option>
+                    </select>
+                </div>
+
+                <button class="btn btn-primary">Tambah Pengguna</button>
                 <button type="reset" class="btn btn-danger">Reset</button>
             </form>
         </div>
@@ -171,6 +228,14 @@
                     <select name="status" class="form-control">
                         <option value="active" {{ $admin->status === 'active' ? 'selected' : '' }}>Aktif</option>
                         <option value="inactive" {{ $admin->status === 'inactive' ? 'selected' : '' }}>Tidak Aktif</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Role</label>
+                    <select name="role" class="form-control">
+                        @foreach($roles as $r)
+                            <option value="{{ $r->name }}" {{ $admin->role === $r->name ? 'selected' : '' }}>{{ $r->label ?? $r->name }}</option>
+                        @endforeach
                     </select>
                 </div>
             </div>

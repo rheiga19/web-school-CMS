@@ -11,7 +11,7 @@ class BlogSeeder extends Seeder
 {
     public function run(): void
     {
-        $user = User::first(); // pastikan ada user
+        $user = User::first(); // ensure at least one user exists
 
         if (!$user) {
             return;
@@ -28,6 +28,7 @@ class BlogSeeder extends Seeder
                 'title'    => $title,
                 'slug'     => Str::slug($title) . '-' . $i,
                 'content'  => fake()->paragraphs(5, true),
+                'user_id'  => $user->id,
                 'image'    => 'default.jpg',
                 'category' => $categories[array_rand($categories)],
                 'status'   => $statuses[array_rand($statuses)],

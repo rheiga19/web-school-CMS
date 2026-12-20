@@ -49,21 +49,6 @@
                 </div>
 
                 <div>
-                    <h3 class="mb-4 text-sm font-bold uppercase text-white">PPDB</h3>
-                    <ul class="text-gray-200 space-y-3">
-                        <li>
-                            <a href="#" class="hover:text-red-200 transition-colors">SMP GUCI</a>
-                        </li>
-                        <li>
-                            <a href="#" class="hover:text-red-200 transition-colors">SMA GUCI</a>
-                        </li>
-                        <li>
-                            <a href="#" class="hover:text-red-200 transition-colors">SMK GUCI</a>
-                        </li>
-                    </ul>
-                </div>
-
-                <div>
                     <h3 class="mb-4 text-sm font-bold uppercase text-white">Legal</h3>
                     <ul class="text-gray-200 space-y-3">
                         <li>

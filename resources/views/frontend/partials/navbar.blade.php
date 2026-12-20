@@ -26,21 +26,6 @@
                 <li><a href="{{route('blog')}}" class="block py-2 px-3 text-white rounded hover:bg-red-700 md:hover:bg-transparent md:hover:text-red-200 md:p-0 transition-colors">Blog</a></li>
                 <li><a href="{{route('event')}}" class="block py-2 px-3 text-white rounded hover:bg-red-700 md:hover:bg-transparent md:hover:text-red-200 md:p-0 transition-colors">Event</a></li>
 
-                <!-- PPDB Dropdown -->
-                <li class="relative">
-                    <button onclick="toggleDropdown('ppdbMenu')" class="flex items-center w-full py-2 px-3 text-white rounded hover:bg-red-700 md:hover:bg-transparent md:hover:text-red-200 md:p-0 transition-colors">
-                        PPDB
-                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                        </svg>
-                    </button>
-                    <div id="ppdbMenu" class="hidden md:absolute left-0 mt-2 w-48 rounded-lg shadow-lg bg-white">
-                        <a href="error.404" class="block px-4 py-2 text-gray-700 hover:bg-red-50">SMP GUNA CIPTA</a>
-                        <a href="error.404" class="block px-4 py-2 text-gray-700 hover:bg-red-50">SMA GUNA CIPTA</a>
-                        <a href="error.404" class="block px-4 py-2 text-gray-700 hover:bg-red-50">SMK GUNA CIPTA</a>
-                    </div>
-                </li>
-
                 <!-- Informasi Dropdown -->
                 <li class="relative">
                     <button onclick="toggleDropdown('infoMenu')" class="flex items-center w-full py-2 px-3 text-white rounded hover:bg-red-700 md:hover:bg-transparent md:hover:text-red-200 md:p-0 transition-colors">

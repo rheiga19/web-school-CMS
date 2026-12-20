@@ -4,7 +4,6 @@
     @include('frontend.partials.slider')
     @include('frontend.partials.about')
     @include('frontend.partials.jenjang')
-    @include('frontend.partials.ppdb')
     @include('frontend.partials.blog')
     @include('frontend.partials.event')
     @include('frontend.partials.link')

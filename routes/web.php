@@ -10,7 +10,7 @@ use App\Http\Controllers\VideoGalleryController;
 use App\Http\Controllers\SosialMediaController;
 use App\Http\Controllers\LinkTerkaitController;
 use App\Http\Controllers\AdminController;
-use App\Http\Controllers\PPDB\PpdbAdminController;
+use App\Http\Controllers\RoleController;
 
 
 Route::get('/', function () {
@@ -43,24 +43,29 @@ Route::fallback(function () {
 });
 
 
-Route::middleware(['auth', 'verified'])->group(function () {
+Route::middleware(['auth'])->group(function () {
 
-    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-
+    Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(\App\Http\Middleware\EnsureAdmin::class)->name('dashboard');
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-    
-    Route::get('/dashboard/admin', [AdminController::class, 'index'])->name('dashboard.admin');
-    Route::post('/admin', [AdminController::class, 'store'])->name('admin.store');
-    Route::put('/admin/{admin}', [AdminController::class, 'update'])->name('admin.update');
-    Route::delete('/admin/{admin}', [AdminController::class, 'destroy'])->name('admin.destroy');
-    Route::put('/admin/{admin}/password', [AdminController::class, 'updatePassword'])
-        ->name('admin.update-password');
+    Route::middleware(\App\Http\Middleware\EnsureAdmin::class)->group(function () {
+        // Role CRUD
+        Route::resource('/dashboard/roles', RoleController::class)->names('dashboard.roles');
 
-   
-    Route::get('/dashboard/blog', [BlogController::class, 'blog'])->name('dashboard.blog');
+        Route::get('/dashboard/admin', [AdminController::class, 'index'])->name('dashboard.admin');
+        Route::get('/dashboard/users', [AdminController::class, 'users'])->name('dashboard.users');
+        Route::get('/dashboard/users/{user}/edit', [AdminController::class, 'editUser'])->name('dashboard.users.edit');
+        Route::put('/dashboard/users/{user}', [AdminController::class, 'updateUser'])->name('dashboard.users.update');
+        Route::delete('/dashboard/users/{user}', [AdminController::class, 'destroyUser'])->name('dashboard.users.destroy');
+        Route::post('/admin', [AdminController::class, 'store'])->name('admin.store');
+        Route::put('/admin/{admin}', [AdminController::class, 'update'])->name('admin.update');
+        Route::delete('/admin/{admin}', [AdminController::class, 'destroy'])->name('admin.destroy');
+        Route::put('/admin/{admin}/password', [AdminController::class, 'updatePassword'])
+            ->name('admin.update-password');
+
+        Route::get('/dashboard/blog', [BlogController::class, 'blog'])->name('dashboard.blog');
     Route::get('/dashboard/blog/add', [BlogController::class, 'addBlog'])->name('dashboard.blog.add');
     Route::post('/dashboard/blog/store', [BlogController::class, 'storeBlog'])->name('dashboard.blog.store');
     Route::get('/dashboard/blog/{blog}/edit', [BlogController::class, 'editBlog'])->name('dashboard.blog.edit');
@@ -115,32 +120,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::put('/dashboard/sosmed/{sosmed}', [SosialMediaController::class, 'updateSosmed'])->name('dashboard.sosmed.update');
     Route::delete('/dashboard/sosmed/{sosmed}', [SosialMediaController::class, 'deleteSosmed'])->name('dashboard.sosmed.delete');
 
-    /*
-    |--------------------------------------------------------------------------
-    | PPDB (ADMIN)
-    |--------------------------------------------------------------------------
-    */
-    Route::prefix('ppdb')
-        ->name('ppdb.')
-        ->group(function () {
-
-            Route::prefix('admin')
-                ->name('admin.')
-                ->group(function () {
-
-                    Route::get('/', [PpdbAdminController::class, 'index'])
-                        ->name('index');
-
-                    Route::get('/{ppdb}', [PpdbAdminController::class, 'show'])
-                        ->name('show');
-
-                    Route::post('/{ppdb}/verify', [PpdbAdminController::class, 'verify'])
-                        ->name('verify');
-
-                    Route::post('/{ppdb}/reject', [PpdbAdminController::class, 'reject'])
-                        ->name('reject');
-                });
-        });
+    });
 });
 
 require __DIR__.'/auth.php';

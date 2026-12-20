@@ -9,6 +9,14 @@
       <a href="{{ route('dashboard') }}">GC</a>
     </div>
 
+    {{-- User info (name + role) --}}
+    <div class="sidebar-user mt-2 mb-2 text-center">
+      @if(auth()->check())
+        <p class="mb-0">{{ auth()->user()->name }}</p>
+        <small class="text-muted"><span class="badge badge-info">{{ ucfirst(auth()->user()->role ?? 'user') }}</span></small>
+      @endif
+    </div>
+
     <!-- Menu -->
     <ul class="sidebar-menu">
 
@@ -36,6 +44,18 @@
           <li>
             <a class="nav-link" href="{{ route('dashboard.admin') }}">
               <i class="fas fa-user-shield"></i> Admin
+            </a>
+          </li>
+
+          <li>
+            <a class="nav-link" href="{{ route('dashboard.users') }}">
+              <i class="fas fa-users"></i> Users
+            </a>
+          </li>
+
+          <li>
+            <a class="nav-link" href="{{ route('dashboard.roles.index') }}">
+              <i class="fas fa-user-tag"></i> Roles
             </a>
           </li>
 
@@ -82,16 +102,6 @@
           </li>
 
         </ul>
-      </li>
-
-      <!-- Data Siswa -->
-      <li class="menu-header">Data Siswa</li>
-
-      <li class="nav-item {{ request()->routeIs('ppdb.*') ? 'active' : '' }}">
-          <a href="{{ route('ppdb.admin.index') }}" class="nav-link">
-              <i class="fas fa-user-graduate"></i>
-              <span>Data PPDB</span>
-          </a>
       </li>
 
     </ul>
