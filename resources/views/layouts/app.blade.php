@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yayasan Lembaga Guna Cipta</title>
+    <meta name="theme-color" content="#991b1b">
+    <meta name="description" content="Yayasan Lembaga Pendidikan Guna Cipta">
+    <title>@yield('title', 'Yayasan Lembaga Guna Cipta')</title>
     <link rel="icon" href="{{ asset('asset/img/logo.png') }}" type="image/x-icon">
-    @vite('resources/css/app.css')
     <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
     <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/1.6.5/flowbite.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="font-sans">
+<body class="font-sans bg-white text-slate-800">
     @include('frontend.partials.navbar')
     <main>
         @yield('content')

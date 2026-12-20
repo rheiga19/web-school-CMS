@@ -1,9 +1,10 @@
-<section class="bg-gradient-to-b from-white to-gray-50 py-10">
-    <div class="container mx-auto px-4">
+<section class="bg-gradient-to-b from-white to-gray-50 py-14 md:py-20">
+    <div class="container mx-auto px-4 sm:px-6">
         <!-- Centered Title -->
-        <div class="text-center mb-10">
-            <h1 class="text-3xl font-bold text-gray-800 mb-2">About MyGuci</h1>
-            <div class="h-1 w-20 bg-red-600 rounded-full mx-auto"></div>
+        <div class="text-center mb-10 md:mb-14">
+            <span class="text-red-600 text-sm font-semibold uppercase tracking-[0.24em]">Tentang Kami</span>
+            <h1 class="mt-2 text-3xl md:text-4xl font-bold text-slate-900">MyGuci</h1>
+            <div class="h-1 w-16 bg-red-600 rounded-full mx-auto mt-4"></div>
         </div>
 
         <div class="flex flex-col lg:flex-row items-center gap-12">
@@ -15,9 +16,9 @@
                         <img src="{{ asset('asset/img/pak-Sony.jpg') }}" alt="Our Leadership" 
                              class="w-full h-auto object-contain rounded-xl shadow-xl">
                         <!-- Floating Stats Card -->
-                        <div class="absolute -bottom-6 -right-6 bg-gradient-to-r from-red-600 to-red-700 text-white p-4 rounded-xl shadow-xl">
-                            <p class="font-bold text-xl">20+ Years</p>
-                            <p class="text-sm font-medium">of Excellence</p>
+                        <div class="absolute -bottom-5 right-2 sm:-right-6 bg-gradient-to-r from-red-600 to-red-700 text-white p-4 rounded-xl shadow-xl">
+                            <p class="font-bold text-lg sm:text-xl">20+ Tahun</p>
+                            <p class="text-xs sm:text-sm font-medium">Mengabdi dalam Pendidikan</p>
                         </div>
                     </div>
                 </div>

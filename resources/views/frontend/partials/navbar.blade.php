@@ -1,43 +1,43 @@
-<nav class="bg-gradient-to-r from-red-900 to-red-800 sticky top-0 z-50">
-    <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+<nav class="bg-red-950/95 backdrop-blur-xl sticky top-0 z-50 border-b border-white/10">
+    <div class="max-w-screen-xl flex items-center justify-between mx-auto h-[72px] px-4 sm:px-6">
         <!-- Logo Section -->
-        <a href="/" class="flex items-center space-x-3 rtl:space-x-reverse">
-            <img src="{{asset('asset/img/logo.png')}}" class="h-10 w-auto" alt="Guna Cipta Logo" />
+        <a href="/" class="flex items-center gap-3 shrink-0">
+            <img src="{{asset('asset/img/logo.png')}}" class="h-11 w-auto drop-shadow" alt="Guna Cipta Logo" />
             <div class="text-white">
-                <span class="self-center text-xl font-bold whitespace-nowrap">Guna Cipta</span>
-                <p class="text-xs text-gray-200">Yayasan Lembaga Pendidikan</p>
+                <span class="block text-lg sm:text-xl font-bold leading-tight whitespace-nowrap">Guna Cipta</span>
+                <p class="hidden sm:block text-[11px] text-red-100/80 leading-tight">Yayasan Lembaga Pendidikan</p>
             </div>
         </a>
 
         <!-- Mobile Menu Button -->
         <button id="menuButton" type="button" 
-            class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-white rounded-lg md:hidden hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-300">
+            class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-white rounded-xl md:hidden hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white/30">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
             </svg>
         </button>
 
         <!-- Navigation Menu -->
-        <div id="mainMenu" class="hidden w-full md:block md:w-auto">
-            <ul class="flex flex-col md:flex-row md:space-x-8 mt-4 md:mt-0 md:border-0 p-4 md:p-0 font-medium bg-red-900 md:bg-transparent rounded-lg">
+        <div id="mainMenu" class="hidden absolute left-0 top-[72px] w-full px-4 pb-4 md:static md:block md:w-auto md:p-0">
+            <ul class="flex flex-col md:flex-row md:items-center md:gap-1 p-3 md:p-0 font-medium bg-red-950 md:bg-transparent rounded-2xl md:rounded-none shadow-2xl md:shadow-none border border-white/10 md:border-0">
                 <!-- Regular Menu Items -->
-                <li><a href="{{route('home')}}" class="block py-2 px-3 text-white rounded hover:bg-red-700 md:hover:bg-transparent md:hover:text-red-200 md:p-0 transition-colors">Beranda</a></li>
-                <li><a href="{{route('about')}}" class="block py-2 px-3 text-white rounded hover:bg-red-700 md:hover:bg-transparent md:hover:text-red-200 md:p-0 transition-colors">About</a></li>
-                <li><a href="{{route('blog')}}" class="block py-2 px-3 text-white rounded hover:bg-red-700 md:hover:bg-transparent md:hover:text-red-200 md:p-0 transition-colors">Blog</a></li>
-                <li><a href="{{route('event')}}" class="block py-2 px-3 text-white rounded hover:bg-red-700 md:hover:bg-transparent md:hover:text-red-200 md:p-0 transition-colors">Event</a></li>
+                <li><a href="{{route('home')}}" class="block rounded-xl px-4 py-3 md:px-3 md:py-2 {{ request()->routeIs('home') ? 'bg-white/10 text-white' : 'text-red-100' }} hover:bg-white/10 hover:text-white transition-colors">Beranda</a></li>
+                <li><a href="{{route('about')}}" class="block rounded-xl px-4 py-3 md:px-3 md:py-2 {{ request()->routeIs('about') ? 'bg-white/10 text-white' : 'text-red-100' }} hover:bg-white/10 hover:text-white transition-colors">Tentang</a></li>
+                <li><a href="{{route('blog')}}" class="block rounded-xl px-4 py-3 md:px-3 md:py-2 {{ request()->routeIs('blog*') ? 'bg-white/10 text-white' : 'text-red-100' }} hover:bg-white/10 hover:text-white transition-colors">Blog</a></li>
+                <li><a href="{{route('event')}}" class="block rounded-xl px-4 py-3 md:px-3 md:py-2 {{ request()->routeIs('event*') ? 'bg-white/10 text-white' : 'text-red-100' }} hover:bg-white/10 hover:text-white transition-colors">Event</a></li>
 
                 <!-- Informasi Dropdown -->
                 <li class="relative">
-                    <button onclick="toggleDropdown('infoMenu')" class="flex items-center w-full py-2 px-3 text-white rounded hover:bg-red-700 md:hover:bg-transparent md:hover:text-red-200 md:p-0 transition-colors">
+                    <button onclick="toggleDropdown('infoMenu')" class="flex items-center w-full rounded-xl px-4 py-3 md:px-3 md:py-2 text-red-100 hover:bg-white/10 hover:text-white transition-colors">
                         Informasi
                         <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                         </svg>
                     </button>
-                    <div id="infoMenu" class="hidden md:absolute left-0 mt-2 w-48 rounded-lg shadow-lg bg-white">
-                        <a href="{{ route('galleryfoto')}}" class="block px-4 py-2 text-gray-700 hover:bg-red-50">Gallery Foto</a>
-                        <a href="{{ route('videogallery')}}" class="block px-4 py-2 text-gray-700 hover:bg-red-50">Video Gallery</a>
-                        <a href="{{ route('sosmed')}}" class="block px-4 py-2 text-gray-700 hover:bg-red-50">Sosial Media</a>
+                    <div id="infoMenu" class="hidden md:absolute left-0 mt-2 w-52 rounded-xl shadow-xl bg-white p-1.5 border border-slate-100">
+                        <a href="{{ route('galleryfoto')}}" class="block rounded-lg px-4 py-2.5 text-gray-700 hover:bg-red-50 hover:text-red-700">Galeri Foto</a>
+                        <a href="{{ route('videogallery')}}" class="block rounded-lg px-4 py-2.5 text-gray-700 hover:bg-red-50 hover:text-red-700">Galeri Video</a>
+                        <a href="{{ route('sosmed')}}" class="block rounded-lg px-4 py-2.5 text-gray-700 hover:bg-red-50 hover:text-red-700">Sosial Media</a>
                     </div>
                 </li>
             </ul>

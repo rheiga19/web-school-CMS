@@ -1,12 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+html { scroll-behavior: smooth; }
+body { font-family: 'Poppins', sans-serif; }
+::selection { background: #fecaca; color: #7f1d1d; }
+img { max-width: 100%; }
 
-.about-section {
-    font-family: 'Poppins', sans-serif;
-}
+.html, body { max-width: 100%; overflow-x: hidden; }
+section { scroll-margin-top: 72px; }
 
 .navbar {
     position: relative; /* atau absolute */

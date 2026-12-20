@@ -1,337 +1,357 @@
 @extends('layouts.app')
 
+@section('title', 'Galeri Foto - Yayasan Lembaga Guna Cipta')
+
 @section('content')
-<div class="bg-slate-50 min-h-screen py-8 md:py-12">
-    <!-- Header -->
-    <div class="container mx-auto px-4 mb-8 md:mb-12">
-        <h1 class="text-2xl md:text-4xl font-bold text-center text-slate-800 mb-4">Gallery Guci</h1>
-        <div class="w-16 md:w-20 h-1 bg-red-600 mx-auto mb-4"></div>
-    </div>
+<div class="min-h-screen bg-slate-50">
+    <section class="relative overflow-hidden bg-slate-950 py-12 sm:py-16 lg:py-20">
+        <div class="absolute inset-0 bg-gradient-to-br from-red-950 via-slate-950 to-slate-900"></div>
+        <div class="absolute -left-24 top-[-150px] h-80 w-80 rounded-full border border-white/10"></div>
+        <div class="absolute -right-20 bottom-[-190px] h-96 w-96 rounded-full border-[55px] border-red-700/10"></div>
 
-    <!-- Category Filters -->
-    <div class="container mx-auto px-4 mb-6 md:mb-8">
-        <div class="flex flex-wrap justify-center gap-2 md:gap-4">
-            <button 
-                onclick="filterGallery('all')" 
-                class="filter-btn active px-3 md:px-6 py-2 text-sm md:text-base rounded-lg transition-all duration-300 bg-red-600 text-white hover:bg-red-700">
-                All
-            </button>
-            @foreach($gallery->pluck('category')->unique() as $category)
-                <button 
-                    onclick="filterGallery('{{ $category }}')" 
-                    class="filter-btn px-3 md:px-6 py-2 text-sm md:text-base rounded-lg transition-all duration-300 bg-white text-slate-700 hover:bg-red-600 hover:text-white border border-gray-200">
-                    {{ ucfirst($category) }}
-                </button>
-            @endforeach
+        <div class="relative mx-auto max-w-7xl px-3 text-center sm:px-6 lg:px-8">
+            <span class="inline-flex rounded-full border border-red-300/20 bg-red-500/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.22em] text-red-100">
+                Dokumentasi Sekolah
+            </span>
+            <h1 class="mt-4 text-2xl font-bold leading-tight tracking-tight text-white sm:mt-5 sm:text-5xl">Galeri Foto Guna Cipta</h1>
+            <p class="mx-auto mt-4 max-w-2xl text-sm leading-6 text-slate-300 sm:text-base">
+                Jelajahi momen, kegiatan, dan pencapaian warga sekolah Guna Cipta.
+            </p>
         </div>
-    </div>
+    </section>
 
-    <!-- Grid Layout - Max 4 columns -->
-    <div class="container mx-auto px-4">
-        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-6">
-            @foreach($gallery as $item)
-                <div class="group cursor-pointer gallery-item" data-category="{{ $item->category }}" onclick="openModal('{{ $item->id }}')">
-                    <div class="relative bg-white rounded-lg md:rounded-xl overflow-hidden shadow-sm group-hover:shadow-xl transition-all duration-300">
-                        <div class="aspect-square relative overflow-hidden">
-                            <img src="{{ asset($item->image) }}" 
-                                 alt="{{ $item->title }}" 
-                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                                 loading="lazy">
-                        </div>
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300">
-                            <div class="absolute bottom-0 p-2 md:p-4 w-full">
-                                <h3 class="text-white font-medium text-sm md:text-base line-clamp-2">{{ $item->title }}</h3>
-                                <p class="text-white/80 text-xs md:text-sm mt-1">{{ ucfirst($item->category) }}</p>
+    <main class="mx-auto max-w-7xl px-3 pb-12 sm:px-6 lg:px-8 lg:pb-24">
+        @php
+            $categories = $gallery->pluck('category')->filter()->unique()->values();
+        @endphp
+
+        <section class="relative z-20 -mt-7 sm:-mt-9" aria-label="Filter galeri">
+            <div class="mx-auto w-full rounded-2xl border border-slate-200/80 bg-white p-1.5 shadow-lg shadow-slate-900/5 sm:w-fit sm:p-2">
+                <div class="flex w-full items-center gap-1.5 overflow-x-auto sm:w-fit" id="galleryFilters">
+                    <button type="button"
+                            data-filter="all"
+                            class="filter-button shrink-0 rounded-xl px-4 py-2.5 text-sm font-bold bg-red-700 text-white shadow-sm transition">
+                        Semua
+                    </button>
+                    @foreach($categories as $category)
+                        <button type="button"
+                                data-filter="{{ $category }}"
+                                class="filter-button shrink-0 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">
+                            {{ ucfirst($category) }}
+                        </button>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+
+        <section class="mt-8 sm:mt-10" aria-label="Foto galeri">
+            @if($gallery->isNotEmpty())
+                <div class="grid grid-cols-1 gap-3 gallery-grid sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4" id="galleryGrid">
+                    @foreach($gallery as $item)
+                        <button type="button"
+                                class="gallery-item group min-w-0 overflow-hidden rounded-xl border border-slate-200/80 bg-white text-left shadow-sm transition duration-300 hover:-translate-y-1 hover:border-red-200 hover:shadow-xl hover:shadow-slate-900/10 sm:rounded-2xl"
+                                data-category="{{ $item->category }}"
+                                data-id="{{ $item->id }}"
+                                aria-label="Lihat foto {{ $item->title }}">
+                            <div class="relative aspect-square overflow-hidden bg-slate-100">
+                                <img src="{{ asset($item->image) }}"
+                                     alt="{{ $item->title }}"
+                                     class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                                     loading="lazy">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/0 to-slate-950/0 opacity-100 sm:opacity-0 sm:transition-opacity sm:duration-300 sm:group-hover:opacity-100"></div>
+                                <span class="absolute right-2 top-2 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-slate-800 shadow-md sm:opacity-0 sm:transition-opacity sm:group-hover:opacity-100">
+                                    <i class="fas fa-expand text-xs"></i>
+                                </span>
+                                <div class="absolute inset-x-0 bottom-0 p-3 text-white sm:p-4">
+                                    <p class="mb-1.5 inline-flex max-w-full rounded-full bg-red-600/95 px-2 py-1 text-[10px] font-bold uppercase leading-none tracking-wide text-white shadow-sm">
+                                        {{ ucfirst($item->category) }}
+                                    </p>
+                                    <h2 class="line-clamp-2 text-sm font-bold leading-5 sm:text-base sm:leading-6">{{ $item->title }}</h2>
+                                </div>
                             </div>
-                        </div>
-                        <!-- Mobile tap indicator -->
-                        <div class="absolute top-2 right-2 md:hidden">
-                            <div class="bg-black/50 rounded-full p-1">
-                                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                                </svg>
-                            </div>
-                        </div>
+                        </button>
+                    @endforeach
+                </div>
+
+                <div id="galleryEmptyFilter" class="hidden rounded-2xl border border-dashed border-slate-300 bg-white px-4 py-16 text-center">
+                    <i class="fas fa-images text-3xl text-slate-300"></i>
+                    <p class="mt-4 font-semibold text-slate-700">Tidak ada foto pada kategori ini</p>
+                </div>
+            @else
+                <div class="rounded-2xl border border-dashed border-slate-300 bg-white px-4 py-16 text-center">
+                    <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-slate-100">
+                        <i class="fas fa-image text-2xl text-slate-400"></i>
                     </div>
+                    <h2 class="mt-5 text-lg font-bold text-slate-800">Belum ada foto</h2>
+                    <p class="mt-2 text-sm text-slate-500">Dokumentasi terbaru akan segera ditampilkan di sini.</p>
                 </div>
-            @endforeach
-        </div>
+            @endif
+        </section>
+    </main>
 
-        <!-- Empty state -->
-        @if($gallery->isEmpty())
-            <div class="text-center py-12">
-                <div class="text-gray-400 mb-4">
-                    <svg class="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                    </svg>
+    <div id="imageModal"
+         class="fixed inset-0 z-[100] hidden bg-slate-950/95 backdrop-blur-sm"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="modalTitle">
+        <div class="flex h-[100dvh] flex-col">
+            <header class="flex h-16 shrink-0 items-center justify-between px-3 text-white sm:h-20 sm:px-6">
+                <div class="min-w-0 pr-3">
+                    <p id="modalCategory" class="text-[11px] font-bold uppercase tracking-[0.18em] text-red-300"></p>
+                    <h2 id="modalTitle" class="mt-1 truncate text-sm font-bold sm:text-base"></h2>
                 </div>
-                <p class="text-gray-500 text-lg">Belum ada foto dalam gallery</p>
-            </div>
-        @endif
-    </div>
-
-    <!-- Modal - Optimized for Android -->
-    <div id="imageModal" class="fixed inset-0 bg-black/90 z-50 hidden">
-        <div class="h-full flex flex-col">
-            <!-- Header with close button -->
-            <div class="flex justify-between items-center p-4 text-white">
-                <h3 id="modalTitle" class="text-lg font-semibold truncate pr-4"></h3>
-                <button onclick="closeModal()" class="flex-shrink-0 p-2 hover:bg-white/20 rounded-full transition-colors">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
+                <button type="button"
+                        id="closeModal"
+                        class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/10 transition hover:bg-white/20"
+                        aria-label="Tutup galeri">
+                    <i class="fas fa-xmark"></i>
                 </button>
-            </div>
-            
-            <!-- Image container -->
-            <div class="flex-1 relative overflow-hidden px-4">
-                <div class="h-full flex items-center justify-center">
-                    <img id="modalImage" src="" alt="" class="max-w-full max-h-full object-contain rounded-lg">
-                    <!-- Loading spinner -->
+            </header>
+
+            <div class="relative flex min-h-0 flex-1 items-center justify-center px-2 sm:px-16">
+                <button type="button"
+                        id="previousImage"
+                        class="absolute left-2 z-10 hidden h-11 w-11 items-center justify-center rounded-full bg-white/90 text-slate-900 shadow-lg sm:flex lg:left-6"
+                        aria-label="Foto sebelumnya">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+
+                <div class="relative flex h-full w-full items-center justify-center">
                     <div id="modalLoading" class="absolute inset-0 flex items-center justify-center">
-                        <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-white"></div>
+                        <div class="h-9 w-9 animate-spin rounded-full border-2 border-white/30 border-t-white"></div>
                     </div>
+                    <img id="modalImage"
+                         src=""
+                         alt=""
+                         class="max-h-full max-w-full object-contain opacity-0 transition-opacity duration-300">
                 </div>
+
+                <button type="button"
+                        id="nextImage"
+                        class="absolute right-2 z-10 hidden h-11 w-11 items-center justify-center rounded-full bg-white/90 text-slate-900 shadow-lg sm:flex lg:right-6"
+                        aria-label="Foto berikutnya">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
             </div>
-            
-            <!-- Scrollable description section -->
-            <div class="bg-white max-h-48 overflow-y-auto">
-                <div class="p-4">
-                    <div class="flex items-center gap-2 mb-3">
-                        <span class="bg-red-100 text-red-600 px-2 py-1 rounded-full text-xs font-medium" id="modalCategory"></span>
-                    </div>
-                    <div class="text-gray-700 text-sm leading-relaxed" id="modalDescription"></div>
-                </div>
+
+            <div class="flex min-h-14 shrink-0 items-center justify-between px-3 sm:hidden bg-slate-950/95 text-white">
+                <button type="button"
+                        id="previousImageMobile"
+                        class="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/10"
+                        aria-label="Foto sebelumnya">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <span id="modalCounter" class="text-xs font-semibold tracking-wider text-white/70"></span>
+                <button type="button"
+                        id="nextImageMobile"
+                        class="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/10"
+                        aria-label="Foto berikutnya">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+
+            <div class="mx-auto max-h-[18vh] w-full shrink-0 overflow-y-auto rounded-t-2xl bg-white px-4 py-3 sm:max-h-48 sm:max-w-3xl sm:rounded-2xl sm:mb-5 sm:px-6 sm:py-4">
+                <p id="modalDescription" class="text-sm leading-6 text-slate-600"></p>
             </div>
         </div>
     </div>
 </div>
 
 <style>
-/* Line clamp utility */
-.line-clamp-2 {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-
-/* Smooth transitions for images */
-.gallery-item img {
-    transition: transform 0.3s ease;
-}
-
-/* Modal improvements for Android */
-#imageModal {
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-}
-
-/* Touch improvements for Android */
-.gallery-item {
-    touch-action: manipulation;
-    -webkit-tap-highlight-color: transparent;
-}
-
-.gallery-item:active {
-    transform: scale(0.98);
-    transition: transform 0.1s ease;
-}
-
-/* Custom scrollbar for description */
-.overflow-y-auto::-webkit-scrollbar {
-    width: 4px;
-}
-
-.overflow-y-auto::-webkit-scrollbar-track {
-    background: #f1f1f1;
-}
-
-.overflow-y-auto::-webkit-scrollbar-thumb {
-    background: #c1c1c1;
-    border-radius: 2px;
-}
-
-.overflow-y-auto::-webkit-scrollbar-thumb:hover {
-    background: #a1a1a1;
-}
-
-/* Prevent text selection on buttons */
-.filter-btn {
-    -webkit-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
-    user-select: none;
-}
-
-/* Android specific optimizations */
-@media screen and (max-width: 768px) {
-    /* Prevent zoom on input focus */
-    input, select, textarea {
-        font-size: 16px;
+    #galleryFilters {
+        scrollbar-width: thin;
+        scrollbar-color: #fecaca transparent;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x proximity;
     }
-    
-    /* Better touch targets */
-    .gallery-item {
-        min-height: 44px;
+    #galleryFilters::-webkit-scrollbar { height: 3px; }
+    #galleryFilters::-webkit-scrollbar-thumb { background: #fecaca; border-radius: 999px; }
+    .filter-button { scroll-snap-align: start; }
+    #imageModal { height: 100vh; height: 100dvh; }
+    #modalImage { -webkit-user-drag: none; }
+    .line-clamp-2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
     }
-    
-    /* Optimize modal for small screens */
-    #imageModal .bg-white {
-        border-radius: 16px 16px 0 0;
+    .gallery-item { -webkit-tap-highlight-color: transparent; }
+    .gallery-grid { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    @media (min-width: 360px) {
+        .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-}
-
-/* Landscape orientation adjustments */
-@media screen and (orientation: landscape) and (max-height: 600px) {
-    #imageModal .max-h-48 {
-        max-height: 30vh;
+    @media (min-width: 640px) {
+        .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
-}
+    @media (min-width: 1280px) {
+        .gallery-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (max-width: 359px) {
+        #galleryFilters { max-width: calc(100vw - 3.5rem); }
+    }
+    @media (orientation: landscape) and (max-height: 600px) {
+        #modalDescription { line-height: 1.35rem; }
+    }
+    @supports (padding: env(safe-area-inset-bottom)) {
+        #modalDescription {
+            padding-bottom: calc(.75rem + env(safe-area-inset-bottom));
+        }
+    }
 </style>
 
 <script>
-function filterGallery(category) {
-    // Update active button state
-    document.querySelectorAll('.filter-btn').forEach(btn => {
-        btn.classList.remove('bg-red-600', 'text-white');
-        btn.classList.add('bg-white', 'text-slate-700', 'border', 'border-gray-200');
-    });
-    event.target.classList.remove('bg-white', 'text-slate-700', 'border', 'border-gray-200');
-    event.target.classList.add('bg-red-600', 'text-white');
+document.addEventListener('DOMContentLoaded', function () {
+    const gallery = @json($gallery);
+    const modal = document.getElementById('imageModal');
+    const modalImage = document.getElementById('modalImage');
+    const modalLoading = document.getElementById('modalLoading');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalCategory = document.getElementById('modalCategory');
+    const modalDescription = document.getElementById('modalDescription');
+    const modalCounter = document.getElementById('modalCounter');
+    let currentIndex = 0;
+    let scrollPosition = 0;
+    let touchStartX = 0;
 
-    // Filter gallery items
-    const items = document.querySelectorAll('.gallery-item');
-    items.forEach((item) => {
-        if (category === 'all' || item.dataset.category === category) {
-            item.style.display = 'block';
-            item.style.opacity = '1';
-            item.style.transform = 'translateY(0)';
+    function visibleItems() {
+        return Array.from(document.querySelectorAll('.gallery-item'))
+            .filter(item => item.dataset.hidden !== 'true');
+    }
+
+    function filterGallery(category) {
+        let visibleCount = 0;
+
+        document.querySelectorAll('.filter-button').forEach(button => {
+            const active = button.dataset.filter === category;
+            button.classList.toggle('bg-red-700', active);
+            button.classList.toggle('text-white', active);
+            button.classList.toggle('shadow-sm', active);
+            button.classList.toggle('text-slate-600', !active);
+        });
+
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            const visible = category === 'all' || item.dataset.category === category;
+            item.dataset.hidden = visible ? 'false' : 'true';
+            item.classList.toggle('hidden', !visible);
+            if (visible) visibleCount++;
+        });
+
+        document.getElementById('galleryEmptyFilter').classList.toggle('hidden', visibleCount !== 0);
+    }
+
+    document.querySelectorAll('.filter-button').forEach(button => {
+        button.addEventListener('click', () => filterGallery(button.dataset.filter));
+    });
+
+    function openModal(id) {
+        const visible = visibleItems();
+        const element = document.querySelector(`.gallery-item[data-id="${id}"]`);
+        currentIndex = Math.max(0, visible.indexOf(element));
+        showImage();
+
+        scrollPosition = window.scrollY;
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        history.pushState({ galleryModal: true }, '', window.location.href);
+    }
+
+    function showImage() {
+        const visible = visibleItems();
+        if (!visible.length) return;
+        currentIndex = (currentIndex + visible.length) % visible.length;
+
+        const element = visible[currentIndex];
+        const id = element.dataset.id;
+        const item = gallery.find(entry => String(entry.id) === String(id));
+        if (!item) return;
+
+        modalLoading.classList.remove('hidden');
+        modalImage.classList.add('opacity-0');
+        modalTitle.textContent = item.title;
+        modalCategory.textContent = item.category ? item.category.toUpperCase() : 'GALERI';
+        modalDescription.textContent = item.description || 'Tidak ada deskripsi untuk foto ini.';
+        modalCounter.textContent = `${currentIndex + 1} / ${visible.length}`;
+        modalImage.alt = item.title;
+        modalImage.src = `{{ rtrim(asset(''), '/') }}/` + item.image.replace(/^\/+/, '');
+    }
+
+    function closeModal() {
+        if (modal.classList.contains('hidden')) return;
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+        window.scrollTo(0, scrollPosition);
+        if (history.state && history.state.galleryModal) history.back();
+    }
+
+    modalImage.addEventListener('load', function () {
+        modalLoading.classList.add('hidden');
+        modalImage.classList.remove('opacity-0');
+    });
+
+    modalImage.addEventListener('error', function () {
+        modalLoading.classList.add('hidden');
+        modalImage.alt = 'Gambar tidak dapat dimuat';
+    });
+
+    document.querySelectorAll('.gallery-item').forEach(item => {
+        item.addEventListener('click', () => openModal(item.dataset.id));
+    });
+
+    document.getElementById('closeModal').addEventListener('click', closeModal);
+    document.getElementById('previousImage').addEventListener('click', () => {
+        currentIndex--;
+        showImage();
+    });
+    document.getElementById('nextImage').addEventListener('click', () => {
+        currentIndex++;
+        showImage();
+    });
+    document.getElementById('previousImageMobile').addEventListener('click', () => {
+        currentIndex--;
+        showImage();
+    });
+    document.getElementById('nextImageMobile').addEventListener('click', () => {
+        currentIndex++;
+        showImage();
+    });
+
+    modal.addEventListener('click', function (event) {
+        if (event.target === modal) closeModal();
+    });
+
+    modal.addEventListener('touchstart', function (event) {
+        touchStartX = event.changedTouches[0].screenX;
+    }, { passive: true });
+
+    modal.addEventListener('touchend', function (event) {
+        const difference = event.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(difference) < 45) return;
+        if (difference > 0) {
+            currentIndex--;
         } else {
-            item.style.opacity = '0';
-            item.style.transform = 'translateY(20px)';
-            setTimeout(() => {
-                item.style.display = 'none';
-            }, 300);
+            currentIndex++;
+        }
+        showImage();
+    }, { passive: true });
+
+    document.addEventListener('keydown', function (event) {
+        if (modal.classList.contains('hidden')) return;
+        if (event.key === 'Escape') closeModal();
+        if (event.key === 'ArrowLeft') {
+            currentIndex--;
+            showImage();
+        }
+        if (event.key === 'ArrowRight') {
+            currentIndex++;
+            showImage();
         }
     });
-}
 
-function openModal(id) {
-    const gallery = @json($gallery);
-    const item = gallery.find(item => item.id == id);
-    
-    if (!item) return;
-    
-    // Show modal
-    const modal = document.getElementById('imageModal');
-    modal.classList.remove('hidden');
-    document.body.style.overflow = 'hidden';
-    
-    // Show loading state
-    document.getElementById('modalLoading').style.display = 'flex';
-    
-    // Set content
-    const modalImage = document.getElementById('modalImage');
-    modalImage.onload = function() {
-        document.getElementById('modalLoading').style.display = 'none';
-    };
-    
-    modalImage.onerror = function() {
-        document.getElementById('modalLoading').innerHTML = '<p class="text-white">Gagal memuat gambar</p>';
-    };
-    
-    modalImage.src = '{{ asset("") }}' + item.image;
-    document.getElementById('modalTitle').textContent = item.title;
-    document.getElementById('modalCategory').textContent = ucfirst(item.category);
-    
-    // Handle description with proper formatting
-    const description = item.description || 'Tidak ada deskripsi tersedia.';
-    document.getElementById('modalDescription').innerHTML = description.replace(/\n/g, '<br>');
-}
-
-function closeModal() {
-    const modal = document.getElementById('imageModal');
-    modal.classList.add('hidden');
-    document.body.style.overflow = 'auto';
-    
-    // Reset loading state
-    document.getElementById('modalLoading').style.display = 'flex';
-    document.getElementById('modalLoading').innerHTML = '<div class="animate-spin rounded-full h-8 w-8 border-b-2 border-white"></div>';
-}
-
-function ucfirst(str) {
-    if (!str) return '';
-    return str.charAt(0).toUpperCase() + str.slice(1);
-}
-
-// Close modal when clicking outside image
-document.getElementById('imageModal').addEventListener('click', function(e) {
-    if (e.target === this || (!e.target.closest('img') && !e.target.closest('.bg-white'))) {
-        closeModal();
-    }
-});
-
-// Close modal with ESC key
-document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') {
-        closeModal();
-    }
-});
-
-// Handle Android back button
-window.addEventListener('popstate', function(e) {
-    if (!document.getElementById('imageModal').classList.contains('hidden')) {
-        closeModal();
-        history.pushState(null, null, window.location.href);
-    }
-});
-
-// Prevent body scroll when modal is open (iOS Safari fix)
-let scrollPosition = 0;
-function preventBodyScroll() {
-    scrollPosition = window.pageYOffset;
-    document.body.style.position = 'fixed';
-    document.body.style.top = `-${scrollPosition}px`;
-    document.body.style.width = '100%';
-}
-
-function restoreBodyScroll() {
-    document.body.style.position = '';
-    document.body.style.top = '';
-    document.body.style.width = '';
-    window.scrollTo(0, scrollPosition);
-}
-
-// Update modal functions to use scroll prevention
-const originalOpenModal = openModal;
-const originalCloseModal = closeModal;
-
-openModal = function(id) {
-    preventBodyScroll();
-    history.pushState(null, null, window.location.href);
-    originalOpenModal(id);
-};
-
-closeModal = function() {
-    restoreBodyScroll();
-    originalCloseModal();
-};
-
-// Optimize for Android performance
-document.addEventListener('DOMContentLoaded', function() {
-    // Add hardware acceleration to gallery items
-    const galleryItems = document.querySelectorAll('.gallery-item');
-    galleryItems.forEach(item => {
-        item.style.transform = 'translateZ(0)';
-    });
-    
-    // Preload first few images
-    const images = document.querySelectorAll('.gallery-item img');
-    const firstImages = Array.from(images).slice(0, 6);
-    firstImages.forEach(img => {
-        const preloadImg = new Image();
-        preloadImg.src = img.src;
+    window.addEventListener('popstate', function () {
+        if (!modal.classList.contains('hidden')) {
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
     });
 });
 </script>

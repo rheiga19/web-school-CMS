@@ -11,11 +11,11 @@ use App\Http\Controllers\SosialMediaController;
 use App\Http\Controllers\LinkTerkaitController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\RoleController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ExtracurricularController;
 
 
-Route::get('/', function () {
-    return view('frontend.home');
-})->name('home');
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('/about', [AboutController::class, 'index'])->name('about');
 
@@ -51,6 +51,11 @@ Route::middleware(['auth'])->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     Route::middleware(\App\Http\Middleware\EnsureAdmin::class)->group(function () {
+        Route::resource('/dashboard/ekstrakurikuler', ExtracurricularController::class)
+            ->names('dashboard.extracurriculars')
+            ->parameters(['ekstrakurikuler' => 'extracurricular'])
+            ->except(['show']);
+
         // Role CRUD
         Route::resource('/dashboard/roles', RoleController::class)->names('dashboard.roles');
 

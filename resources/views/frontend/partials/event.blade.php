@@ -1,5 +1,5 @@
 <section class="py-6 md:py-12 bg-gradient-to-b from-white via-gray-50 to-white">
-    <div class="container mx-auto px-3 md:px-4">
+    <div class="container mx-auto px-4 sm:px-6">
         <div class="text-center mb-10">
             <span class="text-red-600 font-medium mb-2 block">Upcoming Events</span>
             <h2 class="text-2xl md:text-3xl font-bold text-gray-800">Events Guna Cipta</h2>
